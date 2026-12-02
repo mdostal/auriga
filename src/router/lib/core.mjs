@@ -62,9 +62,11 @@ export { isSmokeScratch, smokeScratchReason, isHumanTodo, isAgentParked, isSeedB
 
 // PANT-1278/PANT-1445: is this agent out because its lane is? `heimdall:` reasons
 // come from GET /lanes (lane-state.mjs withLaneState), `auriga:` from a provider
-// limit the router saw on the lane's own runs (withObservedLaneLimits).
+// limit the router saw on the lane's own runs (withObservedLaneLimits). PANT-1603:
+// `multica:` is an agent archived in Multica (withAgentRoster); its work moves
+// to the next agent in the lane list the same way.
 export function laneUnavailable(agent) {
-  return agent?.available === false && /^(heimdall|auriga):/.test(agent.availabilityReason || '');
+  return agent?.available === false && /^(heimdall|auriga|multica):/.test(agent.availabilityReason || '');
 }
 
 export function humanTodoReason(issue) {
@@ -1530,8 +1532,10 @@ export function isAwaitingDecision(issue = {}) {
 
 // ---- PAN-7492 self-heal: recover assigned-but-idle stories ----
 
+// PANT-1603: an agent archived in Multica (withAgentRoster) is not router-managed
+// any more, so a todo still assigned to it is unassigned and re-routed (PANT-684).
 export function agentIdSet(agents = {}) {
-  return new Set(Object.values(agents).map((a) => a && a.id).filter(Boolean));
+  return new Set(Object.values(agents).filter((a) => a && !a.archived).map((a) => a.id).filter(Boolean));
 }
 
 // Timestamp -> epoch ms; missing/unparseable values become 0 so they never win a max().
