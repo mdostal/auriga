@@ -379,6 +379,17 @@ lists `lanesLimitObserved`. Limits are kept across `--once` processes in
 lane-state file), since the limited ticket's runs stop being fetched once it is
 re-routed.
 
+An agent archived in Multica is out too, even while AURIGA_CONFIG still lists
+it (PANT-1603). Each cycle reads Multica's roster through core-api
+(`GET /api/substrate/roster`, backlog adapter `listAgents()`) and marks a
+configured agent archived when the roster says so: by agent ID when the roster
+carries IDs, otherwise by name, and only when no live roster entry shares that
+name. Its reason reads `multica:<agent>:agent archived in Multica`, so decision
+records name it. New work goes to the next agent in the lane list, and the
+agent leaves `agentIdSet()`, so a `todo` still assigned to it is unassigned
+(`archived_agent_unassign`) and re-routed. `scan` lists `agentsArchived`. If
+the roster can't be read, nothing changes.
+
 Assigned-idle stops re-running a ticket the agent has already turned down
 (PANT-1459, pantheon-v2#598; live: FFE-880 re-ran 35 times in 24 h, each run
 "Routed to me again. Nothing has changed since ..."). Only the assignee's own
