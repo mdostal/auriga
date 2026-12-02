@@ -29,7 +29,7 @@
 import fs from 'node:fs';
 import {
   createDecisionStore, createObservedLimitStore, defaultLaneStateFile, laneStateAgeS, loadAgentLanesFile, observedLaneLimits, readLaneState,
-  withLaneState, withObservedLaneLimits,
+  withAgentRoster, withLaneState, withObservedLaneLimits,
 } from './lib/lane-state.mjs';
 import { createRuntimeHealthStore, laneFailureHolds, recordRuns, runtimeHealthOptions, runtimeHolds, withLaneFailureHolds, withRuntimeHolds } from './lib/runtime-health.mjs';
 import * as cfg from './lib/config.mjs';
@@ -640,12 +640,21 @@ function writesHeldReason(...adapters) {
   return null;
 }
 
+// Multica's agent roster via the backlog adapter, or null (no change) when the
+// adapter has no listAgents() or the read fails.
+function readAgentRoster(backlog, logImpl) {
+  if (typeof backlog.listAgents !== 'function') return null;
+  try { return backlog.listAgents(); }
+  catch (e) { logImpl('agent_roster_error', { error: e.message }); return null; }
+}
+
 async function runCycle(opts, state) {
   const backlog = opts.backlog || defaultBacklog;
   const spawn = opts.spawn || defaultSpawn;
   const laneState = opts.readLaneState || Object.keys((opts.cfg || cfg).AGENT_LANES || {}).length
     ? await (opts.readLaneState || readLaneState)() : { lanes: [], error: null, source: null };
-  const cfgImpl = withLaneState(opts.cfg || cfg, laneState);
+  // PANT-1603: agents archived in Multica are out, whatever config says.
+  const cfgImpl = withAgentRoster(withLaneState(opts.cfg || cfg, laneState), readAgentRoster(backlog, opts.log));
   const coreImpl = opts.core || core;
   const logImpl = opts.log;
   const sleepImpl = opts.sleep || sleep;
@@ -863,6 +872,8 @@ async function runCycle(opts, state) {
     runtimesHeld: (cfgImpl.runtimeHolds || []).map((h) => h.runtimeId),
     // PANT-1445: lanes this cycle took out on a failure streak (not a provider limit).
     lanesFailing: (cfgImpl.laneFailureHolds || []).map((h) => h.laneId),
+    // PANT-1603: configured agents this cycle took out because Multica archived them.
+    agentsArchived: cfgImpl.archivedAgents || [],
   });
 
   const blockedRuntimes = new Set(opts.initialBlockedRuntimes || []);

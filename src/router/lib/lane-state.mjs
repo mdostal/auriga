@@ -255,3 +255,32 @@ export function createDecisionStore(file = defaultDecisionsFile(), { now = () =>
   } catch { /* no file yet, or unreadable: start empty */ }
   return store;
 }
+
+// ---- archived agents (PANT-1603, pantheon-v2#527) ----------------------------
+// The agent set comes from config, so an agent archived in Multica stayed
+// eligible until someone edited AURIGA_CONFIG. Each cycle reads Multica's roster
+// through core-api (GET /api/substrate/roster: [{ id?, name, archived }]) and
+// marks a configured agent archived when Multica says so. The match is by agent
+// ID when the roster carries IDs; otherwise by name, and then only when every
+// roster entry with that name is archived (names repeat across workspaces). An
+// unreadable roster (null) changes nothing: a core-api hiccup never empties a lane.
+//
+// An archived agent is unavailable with a `multica:` reason (decision records say
+// why it was skipped) and core.agentIdSet() drops it, so a todo still assigned to
+// it is unassigned and re-routed (PANT-684), like an agent removed from config.
+export function withAgentRoster(cfg, roster) {
+  if (!Array.isArray(roster) || !roster.length) return { ...cfg, archivedAgents: [] };
+  const byId = roster.some((r) => r && r.id);
+  const archivedIds = new Set(roster.filter((r) => r && r.id && r.archived).map((r) => r.id));
+  const liveNames = new Set(roster.filter((r) => r && r.name && !r.archived).map((r) => r.name));
+  const archivedNames = new Set(roster.filter((r) => r && r.name && r.archived && !liveNames.has(r.name)).map((r) => r.name));
+  const archived = [];
+  const agents = Object.fromEntries(Object.entries(cfg.AGENTS).map(([name, agent]) => {
+    if (!agent) return [name, agent];
+    const hit = byId ? Boolean(agent.id) && archivedIds.has(agent.id) : archivedNames.has(name);
+    if (!hit) return [name, agent];
+    archived.push(name);
+    return [name, { ...agent, archived: true, available: false, availabilityReason: `multica:${name}:agent archived in Multica` }];
+  }));
+  return { ...cfg, AGENTS: agents, archivedAgents: archived };
+}

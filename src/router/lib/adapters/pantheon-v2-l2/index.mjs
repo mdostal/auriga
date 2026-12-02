@@ -250,6 +250,21 @@ export function createPantheonV2L2BacklogAdapter(cfg = {}) {
     }
   }
 
+  // PANT-1603: Multica's agent roster (GET /api/substrate/roster -> { agents:
+  // [{ id?, name, archived }], reachable }), read once a cycle so an agent
+  // archived in Multica stops being dispatched to. Returns null when the roster
+  // can't be read, which the router treats as "no change", never "no agents".
+  function listAgents() {
+    try {
+      const res = run('GET', '/api/substrate/roster');
+      if (!res || res.reachable === false || !Array.isArray(res.agents)) return null;
+      return res.agents;
+    } catch (e) {
+      process.stderr.write(`pantheon-v2-l2: listAgents failed: ${e.message}\n`);
+      return null;
+    }
+  }
+
   // Best-effort: merges metadataObj into the issue's existing metadata via
   // PUT /api/backlog/issues/:id/metadata (Pantheon's own setMetadata, which
   // does { ...existing, ...kv } — confirmed in core/api/backlog.ts +
@@ -300,6 +315,7 @@ export function createPantheonV2L2BacklogAdapter(cfg = {}) {
     setIssueStatus,
     commentOnIssue,
     listIssueComments,
+    listAgents,
     createIssue,
     setIssueMetadata,
     writesReady: makeWritesReady(adapterTokenSource(cfg)),
