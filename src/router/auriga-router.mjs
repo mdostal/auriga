@@ -1103,7 +1103,7 @@ async function runCycle(opts, state) {
     if (!cfgImpl.PROJECT_IDS.includes(issue.project_id) ||
         isTerminalIssueStatus((issue.status || '').toLowerCase()) ||
         !hasUnfinishedNativeBlockers(issue)) continue;
-    const pass = isPlainTodo(issue) && agentIds.has(issue.assignee_id) ? 'assigned-idle' : 'scan';
+    const pass = isPlainTodo(issue) && agentIds.has(issue.assignee_id) ? 'assigned-idle' : 'build';
     skipDecision(dc, { identifier: issue.identifier, pass, reason: 'waiting_on_blockers' });
   }
   // Guard inputs for dispatchEligible(), read fresh at each call.
