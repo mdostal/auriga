@@ -130,6 +130,7 @@ function toRawIssue(issue) {
     project_id: issue.project ?? null,
     parent_issue_id: issue.parentId ?? null,
     metadata: issue.metadata,
+    ...(Array.isArray(issue.blocked_by) ? { blocked_by: issue.blocked_by } : {}),
     created_at: issue.createdAt,
     updated_at: issue.updatedAt,
     ...(issue.nativeStatus ? { status_name: issue.nativeStatus } : {}),

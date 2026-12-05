@@ -3,7 +3,7 @@
 // run-classification.mjs (leaf modules) —
 // no dependency on any of core.mjs's own dispatch/decision logic.
 
-import { ISSUE_STATUS, ISSUE_STATUS_ALT_SPELLINGS, isTerminalIssueStatus, isPlainTodo } from './issue-status.mjs';
+import { ISSUE_STATUS, ISSUE_STATUS_ALT_SPELLINGS, isTerminalIssueStatus, isPlainTodo, hasUnfinishedNativeBlockers } from './issue-status.mjs';
 import { isReviewDispatchSkipped } from './review-eligibility.mjs';
 import { hasActiveRun } from './run-classification.mjs';
 
@@ -47,7 +47,7 @@ export function computeInflight(issues, agents, liveness = {}) {
     if (i.parent_issue_id && !isTerminalIssueStatus((i.status || '').toLowerCase())) waitingParents.add(i.parent_issue_id);
   }
   for (const i of issues) {
-    if (!i.assignee_id) continue;
+    if (!i.assignee_id || hasUnfinishedNativeBlockers(i)) continue;
     const name = idToName[i.assignee_id];
     if (!name) continue;
     const st = (i.status || '').toLowerCase();
@@ -73,7 +73,7 @@ export function computeAssignedQueued(issues, agents) {
   const counts = {};
   for (const name of Object.keys(agents)) counts[name] = 0;
   for (const i of issues) {
-    if (!i.assignee_id) continue;
+    if (!i.assignee_id || hasUnfinishedNativeBlockers(i)) continue;
     const name = idToName[i.assignee_id];
     if (!name) continue;
     if (isPlainTodo(i)) counts[name] += 1;
@@ -102,7 +102,7 @@ export function computeQueuedHeld(issues, agents, liveness = {}) {
   const counts = {};
   for (const name of Object.keys(agents)) counts[name] = 0;
   for (const i of issues) {
-    if (!i.assignee_id) continue;
+    if (!i.assignee_id || hasUnfinishedNativeBlockers(i)) continue;
     const name = idToName[i.assignee_id];
     if (!name) continue;
     if ((i.status || '').toLowerCase() !== ISSUE_STATUS.TODO) continue;

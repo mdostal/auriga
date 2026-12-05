@@ -2,7 +2,7 @@
 // Everything here is deterministic and unit-tested with mocked inputs.
 
 import { isPrMerged } from './github-pr-state.mjs';
-import { ISSUE_STATUS, isTerminalIssueStatus, isPlainTodo, normStatus, NEEDS_DECISION } from './issue-status.mjs';
+import { ISSUE_STATUS, isTerminalIssueStatus, isPlainTodo, hasUnfinishedNativeBlockers, normStatus, NEEDS_DECISION } from './issue-status.mjs';
 import {
   assignmentFingerprint,
   assignmentFingerprintMatches,
@@ -321,6 +321,7 @@ export function isChildRouted(issue, cfg) {
 // is NOT treated as blocking — that would deadlock forever on something the router can't observe;
 // in practice an epic's stories all land in the same project so every dep is visible.
 export function depsSatisfied(issue, statusById) {
+  if (hasUnfinishedNativeBlockers(issue)) return false;
   const raw = issue && issue.metadata && issue.metadata.depends_on;
   if (raw == null || raw === '') return true;
   const ids = String(raw).split(',').map((s) => s.trim()).filter(Boolean);
@@ -1563,6 +1564,7 @@ export function detectAssignedIdle(todoIssues, runsByIssue, cfg, knownAgentIds =
   );
   const actions = [];
   for (const i of todoIssues) {
+    if (hasUnfinishedNativeBlockers(i)) continue;
     if (!isPlainTodo(i)) continue; // PANT-844: never backlog / blocked / custom non-todo columns
     if (!i.assignee_id || !knownAgentIds.has(i.assignee_id)) continue;
     if (isSmokeScratch(i)) continue;

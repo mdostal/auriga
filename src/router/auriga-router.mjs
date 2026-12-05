@@ -34,7 +34,7 @@ import {
 import { createRuntimeHealthStore, laneFailureHolds, recordRuns, runtimeHealthOptions, runtimeHolds, withLaneFailureHolds, withRuntimeHolds } from './lib/runtime-health.mjs';
 import * as cfg from './lib/config.mjs';
 import * as core from './lib/core.mjs';
-import { ISSUE_STATUS, ISSUE_STATUS_ALT_SPELLINGS, isTerminalIssueStatus, isPlainTodo } from './lib/issue-status.mjs';
+import { ISSUE_STATUS, ISSUE_STATUS_ALT_SPELLINGS, isTerminalIssueStatus, isPlainTodo, hasUnfinishedNativeBlockers } from './lib/issue-status.mjs';
 import { createPantheonV2L2BacklogAdapter, createPantheonV2L2SpawnAdapter } from './lib/adapters/pantheon-v2-l2/index.mjs';
 import { assignmentMetadata } from './lib/fingerprint.mjs';
 import { dispatchEligible, isRateLimitError } from './lib/dispatch-guards.mjs';
@@ -740,7 +740,8 @@ async function runCycle(opts, state) {
   // leaves the issue uncounted (computeQueuedHeld counts only a known live run).
   const todoRunsByIssue = {};
   for (const i of issues) {
-    if ((i.status || '').toLowerCase() !== ISSUE_STATUS.TODO || !agentIds.has(i.assignee_id)) continue;
+    if ((i.status || '').toLowerCase() !== ISSUE_STATUS.TODO || !agentIds.has(i.assignee_id) ||
+        hasUnfinishedNativeBlockers(i)) continue;
     try { todoRunsByIssue[i.identifier] = backlog.getIssueRuns(i.identifier); }
     catch (e) { logImpl('queued_runs_error', { identifier: i.identifier, error: e.message }); }
   }
@@ -1098,6 +1099,13 @@ async function runCycle(opts, state) {
     // forced rerun after an override assign keeps the same model.
     modelOverrides: new Map(),
   };
+  for (const issue of issues) {
+    if (!cfgImpl.PROJECT_IDS.includes(issue.project_id) ||
+        isTerminalIssueStatus((issue.status || '').toLowerCase()) ||
+        !hasUnfinishedNativeBlockers(issue)) continue;
+    const pass = isPlainTodo(issue) && agentIds.has(issue.assignee_id) ? 'assigned-idle' : 'scan';
+    skipDecision(dc, { identifier: issue.identifier, pass, reason: 'waiting_on_blockers' });
+  }
   // Guard inputs for dispatchEligible(), read fresh at each call.
   const guardCtx = (extra = {}) => ({
     cfg: cfgImpl, allIssues: issues,
@@ -1416,7 +1424,7 @@ async function runCycle(opts, state) {
     const todoAssigned = issues.filter(
       (i) => (i.status || '').toLowerCase() === ISSUE_STATUS.TODO &&
         i.assignee_id && agentIds.has(i.assignee_id) &&
-        cfgImpl.PROJECT_IDS.includes(i.project_id)
+        !hasUnfinishedNativeBlockers(i) && cfgImpl.PROJECT_IDS.includes(i.project_id)
     );
     // Runs were fetched at scan time (todoRunsByIssue); one whose fetch failed there
     // is retried here so the error still surfaces in this pass.

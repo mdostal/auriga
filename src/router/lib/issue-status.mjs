@@ -51,6 +51,14 @@ export function isTerminalIssueStatus(status) {
     || status === ISSUE_STATUS.COMPLETE;
 }
 
+// core-api supplies unfinished blockers. Multica's direct shape can also
+// include closed blockers, including custom statuses marked closed.
+export function hasUnfinishedNativeBlockers(issue) {
+  return Array.isArray(issue?.blocked_by) && issue.blocked_by.some(
+    (blocker) => !blocker.closed && !isTerminalIssueStatus(blocker.status),
+  );
+}
+
 // Normalize a free-text status for comparison: "Needs Decision" / needs_decision
 // -> needs-decision.
 export const normStatus = (v) => (typeof v === 'string' ? v.trim().toLowerCase().replace(/[\s_]+/g, '-') : '');
