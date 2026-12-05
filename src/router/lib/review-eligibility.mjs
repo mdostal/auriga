@@ -1,3 +1,4 @@
+import { hasUnfinishedNativeBlockers } from './issue-status.mjs';
 // Review-dispatch eligibility predicates — a leaf module (its only import,
 // agent-decline.mjs, imports nothing from core/capacity) so both
 // core.mjs (selectReviewDispatch) and capacity.mjs (computeReviewInflight) can
@@ -118,6 +119,7 @@ export function isSeedByLabel(issue) {
 // True when selectReviewDispatch never acts on this in_review ticket — and so
 // computeReviewInflight must never count it against review capacity.
 export function isReviewDispatchSkipped(issue, cfg) {
+  if (hasUnfinishedNativeBlockers(issue)) return true;
   if (isSmokeScratch(issue)) return true;
   if (isAgentParked(issue)) return true;
   if (isHumanTodo(issue, cfg)) return true; // human controls this review

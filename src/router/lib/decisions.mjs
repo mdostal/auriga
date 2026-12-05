@@ -22,7 +22,7 @@ export const DECISION_REASONS = Object.freeze([
   'existing_assignee', ...REVIEW_TIERS.map((t) => `review_tier_${t}`),
   'no_local_route', 'project_route_child',
   // skip: dispatchEligible() guards
-  'max_assign', 'pass_cap', 'agent_parked', 'seed', 'runtime_blocked',
+  'max_assign', 'pass_cap', 'waiting_on_blockers', 'agent_parked', 'seed', 'runtime_blocked',
   'assignee_runtime_blocked', 'per_cycle_per_agent_cap',
   // skip: pass-local
   'no_capacity', 'no_capable_lane', 'no_available_lane', 'give_up_max_attempts', 'unknown_child', 'child_unreachable',

@@ -196,7 +196,8 @@ test('listAllProjectIds() returns a single sentinel (Pantheon backlog is board-w
 });
 
 test('listAllIssues() ignores its scanIds argument and does one unfiltered, board-wide GET', async (t) => {
-  const calls = makeCurlMock(t, () => ({ status: 200, body: { issues: [rawBoardIssue({ id: 'a' }), rawBoardIssue({ id: 'b' })] } }));
+  const blocked_by = [{ identifier: 'PANT-1', status: 'todo' }];
+  const calls = makeCurlMock(t, () => ({ status: 200, body: { issues: [rawBoardIssue({ id: 'a', blocked_by }), rawBoardIssue({ id: 'b' })] } }));
   const { createPantheonV2L2BacklogAdapter } = await freshAdapterModule();
   const backlog = createPantheonV2L2BacklogAdapter({ baseUrl: BASE_URL });
 
@@ -205,6 +206,8 @@ test('listAllIssues() ignores its scanIds argument and does one unfiltered, boar
   assert.equal(calls.length, 1);
   assert.equal(calls[0].url, `${BASE_URL}/api/backlog/issues`);
   assert.deepEqual(issues.map((i) => i.id), ['a', 'b']);
+  assert.deepEqual(issues[0].blocked_by, blocked_by);
+  assert.equal(issues[1].blocked_by, undefined);
 });
 
 test('getIssueRuns() unwraps {runs} and degrades to [] on failure', async (t) => {

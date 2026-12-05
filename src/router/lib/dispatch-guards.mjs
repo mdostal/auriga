@@ -5,6 +5,7 @@
 // dispatchEligible() before every dispatch, and commits the dispatch through
 // commitDispatch() in auriga-router.mjs.
 
+import { hasUnfinishedNativeBlockers } from './issue-status.mjs';
 import { heimdallHoldUntilMs } from './model-override.mjs';
 import { PLANNING_AGENT, isAgentParked, isHiveStory, isSeedByLabel, isSeedForTenant } from './core.mjs';
 
@@ -55,6 +56,7 @@ export function dispatchEligible(issue, pass, ctx = {}) {
 
   if (assigned >= maxAssign) return { ok: false, reason: 'max-assign', stop: true };
   if (passCount >= passCap) return { ok: false, reason: 'pass-cap', stop: true };
+  if (hasUnfinishedNativeBlockers(issue)) return { ok: false, reason: 'waiting_on_blockers', stop: false };
   if (isAgentParked(issue)) return { ok: false, reason: 'agent-parked', stop: false };
   const holdUntil = heimdallHoldUntilMs(issue, now, cfg);
   if (holdUntil !== null) return { ok: false, reason: `heimdall-queue-until ${new Date(holdUntil).toISOString()}`, stop: false };

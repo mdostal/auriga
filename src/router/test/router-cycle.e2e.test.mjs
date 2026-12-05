@@ -18,6 +18,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { cycle } from '../auriga-router.mjs';
+import { createSkipLimiter } from '../lib/decisions.mjs';
 import * as cfg from '../lib/config.mjs';
 import { createLogSink } from './support/mock-mca.mjs';
 import { createStubBacklogAdapter } from '../lib/adapters/stub/backlog.mjs';
@@ -2756,4 +2757,55 @@ test('PANT-1461: when the hand-up unassign fails, no comment is posted (it would
   assert.equal(log.byEvent('hand_up_ok').length, 1);
   assert.equal(calls.comment.filter((c) => c.identifier === handUpIssue.identifier).length, 0);
   assert.equal(log.byEvent('hand_up_comment_skipped').length, 1);
+});
+
+test('native blockers leave the assigned-idle slot free and emit one skip per window', async () => {
+  const lane = cfg.DEFAULT_LANE.slice(0, 1);
+  const project = projectId('Pantheon Core');
+  const fixtureCfg = {
+    ...cfg,
+    PROJECT_LANE: { ...cfg.PROJECT_LANE, [project]: lane },
+    CAPS: { ...cfg.CAPS, assignedIdlePerCycle: 1, decisionSkipWindowCycles: 2 },
+  };
+  const now = Date.now();
+  const assigned = {
+    project_id: project,
+    assignee_id: cfg.AGENTS[lane[0]].id,
+    parent_issue_id: 'parent',
+  };
+  const waiting = makeIssue({
+    ...assigned,
+    created_at: new Date(now - 48 * 3600_000).toISOString(),
+    blocked_by: [{ identifier: 'PANT-1', status: 'backlog' }],
+  });
+  const ready = makeIssue({ ...assigned, created_at: new Date(now - 24 * 3600_000).toISOString() });
+  const { backlog, spawn, calls } = createMockAdapters([waiting, ready], fixtureCfg.AGENTS);
+  const getIssueRuns = backlog.getIssueRuns;
+  const runReads = [];
+  backlog.getIssueRuns = (identifier) => {
+    runReads.push(identifier);
+    return getIssueRuns(identifier);
+  };
+  const log = createLogSink();
+  const opts = {
+    backlog, spawn, cfg: fixtureCfg, log, sleep: NOOP_SLEEP, now, skipLimiter: createSkipLimiter(),
+  };
+  const skips = () => log.byEvent('decision').filter(
+    (event) => event.identifier === waiting.identifier && event.reason === 'waiting_on_blockers',
+  );
+
+  await cycle(opts);
+  assert.deepEqual(calls.rerun.map((call) => call.identifier), [ready.identifier]);
+  assert.equal(skips().length, 1);
+  assert.equal(skips()[0].pass, 'assigned_idle');
+
+  await cycle(opts);
+  assert.equal(skips().length, 1);
+  await cycle(opts);
+  assert.equal(skips().length, 2);
+  assert.equal(runReads.includes(waiting.identifier), false);
+
+  waiting.blocked_by = [];
+  await cycle(opts);
+  assert.deepEqual(calls.rerun.map((call) => call.identifier), [ready.identifier, waiting.identifier]);
 });

@@ -2556,3 +2556,16 @@ test('detectUnblocks: dependency-parked top-level childless story is re-queued o
   const descOnly = { ...b, metadata: {}, description: 'Depends on: FFE-104' };
   assert.equal(core.detectUnblocks([descOnly], statusById, [dep, descOnly], {}, () => []).length, 0, 'non-dependency-park seed stays blocked');
 });
+
+test('routing waits on native blockers even when the blocker is outside the scan', () => {
+  const waiting = {
+    ...story('waiting', 'AURIGA', 1, 'epicX'),
+    blocked_by: [{ identifier: 'OTHER-1', status: 'in_review' }],
+  };
+  assert.deepEqual(core.selectAssignments([waiting], CFG, {}, {}).map((p) => p.identifier), []);
+
+  for (const status of ['done', 'cancelled']) {
+    waiting.blocked_by[0].status = status;
+    assert.deepEqual(core.selectAssignments([waiting], CFG, {}, {}).map((p) => p.identifier), ['waiting']);
+  }
+});

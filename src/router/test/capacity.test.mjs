@@ -215,3 +215,24 @@ test('agentHasCapacity: missing maxInflight field treats cap as Infinity — age
     'agent without maxInflight must never be blocked by the per-agent cap check alone',
   );
 });
+
+test('native-blocked issues hold no running, queued, or review capacity', () => {
+  const blocked_by = [{ identifier: 'PANT-1', status: 'todo' }];
+  const running = { identifier: 'RUNNING', assignee_id: 'A', status: 'in_progress', blocked_by };
+  const queued = { identifier: 'QUEUED', assignee_id: 'A', status: 'todo', blocked_by };
+  const review = { identifier: 'REVIEW', assignee_id: 'A', status: 'in_review', blocked_by };
+  const now = Date.now();
+  const run = { status: 'running', started_at: new Date(now).toISOString() };
+  const liveness = { now, runsByIssue: { RUNNING: [run], QUEUED: [run] } };
+  const cfg = { AGENTS, REVIEW_LANE: ['build-a'] };
+  assert.equal(computeInflight([running], AGENTS, liveness)['build-a'], 0);
+  assert.equal(computeQueuedHeld([queued], AGENTS, liveness)['build-a'], 0);
+  assert.equal(computeAssignedQueued([queued], AGENTS)['build-a'], 0);
+  assert.equal(computeReviewInflight([review], cfg)['build-a'], 0);
+
+  blocked_by[0].status = 'done';
+  assert.equal(computeInflight([running], AGENTS, liveness)['build-a'], 1);
+  assert.equal(computeQueuedHeld([queued], AGENTS, liveness)['build-a'], 1);
+  assert.equal(computeAssignedQueued([queued], AGENTS)['build-a'], 1);
+  assert.equal(computeReviewInflight([review], cfg)['build-a'], 1);
+});
