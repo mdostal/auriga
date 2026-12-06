@@ -1,0 +1,87 @@
+# Smoke checks the Pantheon test bed runs after every new deploy of auriga (tb-04, PANT-1627).
+# Schema: schemas/smoke.schema.json in mdostal/pantheon-v2; docs: docs/smoke-checks.md there.
+#
+# Three compose services build from this repo (pantheon-v2's docker-compose.yml):
+#   auriga-ui                  src/server/index.mjs, published on container port 4872 -> http checks
+#   auriga-api                 src/server.mjs on :4000, no published port -> command checks
+#   auriga-consolidated-pilot  `auriga-router.mjs --once` every 75s, no port -> command checks
+# Command checks run with `docker compose exec -T` inside the service's own container.
+#
+# Every check is a GET or a file read: no writes, no board calls. Output lands on the deploy
+# ticket, so the checks print status codes, counts and ages only, never a response body that
+# carries config.
+checks:
+  # auriga-ui: the built frontend is served, and the read-only API can read the baked-in .pHive/.
+  - name: ui-index
+    services: [auriga-ui]
+    http: {path: /, port: 4872, expect_status: 200, expect_contains: '<div id="root">', timeout_s: 30}
+  - name: ui-api-epics
+    services: [auriga-ui]
+    http: {path: /api/epics, port: 4872, expect_status: 200, expect_contains: '"story_count"', timeout_s: 30}
+
+  # auriga-api: the process answers, and GET /api/config serves the config it loaded from AURIGA_CONFIG.
+  - name: api-healthz
+    services: [auriga-api]
+    command:
+      - node
+      - -e
+      - >-
+        const u = 'http://127.0.0.1:' + (process.env.AURIGA_API_PORT || 4000) + '/healthz';
+        fetch(u).then(async (r) => { const b = await r.text();
+        console.log('GET /healthz ->', r.status, b.slice(0, 40));
+        process.exit(r.status === 200 && b.includes('"ok":true') ? 0 : 1); })
+        .catch((e) => { console.log('GET /healthz failed:', e.message); process.exit(1); });
+    timeout_s: 30
+  - name: api-config
+    services: [auriga-api]
+    command:
+      - node
+      - -e
+      - >-
+        const u = 'http://127.0.0.1:' + (process.env.AURIGA_API_PORT || 4000) + '/api/config';
+        fetch(u).then(async (r) => { let n = -1; try { n = Object.keys((await r.json()).AGENTS || {}).length; } catch {}
+        console.log('GET /api/config ->', r.status, 'agents:', n);
+        process.exit(r.status === 200 && n > 0 ? 0 : 1); })
+        .catch((e) => { console.log('GET /api/config failed:', e.message); process.exit(1); });
+    timeout_s: 30
+
+  # auriga-consolidated-pilot: the router's config loads (config-loader exits 1 on a missing or
+  # malformed AURIGA_CONFIG), core-api answers on PANTHEON_API_URL, and the router loop has
+  # written its heartbeat recently. The `sh -c` loop keeps the container up even when every
+  # router run crashes, so compose state alone cannot see these.
+  - name: router-config-loads
+    services: [auriga-consolidated-pilot]
+    command:
+      - node
+      - --input-type=module
+      - -e
+      - >-
+        const c = await import('/app/src/router/lib/config.mjs');
+        const n = Object.keys(c.AGENTS || {}).length;
+        console.log('router config loaded, agents:', n, 'perCycleTotal:', c.CAPS && c.CAPS.perCycleTotal);
+        process.exit(n > 0 ? 0 : 1);
+    timeout_s: 30
+  - name: router-core-api-reachable
+    services: [auriga-consolidated-pilot]
+    command:
+      - node
+      - -e
+      - >-
+        const u = (process.env.PANTHEON_API_URL || 'http://core-api:3012').replace(/\/+$/, '') + '/api/plugins';
+        fetch(u, { signal: AbortSignal.timeout(20000) }).then((r) => {
+        console.log('GET', new URL(u).host + '/api/plugins ->', r.status);
+        process.exit(r.status === 200 ? 0 : 1); })
+        .catch((e) => { console.log('core-api unreachable:', e.message); process.exit(1); });
+    timeout_s: 30
+  - name: router-heartbeat-fresh
+    services: [auriga-consolidated-pilot]
+    command:
+      - node
+      - -e
+      - >-
+        const f = process.env.AURIGA_HEARTBEAT_FILE || '/var/lib/auriga/auriga-router.heartbeat';
+        let age; try { age = Math.round((Date.now() - require('fs').statSync(f).mtimeMs) / 1000); }
+        catch (e) { console.log('no heartbeat at', f + ':', e.code); process.exit(1); }
+        console.log('heartbeat age:', age + 's (limit 900s)');
+        process.exit(age <= 900 ? 0 : 1);
+    timeout_s: 30
