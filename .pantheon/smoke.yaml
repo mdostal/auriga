@@ -20,68 +20,130 @@ checks:
     http: {path: /api/epics, port: 4872, expect_status: 200, expect_contains: '"story_count"', timeout_s: 30}
 
   # auriga-api: the process answers, and GET /api/config serves the config it loaded from AURIGA_CONFIG.
+  # Liveness for auriga-api is compose state only, so these run while the server may still be
+  # starting: each retries (2s apart) until a deadline 5s under timeout_s, then fails.
   - name: api-healthz
     services: [auriga-api]
     command:
       - node
       - -e
-      - >-
+      - |-
         const u = 'http://127.0.0.1:' + (process.env.AURIGA_API_PORT || 4000) + '/healthz';
-        fetch(u).then(async (r) => { const b = await r.text();
-        console.log('GET /healthz ->', r.status, b.slice(0, 40));
-        process.exit(r.status === 200 && b.includes('"ok":true') ? 0 : 1); })
-        .catch((e) => { console.log('GET /healthz failed:', e.message); process.exit(1); });
+        const deadline = Date.now() + 25000;
+        (async () => {
+          let last = 'not tried';
+          for (let i = 1; ; i++) {
+            try {
+              const r = await fetch(u, { signal: AbortSignal.timeout(5000) });
+              const b = await r.text();
+              last = r.status + ' ' + b.slice(0, 40);
+              if (r.status === 200 && b.includes('"ok":true')) { console.log('GET /healthz ->', last, '(attempt ' + i + ')'); process.exit(0); }
+            } catch (e) { last = 'failed: ' + ((e.cause && e.cause.code) || e.message); }
+            if (Date.now() + 2000 > deadline) { console.log('GET /healthz ->', last, '(gave up after ' + i + ' attempts)'); process.exit(1); }
+            await new Promise((r) => setTimeout(r, 2000));
+          }
+        })();
     timeout_s: 30
   - name: api-config
     services: [auriga-api]
     command:
       - node
       - -e
-      - >-
+      - |-
         const u = 'http://127.0.0.1:' + (process.env.AURIGA_API_PORT || 4000) + '/api/config';
-        fetch(u).then(async (r) => { let n = -1; try { n = Object.keys((await r.json()).AGENTS || {}).length; } catch {}
-        console.log('GET /api/config ->', r.status, 'agents:', n);
-        process.exit(r.status === 200 && n > 0 ? 0 : 1); })
-        .catch((e) => { console.log('GET /api/config failed:', e.message); process.exit(1); });
+        const deadline = Date.now() + 25000;
+        (async () => {
+          let last = 'not tried';
+          for (let i = 1; ; i++) {
+            try {
+              const r = await fetch(u, { signal: AbortSignal.timeout(5000) });
+              let n = -1; try { n = Object.keys((await r.json()).AGENTS || {}).length; } catch {}
+              last = r.status + ' agents: ' + n;
+              if (r.status === 200 && n > 0) { console.log('GET /api/config ->', last, '(attempt ' + i + ')'); process.exit(0); }
+            } catch (e) { last = 'failed: ' + ((e.cause && e.cause.code) || e.message); }
+            if (Date.now() + 2000 > deadline) { console.log('GET /api/config ->', last, '(gave up after ' + i + ' attempts)'); process.exit(1); }
+            await new Promise((r) => setTimeout(r, 2000));
+          }
+        })();
     timeout_s: 30
 
   # auriga-consolidated-pilot: the router's config loads (config-loader exits 1 on a missing or
-  # malformed AURIGA_CONFIG), core-api answers on PANTHEON_API_URL, and the router loop has
-  # written its heartbeat recently. The `sh -c` loop keeps the container up even when every
-  # router run crashes, so compose state alone cannot see these.
+  # malformed AURIGA_CONFIG), core-api answers on PANTHEON_API_URL, and the router this container
+  # started has finished a cycle. The `sh -c` loop keeps the container up even when every router
+  # run crashes, so compose state alone cannot see these.
   - name: router-config-loads
     services: [auriga-consolidated-pilot]
     command:
       - node
       - --input-type=module
       - -e
-      - >-
+      - |-
         const c = await import('/app/src/router/lib/config.mjs');
         const n = Object.keys(c.AGENTS || {}).length;
         console.log('router config loaded, agents:', n, 'perCycleTotal:', c.CAPS && c.CAPS.perCycleTotal);
         process.exit(n > 0 ? 0 : 1);
     timeout_s: 30
+  # A full redeploy recreates core-api alongside auriga, so retry (3s apart) until a deadline
+  # 10s under timeout_s.
   - name: router-core-api-reachable
     services: [auriga-consolidated-pilot]
     command:
       - node
       - -e
-      - >-
+      - |-
         const u = (process.env.PANTHEON_API_URL || 'http://core-api:3012').replace(/\/+$/, '') + '/api/plugins';
-        fetch(u, { signal: AbortSignal.timeout(20000) }).then((r) => {
-        console.log('GET', new URL(u).host + '/api/plugins ->', r.status);
-        process.exit(r.status === 200 ? 0 : 1); })
-        .catch((e) => { console.log('core-api unreachable:', e.message); process.exit(1); });
-    timeout_s: 30
+        const host = new URL(u).host;
+        const deadline = Date.now() + 110000;
+        (async () => {
+          let last = 'not tried';
+          for (let i = 1; ; i++) {
+            try {
+              const r = await fetch(u, { signal: AbortSignal.timeout(10000) });
+              last = String(r.status);
+              if (r.status === 200) { console.log('GET', host + '/api/plugins ->', last, '(attempt ' + i + ')'); process.exit(0); }
+            } catch (e) { last = 'unreachable: ' + ((e.cause && e.cause.code) || e.message); }
+            if (Date.now() + 3000 > deadline) { console.log('GET', host + '/api/plugins ->', last, '(gave up after ' + i + ' attempts)'); process.exit(1); }
+            await new Promise((r) => setTimeout(r, 3000));
+          }
+        })();
+    timeout_s: 120
+  # The router writes its heartbeat at the end of each cycle (auriga-router.mjs cycle() finally,
+  # or the no-tenants branch), and the container runs the first cycle as soon as it starts. A
+  # heartbeat left on the auriga-state volume by the previous container proves nothing about
+  # this build, and an old or missing one must not roll back the deploy that fixes a dead
+  # router, so poll (5s apart) until the heartbeat is newer than this container's PID 1, with a
+  # deadline 15s under timeout_s. Container start = boot time + /proc/1/stat starttime (USER_HZ
+  # 100). If /proc cannot be read, fall back to "heartbeat at most 900s old".
   - name: router-heartbeat-fresh
     services: [auriga-consolidated-pilot]
     command:
       - node
       - -e
-      - >-
+      - |-
+        const fs = require('fs');
         const f = process.env.AURIGA_HEARTBEAT_FILE || '/var/lib/auriga/auriga-router.heartbeat';
-        let age; try { age = Math.round((Date.now() - require('fs').statSync(f).mtimeMs) / 1000); }
-        catch (e) { console.log('no heartbeat at', f + ':', e.code); process.exit(1); }
-        console.log('heartbeat age:', age + 's (limit 900s)');
-        process.exit(age <= 900 ? 0 : 1);
-    timeout_s: 30
+        let since = null;
+        try {
+          const up = parseFloat(fs.readFileSync('/proc/uptime', 'utf8'));
+          const st = fs.readFileSync('/proc/1/stat', 'utf8');
+          const ticks = Number(st.slice(st.lastIndexOf(')') + 2).split(' ')[19]);
+          if (up > 0 && ticks > 0) since = Date.now() - up * 1000 + ticks * 10;
+        } catch {}
+        const want = since ? 'written since container start (' + Math.round((Date.now() - since) / 1000) + 's ago)' : 'at most 900s old';
+        const deadline = Date.now() + 585000;
+        (async () => {
+          let last = 'not read';
+          for (;;) {
+            let m = null;
+            try { m = fs.statSync(f).mtimeMs; last = 'age ' + Math.round((Date.now() - m) / 1000) + 's'; }
+            catch (e) { last = 'no heartbeat at ' + f + ': ' + e.code; }
+            if (m !== null && (since ? m >= since - 1000 : Date.now() - m <= 900000)) {
+              let info = '';
+              try { const h = JSON.parse(fs.readFileSync(f, 'utf8')); info = ' aborted: ' + Boolean(h.aborted) + ' tenants/todo: ' + (h.tenants ?? h.todo ?? '?'); } catch {}
+              console.log('heartbeat', last + ',', want + info); process.exit(0);
+            }
+            if (Date.now() + 5000 > deadline) { console.log('heartbeat', last + ', wanted', want, '(gave up)'); process.exit(1); }
+            await new Promise((r) => setTimeout(r, 5000));
+          }
+        })();
+    timeout_s: 600
