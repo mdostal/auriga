@@ -119,7 +119,7 @@ test('GET /api/lanes: the stale threshold is configurable', async () => {
   assert.equal(body.runnerStatus, 'stopped');
 });
 
-test('GET /api/lanes: AURIGA_RUNNER_STALE_MS / AURIGA_CYCLE_MS set the threshold from env', async () => {
+test('GET /api/lanes: AURIGA_RUNNER_STALE_MS / AURIGA_SWEEP_SECONDS set the threshold from env', async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'auriga-lanes-hb-env-'));
   const heartbeatFile = path.join(dir, 'hb');
   fs.writeFileSync(heartbeatFile, JSON.stringify({ ts: new Date().toISOString() }));
@@ -133,9 +133,9 @@ test('GET /api/lanes: AURIGA_RUNNER_STALE_MS / AURIGA_CYCLE_MS set the threshold
     return s;
   };
   try {
-    assert.equal(await status({}), 'running'); // default 3 x 75s
-    assert.equal(await status({ AURIGA_CYCLE_MS: '10000' }), 'stopped'); // 3 x 10s < 60s
-    assert.equal(await status({ AURIGA_CYCLE_MS: '10000', AURIGA_RUNNER_STALE_MS: '120000' }), 'running');
+    assert.equal(await status({}), 'running'); // default 2 x 10 min sweep
+    assert.equal(await status({ AURIGA_SWEEP_SECONDS: '10' }), 'stopped'); // 2 x 10s < 60s
+    assert.equal(await status({ AURIGA_SWEEP_SECONDS: '10', AURIGA_RUNNER_STALE_MS: '120000' }), 'running');
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }

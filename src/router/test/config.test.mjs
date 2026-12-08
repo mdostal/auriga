@@ -16,7 +16,8 @@ import * as cfg from '../lib/config.mjs';
 test('AC1: AURIGA_CONFIG unset - CAPS matches expected defaults', () => {
   assert.ok(typeof cfg.CAPS.perCyclePerAgent === 'number', 'perCyclePerAgent must be a number');
   assert.ok(typeof cfg.CAPS.perCycleTotal === 'number', 'perCycleTotal must be a number');
-  assert.ok(typeof cfg.CAPS.cycleMs === 'number', 'cycleMs must be a number');
+  assert.ok(typeof cfg.CAPS.sweepMs === 'number', 'sweepMs must be a number');
+  assert.equal(cfg.CAPS.cycleMs, undefined, 'PANT-2102: no fixed cycle timer');
   assert.ok(typeof cfg.CAPS.verifyDelayMs === 'number', 'verifyDelayMs must be a number');
   assert.ok(typeof cfg.CAPS.perCycleReview === 'number', 'perCycleReview must be a number');
 });

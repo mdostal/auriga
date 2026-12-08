@@ -2,7 +2,9 @@
 // Auriga auto-router — the decide+assign layer that drains the Multica board.
 // Each cycle: scan board -> recover zombies -> select a small batch of
 // unassigned todos -> route by project lane (respecting caps) -> assign ->
-// verify a run started (rerun to force-enqueue if not) -> log -> sleep.
+// verify a run started (rerun to force-enqueue if not) -> log.
+// Cycles run on core-api bus events plus a declared ~10 min safety sweep
+// (PANT-2102, lib/event-trigger.mjs); there is no fixed cycle timer.
 //
 // SAFETY: single-instance via pidfile; non-destructive (only assign/rerun,
 // never delete/cancel); small per-cycle batches; runtime caps to avoid
@@ -14,7 +16,11 @@
 //   --max-assign N    hard cap on assignments this process (default: unlimited)
 //   --no-zombie       skip zombie recovery this run
 // Env overrides: AURIGA_PER_CYCLE_TOTAL, AURIGA_PER_CYCLE_PER_AGENT,
-//   AURIGA_CYCLE_MS, AURIGA_PIDFILE, AURIGA_LOG, AURIGA_HEARTBEAT_FILE.
+//   AURIGA_PIDFILE, AURIGA_LOG, AURIGA_HEARTBEAT_FILE.
+// Cycle triggers (PANT-2102, see lib/event-trigger.mjs): AURIGA_EVENTS_ENABLED,
+//   AURIGA_EVENTS_PORT, AURIGA_EVENTS_CALLBACK_URL, AURIGA_EVENTS_CONSUMER_ID,
+//   AURIGA_EVENTS_DEBOUNCE_MS, AURIGA_EVENTS_MIN_GAP_MS, AURIGA_SWEEP_ENABLED,
+//   AURIGA_SWEEP_SECONDS. AURIGA_CYCLE_MS is no longer read.
 // Logging: JSONL to stdout by default; to the AURIGA_LOG file when set.
 // Every cycle ends with one `cycle_summary` event and a heartbeat-file write
 // (see README "Observability").
@@ -45,6 +51,9 @@ import { loadExternalConfig } from './lib/config-loader.mjs';
 import { loadTenantConfigs, rotate } from './lib/tenant-configs.mjs';
 import { createCycleCounter, createLogger, defaultHeartbeatFile, DEFAULT_PIDFILE, writeHeartbeat } from './lib/observability.mjs';
 import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
+import { startCycleTriggers, triggerConfig } from './lib/event-trigger.mjs';
+import { createOperatorTokenSource } from './lib/adapters/pantheon-v2-l2/operator-token.mjs';
 
 // PANT-1385: a short hash of the router's own source (this file + the lane gate),
 // logged at start-up and on every `scan`, so the running code can be compared with
@@ -121,7 +130,8 @@ const MULTI_TENANT_ALLOWLIST = _allowlistRaw && _allowlistRaw.size > 0 ? _allowl
 // Apply env cap overrides.
 if (process.env.AURIGA_PER_CYCLE_TOTAL) cfg.CAPS.perCycleTotal = parseInt(process.env.AURIGA_PER_CYCLE_TOTAL, 10);
 if (process.env.AURIGA_PER_CYCLE_PER_AGENT) cfg.CAPS.perCyclePerAgent = parseInt(process.env.AURIGA_PER_CYCLE_PER_AGENT, 10);
-if (process.env.AURIGA_CYCLE_MS) cfg.CAPS.cycleMs = parseInt(process.env.AURIGA_CYCLE_MS, 10);
+// PANT-2102: AURIGA_CYCLE_MS set the old fixed cycle timer; it is gone (cycles
+// run on events + the safety sweep). main() logs a `deprecated_env` line if set.
 
 // ---- single-instance guard -------------------------------------------------
 function alive(pid) { try { process.kill(pid, 0); return true; } catch { return false; } }
@@ -149,6 +159,38 @@ function releaseLock() {
 const log = createLogger();
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// ---- cycle triggers (PANT-2102) ----------------------------------------------
+// The daemon (no --once) runs `pass(reason)` on core-api bus events and on the
+// declared safety sweep, never two at once (lib/event-trigger.mjs). `pass`
+// returns true once the process should stop (--max-assign reached). With
+// --once it runs exactly one pass, as before.
+async function runDaemonPasses(pass) {
+  if (process.env.AURIGA_CYCLE_MS) {
+    log('deprecated_env', { name: 'AURIGA_CYCLE_MS', note: 'ignored: cycles run on core-api events plus the safety sweep (AURIGA_SWEEP_SECONDS / AURIGA_SWEEP_ENABLED)' });
+  }
+  if (ONCE) { await pass('once'); return; }
+  let triggers = null;
+  let done = false;
+  const runCycle = async (reason) => {
+    if (done) return;
+    if (await pass(reason)) {
+      done = true;
+      // Deferred: stop() waits for the running cycle, which is this one.
+      if (triggers) setImmediate(() => void triggers.stop());
+    }
+  };
+  const tokenSource = createOperatorTokenSource({ exec: execFileSync, baseUrl: PANTHEON_API_URL.replace(/\/+$/, '') });
+  triggers = await startCycleTriggers({
+    runCycle,
+    config: triggerConfig(process.env, cfg.CAPS),
+    baseUrl: PANTHEON_API_URL,
+    tokenFor: () => tokenSource.tokenFor('POST'),
+    log,
+  });
+  if (done) await triggers.stop();
+  await triggers.stopped;
+}
 
 // s14: builds a fresh {backlog, spawn} adapter pair scoped to one tenant's
 // merged config -- mirrors defaultBacklog/defaultSpawn's own construction
@@ -620,6 +662,7 @@ export async function cycle(opts = {}) {
       ...(result && result.writesHeld ? { writes_held: result.writesHeld } : {}),
       blocked_runtimes: state.blockedRuntimes ? [...state.blockedRuntimes].sort() : [],
       dry_run: opts.dryRun ?? DRY,
+      ...(opts.trigger ? { trigger: opts.trigger } : {}),
     };
     try { baseLog('cycle_summary', summary); } catch {}
     if (opts.heartbeatFile) {
@@ -1682,17 +1725,17 @@ async function main() {
   const observedLimitStore = createObservedLimitStore();
   // PANT-1397: runtime failure streaks outlive each --once process too.
   const runtimeHealthStore = createRuntimeHealthStore();
-  do {
+  await runDaemonPasses(async (reason) => {
     try {
       const remaining = MAX_ASSIGN === Infinity ? Infinity : Math.max(0, MAX_ASSIGN - totalAssigned);
-      const result = await cycle({ cfg: liveCfg, maxAssign: remaining, heartbeatFile: HEARTBEAT_FILE, skipLimiter, observedLimitStore, runtimeHealthStore });
+      const result = await cycle({ cfg: liveCfg, maxAssign: remaining, heartbeatFile: HEARTBEAT_FILE, skipLimiter, observedLimitStore, runtimeHealthStore, trigger: reason });
       totalAssigned += result.assigned;
     } catch (e) {
       log('cycle_error', { error: e.message, stack: (e.stack || '').split('\n').slice(0, 3).join(' | ') });
     }
-    if (totalAssigned >= MAX_ASSIGN) { log('max_assign_reached', { assigned: totalAssigned }); break; }
-    if (!ONCE) await sleep(cfg.CAPS.cycleMs);
-  } while (!ONCE);
+    if (totalAssigned >= MAX_ASSIGN) { log('max_assign_reached', { assigned: totalAssigned }); return true; }
+    return false;
+  });
 
   log('stop', { assigned: totalAssigned });
   releaseLock();
@@ -1724,7 +1767,7 @@ async function mainMultiTenant() {
   const observedLimitStore = createObservedLimitStore();
   // PANT-1397: runtimes are shared by every tenant's agents, so is their health.
   const runtimeHealthStore = createRuntimeHealthStore();
-  do {
+  await runDaemonPasses(async (reason) => {
     let tenants = [];
     try {
       tenants = await loadTenantConfigs({ pantheonApiBaseUrl: PANTHEON_API_URL, baseCfg: liveCfg, allowlist: MULTI_TENANT_ALLOWLIST });
@@ -1746,7 +1789,7 @@ async function mainMultiTenant() {
           if (!skipLimiters.has(tenantId)) skipLimiters.set(tenantId, createSkipLimiter());
           const result = await cycle({
             backlog, spawn, cfg: tenantCfg, log: tenantLog(tenantId), tenantId, dryRun: DRY, maxAssign: remaining,
-            heartbeatFile: HEARTBEAT_FILE, skipLimiter: skipLimiters.get(tenantId), observedLimitStore, runtimeHealthStore,
+            heartbeatFile: HEARTBEAT_FILE, skipLimiter: skipLimiters.get(tenantId), observedLimitStore, runtimeHealthStore, trigger: reason,
           });
           totalAssigned += result.assigned;
           log('tenant_cycle_done', { tenant_id: tenantId, todo: result.todo, picked: result.picked, assigned: result.assigned });
@@ -1757,9 +1800,9 @@ async function mainMultiTenant() {
       rotation += 1;
     }
     iterations += 1;
-    if (totalAssigned >= MAX_ASSIGN) { log('max_assign_reached', { assigned: totalAssigned }); break; }
-    if (!ONCE) await sleep(cfg.CAPS.cycleMs);
-  } while (!ONCE);
+    if (totalAssigned >= MAX_ASSIGN) { log('max_assign_reached', { assigned: totalAssigned }); return true; }
+    return false;
+  });
 
   log('stop_multi_tenant', { iterations, assigned: totalAssigned });
   releaseLock();

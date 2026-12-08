@@ -316,14 +316,14 @@ test('checkHeartbeat: missing, fresh and stale', () => {
 test('bin/healthcheck.mjs exits 0 on a fresh heartbeat, 1 on a stale or missing one', () => {
   const file = path.join(tmpDir(), 'hb');
   const run = (extra = {}) => spawnSync(process.execPath, [path.join(ROUTER_DIR, 'bin/healthcheck.mjs')], {
-    env: { ...process.env, AURIGA_HEARTBEAT_FILE: file, AURIGA_CYCLE_MS: '1000', ...extra }, encoding: 'utf8',
+    env: { ...process.env, AURIGA_HEARTBEAT_FILE: file, AURIGA_SWEEP_SECONDS: '2', ...extra }, encoding: 'utf8',
   });
   assert.equal(run().status, 1, 'missing heartbeat is unhealthy');
   fs.writeFileSync(file, '{}');
   assert.equal(run().status, 0, 'fresh heartbeat is healthy');
   const old = new Date(Date.now() - 10_000);
   fs.utimesSync(file, old, old);
-  assert.equal(run().status, 1, 'older than 3 x AURIGA_CYCLE_MS is unhealthy');
+  assert.equal(run().status, 1, 'older than 2 x AURIGA_SWEEP_SECONDS is unhealthy');
   assert.equal(run({ AURIGA_HEALTH_MAX_AGE_MS: '60000' }).status, 0, 'AURIGA_HEALTH_MAX_AGE_MS overrides the default');
 });
 
