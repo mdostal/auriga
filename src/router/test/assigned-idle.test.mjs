@@ -549,3 +549,22 @@ test('PANT-1155: an older limit failure followed by a non-limit failure does not
   const actions = core.detectAssignedIdle([liveTodo('PANT-1119')], { 'PANT-1119': rows }, CFG, core.agentIdSet(CFG.AGENTS), LIVE_NOW);
   assert.equal(actions.length, 1);
 });
+
+// PANT-1232: once the limit has reset, the recovery continues the interrupted
+// run from its session instead of a plain rerun.
+test('PANT-1232: a ticket whose last run hit a provider limit carries that run for a rescue', () => {
+  const failedAt = new Date(OLD).toISOString();
+  const runs = { 'PAN-9': [{ id: 'run-9', agent_id: 'A', status: 'failed', error: "You've hit your session limit", created_at: failedAt, started_at: failedAt, completed_at: failedAt }] };
+  const [a] = core.detectAssignedIdle([assignedTodo('PAN-9', 'A')], runs, CFG, core.agentIdSet(CFG.AGENTS), NOW);
+  assert.equal(a.action, 'start');
+  assert.equal(a.rescueRunId, 'run-9');
+  assert.equal(a.rescueBranch, undefined);
+});
+
+test('PANT-1232: an ordinary failure is a plain rerun, not a rescue', () => {
+  const failedAt = new Date(OLD).toISOString();
+  const runs = { 'PAN-8': [{ id: 'run-8', agent_id: 'A', status: 'failed', error: 'tests failed', created_at: failedAt, started_at: failedAt, completed_at: failedAt }] };
+  const [a] = core.detectAssignedIdle([assignedTodo('PAN-8', 'A')], runs, CFG, core.agentIdSet(CFG.AGENTS), NOW);
+  assert.equal(a.action, 'start');
+  assert.equal(a.rescueRunId, undefined);
+});

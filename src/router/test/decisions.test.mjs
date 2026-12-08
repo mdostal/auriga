@@ -437,3 +437,37 @@ test('chooseReviewAgent trace: blocked runtime is the rejected reviewer\'s skip 
   assert.equal(chooseReviewAgent(cfg, {}, {}, new Set(['rt-review']), {}, trace), null);
   assert.deepEqual(trace.candidates, [{ agent: 'reviewer', runtime: 'rt-review', selected: false, skip: 'runtime_blocked' }]);
 });
+
+// ---- PANT-1232: rescue rerun ---------------------------------------------------
+// An assigned-idle ticket whose last run a provider limit interrupted is
+// continued from that run (spawn.rescueRun) once the limit has passed. An
+// adapter without rescueRun gets the plain rerun it got before.
+async function runRescueCycle({ withRescue }) {
+  const s = makeIssue({ status: 'todo', assignee_id: AGENTS['build-a'].id, created_at: hourAgo() });
+  const runs = { [s.identifier]: [{ id: 'run-limit', agent_id: AGENTS['build-a'].id, status: 'failed', error: "You've hit your session limit", created_at: hourAgo(), started_at: hourAgo(), completed_at: hourAgo() }] };
+  const { backlog, spawn } = createAdapters([s], runs);
+  const calls = [];
+  const rerunIssue = spawn.rerunIssue;
+  spawn.rerunIssue = (identifier, opts) => { calls.push(['rerunIssue', identifier]); return rerunIssue(identifier, opts); };
+  if (withRescue) spawn.rescueRun = (identifier, runId, opts) => { calls.push(['rescueRun', identifier, runId, opts?.branch ?? null]); };
+  const log = createLogSink();
+  await cycle({
+    backlog, spawn, cfg: makeCfg(), log, sleep: NOOP_SLEEP, dryRun: false, noZombie: false, tenantId: 'test-tenant',
+    loadTopology: () => TOPOLOGY, loadExternalConfig: () => ({}),
+    createRemoteBacklog: () => ({ createIssue: () => ({ identifier: 'REMOTE-1' }) }),
+  });
+  return { s, calls, log };
+}
+
+test('PANT-1232: assigned-idle rescues the run a provider limit interrupted', async () => {
+  const { s, calls, log } = await runRescueCycle({ withRescue: true });
+  assert.deepEqual(calls, [['rescueRun', s.identifier, 'run-limit', null]]);
+  assert.equal(log.byEvent('rescue_rerun').filter((e) => e.identifier === s.identifier).length, 1);
+  const [d] = decisionsFor(log, s.subject ?? s.identifier).filter((x) => x.action !== 'skip');
+  assert.equal(d.action, 'rerun');
+});
+
+test('PANT-1232: an adapter without rescueRun keeps the plain rerun', async () => {
+  const { s, calls } = await runRescueCycle({ withRescue: false });
+  assert.deepEqual(calls, [['rerunIssue', s.identifier]]);
+});

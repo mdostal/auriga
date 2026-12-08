@@ -160,6 +160,19 @@ function outputTokens(run) {
   return usage.reduce((n, u) => n + (Number(u && u.output_tokens) || 0), 0);
 }
 
+// PANT-1232: the run a provider limit interrupted, which a rescue rerun should
+// continue (Multica resumes its session with a forked transcript), or null.
+// Only the latest run counts, and only when it failed on a limit after doing
+// work: a run that produced no output has nothing to rescue, and a plain rerun
+// serves it as well. Call it once the quota hold has passed.
+export function rescueSourceRun(runs = [], now = Date.now()) {
+  const lr = latestRun(runs);
+  if (!lr || typeof lr.id !== 'string' || !lr.id) return null;
+  if (!lr.started_at || !isQuotaFailure(lr, now)) return null;
+  if (outputTokens(lr) === 0) return null;
+  return lr;
+}
+
 // What the run records say about why the given runs failed, for a give-up
 // comment. { kind: 'hang' } only when every run looks like a startup hang (no
 // error text, no output); otherwise { kind: 'error', error, count } quoting the
