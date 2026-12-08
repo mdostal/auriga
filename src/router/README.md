@@ -94,8 +94,34 @@ to the existing `cycle_error` / `tenant_cycle_error` line.
 | `blocked_runtimes` | Runtimes rate-limit-blocked by the end of the cycle (sorted). |
 | `dry_run` | Whether the cycle ran with `--dry-run`. |
 
-A healthy idle router shows `cycle_summary` every `AURIGA_CYCLE_MS` with
-`errors: 0` and zero pass counts. A wedged one stops emitting it.
+A healthy idle router shows `cycle_summary` at least once per safety sweep
+(`AURIGA_SWEEP_SECONDS`, 10 min by default) with `errors: 0` and zero pass
+counts. A wedged one stops emitting it. `trigger` says what started the cycle:
+`startup`, `sweep`, or the bus event type (e.g. `board:status-changed`).
+
+### When a cycle runs (PANT-2102)
+
+The daemon (no `--once`) no longer cycles on a fixed timer. It runs a cycle:
+
+- when core-api delivers a bus event that can give the router work: a board
+  change, an agent run that completed or failed (`agui:activity`),
+  `github:pr-merged`, or a `lane:*` / `worker:*` change. The router subscribes
+  through core-api (`POST /api/events/subscriptions`) and listens for the
+  callbacks on `AURIGA_EVENTS_PORT` (default 8791, `POST /events`,
+  `GET /healthz`). Events within `AURIGA_EVENTS_DEBOUNCE_MS` (3 s) run one
+  cycle, two cycle starts are at least `AURIGA_EVENTS_MIN_GAP_MS` (10 s) apart,
+  and an event during a cycle queues one follow-up. Cycles never overlap;
+- on the safety sweep, `AURIGA_SWEEP_SECONDS` (default 600) after the last
+  cycle ended. The sweep also re-posts the subscription. It is a declared timer
+  (see [`docs/TIMERS.md`](../../docs/TIMERS.md)); `AURIGA_SWEEP_ENABLED=0` turns
+  it off and leaves event-driven cycles working;
+- once at start.
+
+Set `AURIGA_EVENTS_CALLBACK_URL` to a URL core-api can reach (default
+`http://<hostname>:<port>/events`); `AURIGA_EVENTS_ENABLED=0` turns the
+subscription off (sweep only). A failed subscribe is retried with backoff and
+never stops cycles. `AURIGA_CYCLE_MS` is no longer read; setting it logs
+`deprecated_env`. `--once` is unchanged.
 
 ### `decision` event (decision records)
 
@@ -181,7 +207,9 @@ unless they pass `opts.heartbeatFile`.
 
 `bin/healthcheck.mjs` exits 0 while the heartbeat's mtime is newer than
 `AURIGA_HEALTH_MAX_AGE_MS`, and 1 when it is missing or stale. The default max
-age is 3 × `AURIGA_CYCLE_MS` (75 s default → 225 s). A cycle's own duration
+age is 2 × the safety sweep (`AURIGA_SWEEP_SECONDS`, 10 min default → 20 min).
+With the sweep off, an idle board writes no heartbeat, so set
+`AURIGA_HEALTH_MAX_AGE_MS` yourself. A cycle's own duration
 (verify sleeps, API latency) adds to the gap between heartbeats, so raise the
 limit if cycles routinely run long. It reads the same env as the router, so
 run it inside the router's container:
@@ -201,7 +229,7 @@ When the router and auriga-api run in separate containers, mount one volume
 
 - `AURIGA_HEARTBEAT_FILE` — auriga-api's `GET /api/lanes` reports
   `runnerStatus: running` while the heartbeat is newer than
-  `AURIGA_RUNNER_STALE_MS` (default 3 × `AURIGA_CYCLE_MS`), and
+  `AURIGA_RUNNER_STALE_MS` (default 2 × the safety sweep), and
   `runnerLastCycleAt` from the heartbeat's `ts`. The pidfile check remains a
   fallback for same-host runs.
 - `AURIGA_RECORDS_FILE` — the router also appends its `decision`, `verify_ok`,
