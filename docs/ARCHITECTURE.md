@@ -16,7 +16,7 @@ flowchart TB
 
     subgraph auriga["Auriga router — src/router/"]
         direction TB
-        scan["scan cycle\nauriga-router.mjs\n(~75s loop, pidfile-locked)"]
+        scan["scan cycle\nauriga-router.mjs\n(event-driven + 10 min sweep,\npidfile-locked)"]
         subgraph core["core.mjs — pure decision logic (unit-tested)"]
             filt["filter pool\nsmoke/scratch · human-todo · project scope"]
             hive["isHiveStory?\ncapability detection"]

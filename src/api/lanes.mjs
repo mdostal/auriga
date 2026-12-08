@@ -9,13 +9,11 @@
 // its pidfile on exit), so a pid check here always says `stopped`. When a
 // heartbeat file is configured (AURIGA_HEARTBEAT_FILE) or exists at its
 // default path, the router counts as running while the heartbeat is newer
-// than AURIGA_RUNNER_STALE_MS (default 3 x AURIGA_CYCLE_MS, the healthcheck's
-// threshold). The pidfile check stays as a fallback for same-host runs.
+// than AURIGA_RUNNER_STALE_MS (default 2 x the safety sweep, the healthcheck's
+// threshold; PANT-2102). The pidfile check stays as a fallback for same-host runs.
 import express from 'express';
 import fs from 'node:fs';
-import { checkHeartbeat, defaultHeartbeatFile } from '../router/lib/observability.mjs';
-
-const DEFAULT_CYCLE_MS = 75000;
+import { checkHeartbeat, defaultHeartbeatFile, defaultHeartbeatMaxAgeMs } from '../router/lib/observability.mjs';
 
 function routerAlive(pidfile) {
   if (!fs.existsSync(pidfile)) return false;
@@ -46,8 +44,7 @@ export function createLanesRouter(cfg, backlog, core, opts = {}) {
   const env = opts.env || process.env;
   const pidfile = opts.pidfile || env.AURIGA_PIDFILE || '/tmp/auriga-router.pid';
   const heartbeatFile = opts.heartbeatFile || defaultHeartbeatFile(env);
-  const cycleMs = parseInt(env.AURIGA_CYCLE_MS, 10) || cfg.CAPS?.cycleMs || DEFAULT_CYCLE_MS;
-  const staleMs = opts.staleMs || parseInt(env.AURIGA_RUNNER_STALE_MS, 10) || 3 * cycleMs;
+  const staleMs = opts.staleMs || parseInt(env.AURIGA_RUNNER_STALE_MS, 10) || defaultHeartbeatMaxAgeMs(env, cfg.CAPS);
   const nowFn = opts.now || (() => Date.now());
   const router = express.Router();
 

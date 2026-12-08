@@ -6,6 +6,8 @@ All notable changes to Auriga are documented in this file.
 
 ### Changed
 
+- **Router cycles run on core-api events, plus a declared 10 min safety sweep** (PANT-2102): the daemon no longer cycles every 75 s. It subscribes through core-api (`POST /api/events/subscriptions`) and runs a cycle when a board change, a finished agent run, a merged PR or a lane/worker change arrives on its callback (`AURIGA_EVENTS_PORT`, default 8791). Bursts coalesce over 3 s, cycle starts are at least 10 s apart, and cycles never overlap. A safety sweep runs a cycle 10 min after the last one ended (`AURIGA_SWEEP_SECONDS`), declared in `docs/TIMERS.md` and `TIMERS` in `src/router/lib/config.mjs`, with the off switch `AURIGA_SWEEP_ENABLED=0`. `CAPS.cycleMs` and `AURIGA_CYCLE_MS` are gone (setting the env logs `deprecated_env`). The heartbeat staleness default (healthcheck, `GET /api/lanes`) is now 2 × the sweep. `--once` is unchanged.
+
 - **Memory goes through Pantheon's core-api** (PANT-2104): `auriga memory recall`/`remember` now use core-api's `/api/memory/*` facade (`lib/adapters/pantheon-v2-l2/memory.mjs`) and send the operator token from the same source as the backlog/spawn adapters. They no longer call Mnemosyne directly. `--scope` is now core-api's memory client (a tenant id, or `pantheon`). It defaults to `AURIGA_MEMORY_CLIENT`, then `AURIGA_TENANT_ID`, then `pantheon`. A new `--repo` flag narrows memory to one of that client's repos. The direct-Mnemosyne adapter is no longer a fallback; set `AURIGA_MEMORY_ADAPTER=mnemosyne` to use it for a standalone Auriga with no Pantheon. A failed recall now prints its reason.
 
 ### Added

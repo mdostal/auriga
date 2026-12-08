@@ -144,8 +144,9 @@ npm run once       # one real cycle then exit (--once)
 ```
 
 Flags on `auriga-router.mjs`: `--once`, `--dry-run`, `--max-assign N`, `--no-zombie`.
-Env overrides: `AURIGA_PER_CYCLE_TOTAL`, `AURIGA_PER_CYCLE_PER_AGENT`, `AURIGA_CYCLE_MS`,
-`AURIGA_PIDFILE`, `AURIGA_LOG` (unset = JSONL to stdout), `AURIGA_HEARTBEAT_FILE`. Each cycle
+Env overrides: `AURIGA_PER_CYCLE_TOTAL`, `AURIGA_PER_CYCLE_PER_AGENT`,
+`AURIGA_SWEEP_SECONDS` / `AURIGA_SWEEP_ENABLED` (safety sweep, see [`docs/TIMERS.md`](docs/TIMERS.md)),
+`AURIGA_EVENTS_*` (core-api event triggers), `AURIGA_PIDFILE`, `AURIGA_LOG` (unset = JSONL to stdout), `AURIGA_HEARTBEAT_FILE`. Each cycle
 ends with a `cycle_summary` event and a heartbeat write; `bin/healthcheck.mjs` is the container
 healthcheck (see [`src/router/README.md`](src/router/README.md#observability)). Lane maps, agent IDs, and caps live in
 [`src/router/lib/config.mjs`](src/router/lib/config.mjs). See

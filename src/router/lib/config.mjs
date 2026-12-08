@@ -79,7 +79,12 @@ export const FOUNDER_CLAIM_MARKERS = _ext.FOUNDER_CLAIM_MARKERS ?? _ext.founder_
 export const CAPS = _ext.CAPS ?? {
   perCyclePerAgent: 2, // never mass-flip
   perCycleTotal: 5,
-  cycleMs: 75000,
+  // PANT-2102: no fixed cycle timer any more. Cycles run on core-api bus events
+  // (lib/event-trigger.mjs), coalesced over eventDebounceMs and at most one per
+  // eventMinGapMs, plus the declared safety sweep below (TIMERS).
+  sweepMs: 10 * 60 * 1000, // safety sweep: a cycle this long after the last one ended (AURIGA_SWEEP_SECONDS; AURIGA_SWEEP_ENABLED=0 = off)
+  eventDebounceMs: 3000, // a burst of events within this window runs one cycle
+  eventMinGapMs: 10_000, // least time between two cycle starts, however many events arrive
   zombieStaleMs: 20 * 60 * 1000, // 20 min
   zombieMaxAttempts: 3, // GH #75: cap bounded zombie-recovery retries before giving up (see core.mjs detectZombies)
   verifyDelayMs: 6000, // wait after assign before checking a run started
@@ -95,6 +100,22 @@ export const CAPS = _ext.CAPS ?? {
   redispatchCooldownMs: 15 * 60 * 1000, // IDEMPOTENT DISPATCH: never cascade-re-dispatch a story whose last run finished < 15 min ago (PAN-7771)
   decisionSkipWindowCycles: 10, // PANT-816: at most one `skip` decision record per issue per N cycles (see lib/decisions.mjs)
 };
+
+// PANT-2102: the router's declared timers (the rule is that nothing polls; a
+// timer that stays is listed, with its interval and its off switch, like
+// pantheon-v2's park-waker in docs/TIMERS.md). docs/TIMERS.md in this repo is
+// the prose register; test/event-trigger.test.mjs checks the two agree.
+export const TIMERS = [
+  {
+    name: 'router-safety-sweep',
+    where: 'src/router/lib/event-trigger.mjs createCycleScheduler (daemon loop in auriga-router.mjs)',
+    intervalMs: CAPS.sweepMs,
+    intervalEnv: 'AURIGA_SWEEP_SECONDS',
+    offSwitch: 'AURIGA_SWEEP_ENABLED=0',
+    why: 'Catches bus events lost in delivery or sent while the router was down, re-posts the core-api subscription, and drives assigned-idle recovery (assignedIdleStaleMs) on a quiet board.',
+    removedBy: 'Nothing planned: webhook delivery is best effort, so some sweep stays.',
+  },
+];
 
 // ============================================================================
 // BACK-HALF OF THE LOOP: review / ship lane (2026-07-31)

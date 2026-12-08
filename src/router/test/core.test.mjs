@@ -34,7 +34,7 @@ const CFG = {
   HIVE_LANE: ['auriga-build', 'mnemosyne-dev', 'votum-dev'],
   PROJECT_IDS: ['CONSUS', 'HEIMDALL', 'AURIGA', 'MINERVA', 'JANUS', 'PCORE'],
   PROJECT_NAMES: { CONSUS: 'Consus', HEIMDALL: 'Heimdall', AURIGA: 'Auriga', MINERVA: 'Minerva', JANUS: 'Janus', PCORE: 'Pantheon Core' },
-  CAPS: { perCyclePerAgent: 2, perCycleTotal: 5, cycleMs: 1000, zombieStaleMs: 20 * 60 * 1000, zombieMaxAttempts: 3, verifyDelayMs: 10, perCycleReview: 1 },
+  CAPS: { perCyclePerAgent: 2, perCycleTotal: 5, sweepMs: 1000, zombieStaleMs: 20 * 60 * 1000, zombieMaxAttempts: 3, verifyDelayMs: 10, perCycleReview: 1 },
   HUMAN_NAMES: ['mathew', 'dostal'],
 };
 

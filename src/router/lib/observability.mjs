@@ -97,6 +97,20 @@ export function writeHeartbeat(file, record) {
   fs.renameSync(tmp, file);
 }
 
+// PANT-2102: the router no longer cycles on a fixed 75 s timer. On an idle
+// board the only cycles are the safety sweep's (CAPS.sweepMs, 10 min;
+// AURIGA_SWEEP_SECONDS overrides), so a heartbeat is stale once it is older
+// than two sweeps. Mirrors lib/config.mjs CAPS.sweepMs without importing it
+// (the healthcheck must not load AURIGA_CONFIG). With the sweep switched off
+// (AURIGA_SWEEP_ENABLED=0) a quiet board writes no heartbeat at all: set
+// AURIGA_HEALTH_MAX_AGE_MS / AURIGA_RUNNER_STALE_MS to what fits.
+export const DEFAULT_SWEEP_MS = 10 * 60 * 1000;
+export function defaultHeartbeatMaxAgeMs(env = process.env, caps = {}) {
+  const seconds = Number(env.AURIGA_SWEEP_SECONDS);
+  const sweepMs = Number.isFinite(seconds) && seconds > 0 ? seconds * 1000 : (caps.sweepMs || DEFAULT_SWEEP_MS);
+  return 2 * sweepMs;
+}
+
 // Returns { ok, reason, ageMs }. Age comes from the file's mtime, which
 // writeHeartbeat() refreshes on every cycle.
 export function checkHeartbeat(file, maxAgeMs, now = Date.now()) {
