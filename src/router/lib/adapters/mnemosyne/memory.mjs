@@ -6,23 +6,17 @@
 // a memory miss or a fully-down service degrades to an empty/failed result,
 // it must never break the caller's own real work.
 //
-// DIRECT INTEGRATION, FOR NOW — flagged explicitly, mirroring
-// multica/backlog.mjs's own history before the pantheon-v2-l2 cutover
-// (PR #65): this repo's own standing architecture rule is "no direct
-// god-to-god calls, everything routes through Pantheon" (see
-// lib/adapters/pantheon-v2-l2/README.md's "NO ONE INTEGRATES DIRECTLY TO
-// MULTICA" framing). Checked live (2026-09-06): pantheon-v2's core-api has
-// NO memory-proxy route today (no /api/memory, nothing wrapping Mnemosyne) —
-// only a persona_root_scope_id field on the tenant registry anticipating
-// per-tenant Mnemosyne scoping, not a working proxy. Rather than block this
-// epic on Pantheon-side work that doesn't exist yet, this adapter talks to
-// Mnemosyne directly, exactly like multica/backlog.mjs did before
-// pantheon-v2-l2 existed — a future story cuts this over to a real Pantheon
-// proxy the same mechanical way, once one exists. Do not treat this file's
-// existence as license to build other direct god-to-god integrations
-// pre-emptively; this one is grounded in the same real, load-bearing
-// precedent.
-//
+// NOT AURIGA'S PRODUCTION PATH (PANT-2104). Auriga reaches memory through
+// Pantheon's core-api facade, /api/memory/* (pantheon-v2 core/api/memory.ts,
+// PANT-966/1047), via lib/adapters/pantheon-v2-l2/memory.mjs; that is the
+// default in bin/auriga.mjs. This file was written (t010, 2026-09-06) when
+// core-api had no memory route, which is no longer true. It stays only as an
+// explicit opt-in for a standalone Auriga with no Pantheon
+// (AURIGA_MEMORY_ADAPTER=mnemosyne), and is never a fallback for the core-api
+// path: Auriga's architecture rule is no direct god-to-god calls (see
+// lib/adapters/pantheon-v2-l2/README.md), and a deployed Mnemosyne refuses
+// /remember without its admin token, which Auriga does not hold.
+
 // execFile/fetch are INJECTED (never imported directly), matching this
 // codebase's established dependency-injection convention (see
 // multica/cli-runner.mjs's header comment for the fullest explanation) so

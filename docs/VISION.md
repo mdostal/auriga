@@ -81,8 +81,8 @@ separable.
 - **Real project registry** (epic `p6-project-registry`) — `auriga project scan`/`add`/`remove`/
   `list` replaces the router's old hand-edited project list with a real operator-facing CLI.
 - **MemoryAdapter + orchestrator topology registry** (epic `t010-memory-and-topology`) — a third
-  adapter interface (`recall`/`remember`, Mnemosyne-backed, direct-for-now since no Pantheon memory
-  proxy exists yet) plus `src/router/orchestrator-topology.json`: a plain parent/children tree node
+  adapter interface (`recall`/`remember`; first built against Mnemosyne directly, now through
+  core-api's `/api/memory/*` facade, PANT-2104) plus `src/router/orchestrator-topology.json`: a plain parent/children tree node
   an operator sets up by hand (`auriga orchestrator set-parent`/`add-child`/...).
 - **`core.mjs` decomposed** (epic `t011-core-decomposition`) — the pure decision core split from
   one 1189-line file into five focused, independently-tested modules
