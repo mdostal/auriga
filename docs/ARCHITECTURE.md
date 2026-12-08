@@ -82,9 +82,8 @@ state (`src/router/test/core.test.mjs`, `squad.test.mjs`, `cascade.test.mjs`).
 | `src/router/supervisor.sh` | Keeps exactly one router process alive, restarts on death. |
 | `src/router/test/` | Unit + loop-level e2e suite (`node --test`). |
 | `scripts/` | Operational scripts — human-queue export, bulk reassign/reroute helpers. |
-| `src/engine/` | Recovered TypeScript routing engine (adapters, escalation, verifier pool) from the legacy `pantheon-orchestrator` — a design source, **not yet integrated** with the live router. See `src/engine/PROVENANCE.md`. |
-| `src/api/`, `src/domain/`, `src/repository/` | Read-only content API surface for downstream tools (see [INTEGRATION.md](INTEGRATION.md)). |
-| `docs/` | This doc, [VISION.md](VISION.md) (trajectory), [review-squad.md](review-squad.md) (review-squad design), [INTEGRATION.md](INTEGRATION.md) (content API). |
+| `src/api/` | Read-only Config-Expose API handlers (config, lanes, gaps, decisions) served by `src/server.mjs`. |
+| `docs/` | This doc, [VISION.md](VISION.md) (trajectory), [review-squad.md](review-squad.md) (review-squad design). |
 
 ## Where this sits in Pantheon
 

@@ -172,9 +172,8 @@ on. Neither package is a dependency of the router; each has its own `package.jso
 projects through Pantheon's `core-api`. Capability-aware routing, pure-code state-machine
 transitions, the review squad, and orchestrator hand-up are merged on `dev`; the root `npm test`
 suite runs 760+ tests (650+ of them router tests). The older TypeScript routing-engine snapshot
-recovered from `pantheon-orchestrator` sits in [`src/engine/`](src/engine/) as reference material
-only. It is not wired into the router, and the `feat/routing-engine` branch it came from is
-abandoned. See [docs/VISION.md](docs/VISION.md) for the trajectory and where to jump in.
+recovered from `pantheon-orchestrator` was deleted as unused (PANT-2103); it remains in git history.
+See [docs/VISION.md](docs/VISION.md) for the trajectory and where to jump in.
 
 > Note: `mdostal/pantheon-orchestrator` is **LEGACY** — Auriga code that used to live there has been
 > moved into this repo.
