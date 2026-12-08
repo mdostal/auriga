@@ -75,6 +75,13 @@ function makeWritesReady(tokenSource) {
   return () => (tokenSource && typeof tokenSource.ready === 'function' ? tokenSource.ready() : { ok: true });
 }
 
+// The process-wide operator-token source for a core-api base URL, for an
+// adapter outside this file (lib/adapters/pantheon-v2-l2/memory.mjs, PANT-2104)
+// so it shares the one lookup instead of doing its own.
+export function sharedOperatorTokenSource(baseUrl, exec = execFileSync) {
+  return operatorTokenFor({}, exec, String(baseUrl).replace(/\/+$/, ''));
+}
+
 function adapterBaseUrl(cfg) {
   return (cfg.baseUrl || process.env.PANTHEON_API_URL || DEFAULT_BASE_URL).replace(/\/+$/, '');
 }
