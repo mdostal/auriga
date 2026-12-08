@@ -4,6 +4,10 @@ All notable changes to Auriga are documented in this file.
 
 ## [Unreleased]
 
+### Changed
+
+- **Memory goes through Pantheon's core-api** (PANT-2104): `auriga memory recall`/`remember` now use core-api's `/api/memory/*` facade (`lib/adapters/pantheon-v2-l2/memory.mjs`) and send the operator token from the same source as the backlog/spawn adapters. They no longer call Mnemosyne directly. `--scope` is now core-api's memory client (a tenant id, or `pantheon`). It defaults to `AURIGA_MEMORY_CLIENT`, then `AURIGA_TENANT_ID`, then `pantheon`. A new `--repo` flag narrows memory to one of that client's repos. The direct-Mnemosyne adapter is no longer a fallback; set `AURIGA_MEMORY_ADAPTER=mnemosyne` to use it for a standalone Auriga with no Pantheon. A failed recall now prints its reason.
+
 ### Added
 
 - **Deploy smoke checks** (tb-04, PANT-1627): `.pantheon/smoke.yaml` declares what Pantheon's `pantheon-redeploy` checks after liveness on every new deploy of auriga. `auriga-ui` gets HTTP checks on `/` and `/api/epics` (port 4872). `auriga-api` and `auriga-consolidated-pilot` have no published port, so they get command checks run in their container: `/healthz` and `/api/config` for the API (retried for up to 25 s, since the server may still be starting), and for the router that its config loads, core-api answers on `PANTHEON_API_URL` (retried for up to 110 s, since a full redeploy recreates core-api too), and the router in the new container has finished a cycle (it waits up to 585 s for a heartbeat newer than the container's start, so a stale or missing heartbeat from the old build never rolls back the deploy that fixes it). A failing check rolls the deploy back. The checks are read-only and print status codes, counts and ages only.

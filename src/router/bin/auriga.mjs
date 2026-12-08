@@ -7,8 +7,8 @@
 //   auriga project add <id> [--name "..."] [--notes "..."] [--lane <agent>[,<agent>...]] [--child <childId> | --no-child]
 //   auriga project remove <id>
 //   auriga project list
-//   auriga memory recall <query> [--scope <id>] [--hits N]
-//   auriga memory remember <text> [--scope <id>] [--tag <tag>]
+//   auriga memory recall <query> [--scope <client>] [--repo <repo>] [--hits N]
+//   auriga memory remember <text> [--scope <client>] [--repo <repo>] [--tag <tag>]
 //   auriga orchestrator set-parent <id> [--notes "..."]
 //   auriga orchestrator clear-parent
 //   auriga orchestrator add-child <id> [--notes "..."]
@@ -25,7 +25,8 @@
 // this"), does not duplicate any project-registry logic (that's
 // lib/project-registry.mjs's scan/upsert/remove functions, p6-project-cli —
 // same split, mirrored precisely), does not duplicate any memory-adapter
-// logic (that's lib/adapters/mnemosyne/memory.mjs's recall/remember, t010 —
+// logic (that's lib/adapters/pantheon-v2-l2/memory.mjs's recall/remember,
+// PANT-2104; t010 first built it over Mnemosyne direct —
 // same split again), and does not duplicate any orchestrator-topology logic
 // (that's lib/orchestrator-topology.mjs's set/clear/add/remove functions,
 // t010 — same split a third time).
@@ -48,6 +49,7 @@ import {
   removeProject,
 } from '../lib/project-registry.mjs';
 import { PANTHEON_BOARD_SENTINEL } from '../lib/adapters/pantheon-v2-l2/index.mjs';
+import { createPantheonMemoryAdapter } from '../lib/adapters/pantheon-v2-l2/memory.mjs';
 import { createMnemosyneMemoryAdapter } from '../lib/adapters/mnemosyne/memory.mjs';
 import { createStubMemoryAdapter } from '../lib/adapters/stub/memory.mjs';
 import {
@@ -68,8 +70,8 @@ function usage() {
     '       auriga project add <id> [--name "..."] [--notes "..."] [--lane <agent>[,<agent>...]] [--child <childId> | --no-child]',
     '       auriga project remove <id>',
     '       auriga project list',
-    '       auriga memory recall <query> [--scope <id>] [--hits N]',
-    '       auriga memory remember <text> [--scope <id>] [--tag <tag>]',
+    '       auriga memory recall <query> [--scope <client>] [--repo <repo>] [--hits N]',
+    '       auriga memory remember <text> [--scope <client>] [--repo <repo>] [--tag <tag>]',
     '       auriga orchestrator set-parent <id> [--notes "..."]',
     '       auriga orchestrator clear-parent',
     '       auriga orchestrator add-child <id> [--notes "..."]',
@@ -343,22 +345,24 @@ export function runProjectList(deps = {}) {
 }
 
 // ---- memory subcommand family ----------------------------------------------
-// All real logic (recall/remember over Mnemosyne) lives in
-// lib/adapters/mnemosyne/memory.mjs — see this file's header comment. The
-// functions below own argv extraction and result formatting only, mirroring
-// the project subcommand family's own deps-injection shape so tests never
-// need a real Mnemosyne service/CLI.
+// All real logic (recall/remember through core-api's /api/memory/* facade)
+// lives in lib/adapters/pantheon-v2-l2/memory.mjs — see this file's header
+// comment. The functions below own argv extraction and result formatting
+// only, mirroring the project subcommand family's own deps-injection shape so
+// tests never need a real core-api or Mnemosyne.
 
 /**
- * Default recall/remember scope when `--scope` is absent: this instance's
- * own tenant/instance identity (see auriga-router.mjs's own
- * AURIGA_TENANT_ID/AURIGA_INSTANCE_ID precedent), falling back to a plain
- * 'default' scope for an unscoped standalone instance.
+ * Default recall/remember scope when `--scope` is absent. The scope is
+ * core-api's memory CLIENT (a tenant id, or "pantheon"), so this is
+ * AURIGA_MEMORY_CLIENT, else this instance's tenant (AURIGA_TENANT_ID), else
+ * "pantheon": Auriga is a Pantheon god, and the multi-tenant pilot runs with
+ * no tenant id of its own. AURIGA_INSTANCE_ID is not a client and is no
+ * longer used here (PANT-2104).
  * @param {NodeJS.ProcessEnv} [env]
  * @returns {string}
  */
 function defaultMemoryScope(env = process.env) {
-  return env.AURIGA_TENANT_ID || env.AURIGA_INSTANCE_ID || 'default';
+  return env.AURIGA_MEMORY_CLIENT || env.AURIGA_TENANT_ID || 'pantheon';
 }
 
 /**
@@ -371,7 +375,10 @@ function defaultMemoryScope(env = process.env) {
  * a JSON string matching createStubMemoryAdapter's seedData shape) lets
  * test/memory-cli.test.mjs exercise these commands against a real spawned
  * `auriga` process with zero real network/CLI access. Unset in normal
- * operation, so production behavior is the real Mnemosyne adapter.
+ * operation, so production behavior is core-api's memory facade
+ * (PANT-2104). AURIGA_MEMORY_ADAPTER=mnemosyne is an explicit opt-in for a
+ * standalone Auriga with no Pantheon: it talks to Mnemosyne directly
+ * (lib/adapters/mnemosyne/memory.mjs) and is never a fallback.
  * @param {NodeJS.ProcessEnv} [env]
  * @returns {import('../lib/adapters/memory-adapter.mjs').MemoryAdapter}
  */
@@ -380,13 +387,14 @@ function resolveMemoryAdapter(env = process.env) {
     const seed = env.AURIGA_STUB_MEMORY_SEED ? JSON.parse(env.AURIGA_STUB_MEMORY_SEED) : {};
     return createStubMemoryAdapter(seed);
   }
-  return createMnemosyneMemoryAdapter();
+  if (env.AURIGA_MEMORY_ADAPTER === 'mnemosyne') return createMnemosyneMemoryAdapter();
+  return createPantheonMemoryAdapter();
 }
 
 /**
- * `auriga memory recall <query> [--scope] [--hits]`.
+ * `auriga memory recall <query> [--scope] [--repo] [--hits]`.
  * @param {string|undefined} query
- * @param {{ scope?: string, hits?: number }} flags
+ * @param {{ scope?: string, repo?: string, hits?: number }} flags
  * @param {{ memory?: import('../lib/adapters/memory-adapter.mjs').MemoryAdapter }} [deps]
  * @returns {Promise<{ ok: boolean, message: string }>}
  */
@@ -394,10 +402,11 @@ export async function runMemoryRecall(query, flags, deps = {}) {
   if (!query) return { ok: false, message: 'error: auriga memory recall requires <query>\n' };
   const memory = deps.memory || resolveMemoryAdapter();
   const scope = flags.scope || defaultMemoryScope();
-  const result = await memory.recall(query, scope, { hits: flags.hits });
+  const result = await memory.recall(query, scope, { hits: flags.hits, ...(flags.repo ? { repo: flags.repo } : {}) });
 
   if (!result.total_hits) {
-    return { ok: true, message: `auriga memory recall "${query}" (scope=${scope})\n  no results (via=${result.via})\n` };
+    const why = result.service_error ? `, ${result.service_error}` : '';
+    return { ok: true, message: `auriga memory recall "${query}" (scope=${scope})\n  no results (via=${result.via}${why})\n` };
   }
   const lines = [`auriga memory recall "${query}" (scope=${scope})`, `  ${result.total_hits} hit(s) (via=${result.via}):`];
   for (const s of result.scopes || []) {
@@ -410,9 +419,9 @@ export async function runMemoryRecall(query, flags, deps = {}) {
 }
 
 /**
- * `auriga memory remember <text> [--scope] [--tag]`.
+ * `auriga memory remember <text> [--scope] [--repo] [--tag]`.
  * @param {string|undefined} text
- * @param {{ scope?: string, tag?: string }} flags
+ * @param {{ scope?: string, repo?: string, tag?: string }} flags
  * @param {{ memory?: import('../lib/adapters/memory-adapter.mjs').MemoryAdapter }} [deps]
  * @returns {Promise<{ ok: boolean, message: string }>}
  */
@@ -420,7 +429,7 @@ export async function runMemoryRemember(text, flags, deps = {}) {
   if (!text) return { ok: false, message: 'error: auriga memory remember requires <text>\n' };
   const memory = deps.memory || resolveMemoryAdapter();
   const scope = flags.scope || defaultMemoryScope();
-  const result = await memory.remember(text, scope, { tag: flags.tag });
+  const result = await memory.remember(text, scope, { tag: flags.tag, ...(flags.repo ? { repo: flags.repo } : {}) });
 
   if (!result.remembered) {
     return { ok: false, message: `error: memory write failed (via=${result.via}${result.service_error ? `, ${result.service_error}` : ''})\n` };
@@ -581,7 +590,7 @@ async function main() {
   if (cmd === 'memory' && sub === 'recall') {
     const query = argv[2];
     const hitsFlag = parseFlagValue(argv, '--hits');
-    const flags = { scope: parseFlagValue(argv, '--scope'), hits: hitsFlag ? Number(hitsFlag) : undefined };
+    const flags = { scope: parseFlagValue(argv, '--scope'), repo: parseFlagValue(argv, '--repo'), hits: hitsFlag ? Number(hitsFlag) : undefined };
     const result = await runMemoryRecall(query, flags);
     (result.ok ? process.stdout : process.stderr).write(result.message);
     if (!result.ok) process.exitCode = 1;
@@ -590,7 +599,7 @@ async function main() {
 
   if (cmd === 'memory' && sub === 'remember') {
     const text = argv[2];
-    const flags = { scope: parseFlagValue(argv, '--scope'), tag: parseFlagValue(argv, '--tag') };
+    const flags = { scope: parseFlagValue(argv, '--scope'), repo: parseFlagValue(argv, '--repo'), tag: parseFlagValue(argv, '--tag') };
     const result = await runMemoryRemember(text, flags);
     (result.ok ? process.stdout : process.stderr).write(result.message);
     if (!result.ok) process.exitCode = 1;
