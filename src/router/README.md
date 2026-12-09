@@ -353,10 +353,22 @@ names to Heimdall lane IDs, for example:
 Keys may be agent names or Multica agent IDs; a name entry wins. The live
 daemon also loads the shipped map `src/router/config/agent-lanes.json`
 (ID-keyed, since agent names repeat across tenants), or the file named by
-`AURIGA_AGENT_LANES_FILE`. `AGENT_LANES` in `AURIGA_CONFIG` overrides it per
-key, and a tenant config's `AGENT_LANES` merges over both. Tests and library
-callers get no shipped map: only the daemon entry points load it.
-This is explicit operator configuration; caps and lane lists are unchanged.
+`AURIGA_AGENT_LANES_FILE`. Tests and library callers get no shipped map: only
+the daemon entry points load it.
+
+Since PANT-1676 (PANT-1602) the shipped file is the **fallback** map. Each
+cycle reads Pantheon's derived lane map (`GET /api/runners/lane-map` on
+core-api, `PANTHEON_API_URL`, three-second timeout — `lib/lane-map.mjs`) and
+routes by its agent→lane index, so a lane or agent added in Heimdall or
+Multica shows up without editing `agent-lanes.json` or restarting. Precedence,
+strongest first: operator pins (`AGENT_LANES` entries in `AURIGA_CONFIG` or a
+tenant config that are not in the fallback file), then the derived map, then
+the fallback file. When the endpoint is unreachable, errors, or lane sync has
+no report yet (`enabled: false` / `pending: true`), the cycle keeps routing
+from the fallback file + pins and logs `lane_map_fallback` once per outage
+(again only after a recovery). Every `scan` record carries `laneMapSource`
+(`live` or `fallback`) and, when live, `laneMapGeneratedAt`. This is explicit
+operator configuration; caps and lane lists are unchanged.
 Unmapped agents and unknown lane IDs retain their existing eligibility.
 Set `HEIMDALL_URL` to the sensing service (default `http://heimdall:4870`).
 When mappings exist, each cycle reads `GET /lanes` with a three-second timeout.

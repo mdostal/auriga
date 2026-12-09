@@ -47,6 +47,7 @@ import { dispatchEligible, isRateLimitError } from './lib/dispatch-guards.mjs';
 import { holdMetadata, modelOverrideConfig, planDispatchFromRoute } from './lib/model-override.mjs';
 import { buildDecision, capsSnapshot, createSkipLimiter, laneReason } from './lib/decisions.mjs';
 import { readDiskBackoff } from './lib/disk-backoff.mjs';
+import { readDerivedLaneMap, withDerivedAgentLanes } from './lib/lane-map.mjs';
 import { loadRealTopology, resolveParentBoardConfig, resolveChildBoardConfigs } from './lib/orchestrator-topology.mjs';
 import { loadExternalConfig } from './lib/config-loader.mjs';
 import { loadTenantConfigs, rotate } from './lib/tenant-configs.mjs';
@@ -695,10 +696,32 @@ function readAgentRoster(backlog, logImpl) {
 async function runCycle(opts, state) {
   const backlog = opts.backlog || defaultBacklog;
   const spawn = opts.spawn || defaultSpawn;
-  const laneState = opts.readLaneState || Object.keys((opts.cfg || cfg).AGENT_LANES || {}).length
+  // PANT-1676: Pantheon's derived agent->lane index replaces the hand-kept
+  // shipped map for this cycle; operator pins still win, and an unreachable
+  // endpoint (or no report yet) keeps routing from the JSON file. Read before
+  // lane gating so withLaneState sees the effective map. The fallback is logged
+  // once per process when first seen, not every cycle of an outage (the daemon
+  // passes opts.laneMapLogState across cycles; --once re-reads each process).
+  const baseCfg = opts.cfg || cfg;
+  // NODE_TEST_CONTEXT: imported tests never reach the network for this read
+  // (same guard as the disk-backoff read below); they inject opts.readDerivedLaneMap.
+  const derivedSnapshot = opts.readDerivedLaneMap
+    ? await opts.readDerivedLaneMap(opts.derivedLaneMapOpts || {})
+    : process.env.NODE_TEST_CONTEXT
+      ? { agents: {}, generatedAt: null, mode: null, error: null, source: 'fallback' }
+      : await readDerivedLaneMap(opts.derivedLaneMapOpts || {});
+  const laneMapLogState = opts.laneMapLogState || state;
+  if (derivedSnapshot.error && derivedSnapshot.source === 'fallback' && !laneMapLogState.laneMapFallbackLogged) {
+    laneMapLogState.laneMapFallbackLogged = true;
+    (opts.log || log)('lane_map_fallback', { error: derivedSnapshot.error, note: 'routing from agent-lanes.json + config pins' });
+  } else if (derivedSnapshot.source === 'live') {
+    laneMapLogState.laneMapFallbackLogged = false;
+  }
+  const cycleCfg = withDerivedAgentLanes(baseCfg, derivedSnapshot, opts.agentLanesFallback || {});
+  const laneState = opts.readLaneState || Object.keys(cycleCfg.AGENT_LANES || {}).length
     ? await (opts.readLaneState || readLaneState)() : { lanes: [], error: null, source: null };
   // PANT-1603: agents archived in Multica are out, whatever config says.
-  const cfgImpl = withAgentRoster(withLaneState(opts.cfg || cfg, laneState), readAgentRoster(backlog, opts.log));
+  const cfgImpl = withAgentRoster(withLaneState(cycleCfg, laneState), readAgentRoster(backlog, opts.log));
   const coreImpl = opts.core || core;
   const logImpl = opts.log;
   const sleepImpl = opts.sleep || sleep;
@@ -910,6 +933,9 @@ async function runCycle(opts, state) {
     // PANT-1385: proves which code and lane map this cycle ran with.
     build: BUILD_FINGERPRINT,
     agentLanes: Object.keys(cfgImpl.AGENT_LANES || {}).length,
+    // PANT-1676: 'live' = Pantheon's derived lane map; 'fallback' = agent-lanes.json + pins.
+    laneMapSource: derivedSnapshot.source,
+    ...(derivedSnapshot.generatedAt ? { laneMapGeneratedAt: derivedSnapshot.generatedAt } : {}),
     ...laneStateFields(cfgImpl.laneState),
     // PANT-1445: lanes this cycle took out on a provider limit seen on their runs.
     lanesLimitObserved: (cfgImpl.observedLaneLimits || []).map((l) => l.laneId),
@@ -1726,8 +1752,12 @@ function handOffToBoard(identifier, { board, event, metadataKey, comment }, { is
 // PANT-1278: the live daemon adds the shipped agent->lane map
 // (src/router/config/agent-lanes.json) under AURIGA_CONFIG's AGENT_LANES, which
 // wins. Loaded here, not at config import, so imported tests never read Heimdall.
+// PANT-1676: the file is now the FALLBACK map — each cycle prefers Pantheon's
+// derived lane map (lib/lane-map.mjs); only operator pins (AURIGA_CONFIG /
+// tenant AGENT_LANES entries not in the file) still outrank the derived map.
 function withShippedAgentLanes(base) {
-  return { ...base, AGENT_LANES: { ...loadAgentLanesFile(), ...base.AGENT_LANES } };
+  const fallback = loadAgentLanesFile();
+  return { cfg: { ...base, AGENT_LANES: { ...fallback, ...base.AGENT_LANES } }, agentLanesFallback: fallback };
 }
 
 // PANT-1385: a start-up line that shows the lane gate is actually wired. Live, CD
@@ -1749,7 +1779,7 @@ async function main() {
   process.on('SIGINT', () => { releaseLock(); process.exit(0); });
   process.on('SIGTERM', () => { releaseLock(); process.exit(0); });
 
-  const liveCfg = withShippedAgentLanes(cfg);
+  const { cfg: liveCfg, agentLanesFallback } = withShippedAgentLanes(cfg);
   log('start', { pid: process.pid, once: ONCE, dry: DRY, maxAssign: MAX_ASSIGN === Infinity ? null : MAX_ASSIGN, caps: cfg.CAPS, ...startupLaneInfo(liveCfg) });
   let totalAssigned = 0;
   // PANT-816: skip decisions are rate-limited across cycles, so the limiter outlives each cycle.
@@ -1758,10 +1788,12 @@ async function main() {
   const observedLimitStore = createObservedLimitStore();
   // PANT-1397: runtime failure streaks outlive each --once process too.
   const runtimeHealthStore = createRuntimeHealthStore();
+  // PANT-1676: the lane-map fallback is logged once per outage, not every cycle.
+  const laneMapLogState = {};
   await runDaemonPasses(async (reason) => {
     try {
       const remaining = MAX_ASSIGN === Infinity ? Infinity : Math.max(0, MAX_ASSIGN - totalAssigned);
-      const result = await cycle({ cfg: liveCfg, maxAssign: remaining, heartbeatFile: HEARTBEAT_FILE, skipLimiter, observedLimitStore, runtimeHealthStore, trigger: reason });
+      const result = await cycle({ cfg: liveCfg, agentLanesFallback, laneMapLogState, maxAssign: remaining, heartbeatFile: HEARTBEAT_FILE, skipLimiter, observedLimitStore, runtimeHealthStore, trigger: reason });
       totalAssigned += result.assigned;
     } catch (e) {
       log('cycle_error', { error: e.message, stack: (e.stack || '').split('\n').slice(0, 3).join(' | ') });
@@ -1787,7 +1819,7 @@ async function mainMultiTenant() {
   process.on('SIGINT', () => { releaseLock(); process.exit(0); });
   process.on('SIGTERM', () => { releaseLock(); process.exit(0); });
 
-  const liveCfg = withShippedAgentLanes(cfg);
+  const { cfg: liveCfg, agentLanesFallback } = withShippedAgentLanes(cfg);
   log('start_multi_tenant', { pid: process.pid, once: ONCE, dry: DRY, pantheonApiUrl: PANTHEON_API_URL, ...startupLaneInfo(liveCfg) });
   let rotation = 0;
   let iterations = 0;
@@ -1800,6 +1832,8 @@ async function mainMultiTenant() {
   const observedLimitStore = createObservedLimitStore();
   // PANT-1397: runtimes are shared by every tenant's agents, so is their health.
   const runtimeHealthStore = createRuntimeHealthStore();
+  // PANT-1676: one derived lane map serves every tenant (lanes are provider accounts).
+  const laneMapLogState = {};
   await runDaemonPasses(async (reason) => {
     let tenants = [];
     try {
@@ -1821,7 +1855,7 @@ async function mainMultiTenant() {
           const { backlog, spawn } = getTenantAdapters(tenantAdapters, tenantId, tenantCfg);
           if (!skipLimiters.has(tenantId)) skipLimiters.set(tenantId, createSkipLimiter());
           const result = await cycle({
-            backlog, spawn, cfg: tenantCfg, log: tenantLog(tenantId), tenantId, dryRun: DRY, maxAssign: remaining,
+            backlog, spawn, cfg: tenantCfg, agentLanesFallback, laneMapLogState, log: tenantLog(tenantId), tenantId, dryRun: DRY, maxAssign: remaining,
             heartbeatFile: HEARTBEAT_FILE, skipLimiter: skipLimiters.get(tenantId), observedLimitStore, runtimeHealthStore, trigger: reason,
           });
           totalAssigned += result.assigned;
