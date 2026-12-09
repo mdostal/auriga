@@ -26,6 +26,7 @@ export const DECISION_REASONS = Object.freeze([
   'assignee_runtime_blocked', 'per_cycle_per_agent_cap',
   // skip: pass-local
   'no_capacity', 'no_capable_lane', 'no_available_lane', 'give_up_max_attempts', 'unknown_child', 'child_unreachable',
+  'disk_backoff',
 ]);
 
 const REASON_SET = new Set(DECISION_REASONS);

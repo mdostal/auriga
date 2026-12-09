@@ -46,6 +46,7 @@ import { assignmentMetadata } from './lib/fingerprint.mjs';
 import { dispatchEligible, isRateLimitError } from './lib/dispatch-guards.mjs';
 import { holdMetadata, modelOverrideConfig, planDispatchFromRoute } from './lib/model-override.mjs';
 import { buildDecision, capsSnapshot, createSkipLimiter, laneReason } from './lib/decisions.mjs';
+import { readDiskBackoff } from './lib/disk-backoff.mjs';
 import { loadRealTopology, resolveParentBoardConfig, resolveChildBoardConfigs } from './lib/orchestrator-topology.mjs';
 import { loadExternalConfig } from './lib/config-loader.mjs';
 import { loadTenantConfigs, rotate } from './lib/tenant-configs.mjs';
@@ -1141,6 +1142,33 @@ async function runCycle(opts, state) {
     // identifier -> model of this cycle's per-task overrides (PANT-1327), so a
     // forced rerun after an override assign keeps the same model.
     modelOverrides: new Map(),
+    diskBackoff: false,
+  };
+  // PANT-1235: while core-api says the Docker VM disk is in back-off, do not
+  // start new work (new assigns, cascade, zombie recovery, assigned-idle
+  // reruns). Reviews and unassigns still run. Unreachable or 502 fails open.
+  // Tests inject opts.readDiskBackoff; under node:test the live read is skipped
+  // unless injected, so a full hive disk cannot flake the suite.
+  {
+    const readDisk = opts.readDiskBackoff
+      || (process.env.NODE_TEST_CONTEXT ? null : () => readDiskBackoff({ baseUrl: PANTHEON_API_URL }));
+    if (readDisk) {
+      try {
+        const disk = await readDisk();
+        if (disk && disk.backoff) {
+          dc.diskBackoff = true;
+          logImpl('disk_backoff', { status: disk.status ?? 503 });
+        }
+      } catch (e) {
+        logImpl('disk_backoff_error', { error: e.message });
+      }
+    }
+  }
+  const blockedByDisk = (identifier, pass) => {
+    if (!dc.diskBackoff) return false;
+    logImpl('skip', { identifier, pass, reason: 'disk-backoff' });
+    skipDecision(dc, { identifier, pass, reason: 'disk-backoff' });
+    return true;
   };
   for (const issue of issues) {
     if (!cfgImpl.PROJECT_IDS.includes(issue.project_id) ||
@@ -1169,6 +1197,7 @@ async function runCycle(opts, state) {
     let cascadeFired = 0;
     for (const c of cascades) {
       const issueObj = issues.find((i) => i.id === c.issueId) || { identifier: c.identifier };
+      if (blockedByDisk(c.identifier, 'cascade')) continue;
       const pre = dispatchEligible(issueObj, 'cascade', guardCtx({ passCount: cascadeFired, passCap: cfgImpl.CAPS.perCycleCascade }));
       if (pre.stop) { skipDecision(dc, { identifier: c.identifier, pass: 'cascade', reason: pre.reason }); break; }
       if (!pre.ok) {
@@ -1406,6 +1435,7 @@ async function runCycle(opts, state) {
         continue;
       }
       if (z.action === 'rerun') {
+        if (blockedByDisk(z.identifier, 'zombie')) continue;
         const zombieAgentName = agentNameById(z.assigneeId);
         const zombieRt = zombieAgentName && cfgImpl.AGENTS[zombieAgentName]?.runtime;
         const ok = dispatchEligible(zIssue, 'zombie-rerun', guardCtx({ agent: zombieAgentName, runtime: zombieRt }));
@@ -1423,6 +1453,7 @@ async function runCycle(opts, state) {
           if (!res.ok) logImpl('zombie_error', { identifier: z.identifier, error: res.error.message });
         }
       } else {
+        if (blockedByDisk(z.identifier, 'zombie')) continue;
         // needs (re)routing — route via its lane
         const maxPerAgentZombie = cfgImpl.CAPS.perCyclePerAgent ?? Infinity;
         const trace = {};
@@ -1502,6 +1533,7 @@ async function runCycle(opts, state) {
     });
     const todoAssignedById = new Map(todoAssigned.map((i) => [i.id, i]));
     for (const a of idleSelected) {
+      if (blockedByDisk(a.identifier, 'assigned-idle')) continue;
       // PANT-814: idleSelected was chosen before this loop ran, so a 429 on an
       // earlier recovery must still stop later ones on the same runtime.
       const aIssue = todoAssignedById.get(a.issueId) || { identifier: a.identifier };
@@ -1551,6 +1583,7 @@ async function runCycle(opts, state) {
 
   for (const p of picks) {
     const pickIssueObj = issues.find((i) => i.identifier === p.identifier) || { identifier: p.identifier };
+    if (blockedByDisk(p.identifier, 'build')) continue;
     const ok = dispatchEligible(pickIssueObj, 'build', guardCtx({ agent: p.agent, runtime: p.runtime }));
     if (ok.stop) { skipDecision(dc, { identifier: p.identifier, pass: 'build', reason: ok.reason, agent: p.agent, runtime: p.runtime }); break; }
     if (!ok.ok) {
