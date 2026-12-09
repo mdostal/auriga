@@ -703,9 +703,15 @@ async function runCycle(opts, state) {
   // once per process when first seen, not every cycle of an outage (the daemon
   // passes opts.laneMapLogState across cycles; --once re-reads each process).
   const baseCfg = opts.cfg || cfg;
-  const derivedSnapshot = await (opts.readDerivedLaneMap || readDerivedLaneMap)(opts.derivedLaneMapOpts || {});
+  // NODE_TEST_CONTEXT: imported tests never reach the network for this read
+  // (same guard as the disk-backoff read below); they inject opts.readDerivedLaneMap.
+  const derivedSnapshot = opts.readDerivedLaneMap
+    ? await opts.readDerivedLaneMap(opts.derivedLaneMapOpts || {})
+    : process.env.NODE_TEST_CONTEXT
+      ? { agents: {}, generatedAt: null, mode: null, error: null, source: 'fallback' }
+      : await readDerivedLaneMap(opts.derivedLaneMapOpts || {});
   const laneMapLogState = opts.laneMapLogState || state;
-  if (derivedSnapshot.source === 'fallback' && !laneMapLogState.laneMapFallbackLogged) {
+  if (derivedSnapshot.error && derivedSnapshot.source === 'fallback' && !laneMapLogState.laneMapFallbackLogged) {
     laneMapLogState.laneMapFallbackLogged = true;
     (opts.log || log)('lane_map_fallback', { error: derivedSnapshot.error, note: 'routing from agent-lanes.json + config pins' });
   } else if (derivedSnapshot.source === 'live') {
