@@ -20,6 +20,7 @@ import {
   agentCapacityReason, computeReviewInflight, chooseReviewAgent, laneCandidates,
 } from './capacity.mjs';
 import { DEFAULT_SQUAD_RULES, reviewSquadPlan, squadPlanSummary } from './review-squad.mjs';
+import { resolveRigor, rigorMetadata, rigorSummary, requiresIndependentReview, requiresChangedViewEvidence, requiresFullTests, RIGOR_LEVELS, DEFAULT_RIGOR, RIGOR_METADATA_KEY, RIGOR_REASON_METADATA_KEY } from './rigor.mjs';
 import {
   isSmokeScratch, smokeScratchReason, HUMAN_TODO_LABEL, isHumanTodo, isAgentParked, isStaleRouterPark, isStaleReviewPark, isStalePark, isSeedByLabel, isReviewDispatchSkipped,
 } from './review-eligibility.mjs';
@@ -52,6 +53,7 @@ export {
   computeReviewInflight, chooseReviewAgent,
 };
 export { DEFAULT_SQUAD_RULES, reviewSquadPlan, squadPlanSummary };
+export { resolveRigor, rigorMetadata, rigorSummary, requiresIndependentReview, requiresChangedViewEvidence, requiresFullTests, RIGOR_LEVELS, DEFAULT_RIGOR, RIGOR_METADATA_KEY, RIGOR_REASON_METADATA_KEY };
 export { isSmokeScratch, smokeScratchReason, isHumanTodo, isAgentParked, isSeedByLabel, isStaleRouterPark, isStaleReviewPark, isStalePark, isReviewDispatchSkipped };
 
 // isSmokeScratch/isHumanTodo/isAgentParked/isSeedByLabel live in

@@ -199,3 +199,20 @@ export const REVIEW_SQUAD_RULES = _ext.REVIEW_SQUAD_RULES ?? {
     standard: { product: true,  technical: true, qa: true, ux: true,  playwright: true },
   },
 };
+
+// ============================================================================
+// TASK RIGOR LEVELS (PANT-1794 / PANT-1754, Infinitary patterns).
+// ----------------------------------------------------------------------------
+// Per-project default rigor. Keyed by project_id. When a task has no explicit
+// rigor setting (metadata, description line, or label), the repository default
+// applies; when no repository default exists either, the global fallback is
+// 'default'. See lib/rigor.mjs for the resolution logic.
+//
+// Levels:
+//   quick    — smallest relevant verification, record the result.
+//   default  — relevant tests + before/after evidence for changed views.
+//   careful  — default + independent grill review before handoff.
+//
+// Required repository checks, approval rules and merge policy apply at every
+// level — rigor scales the *extra* verification, never the floor.
+export const RIGOR_DEFAULTS = _ext.RIGOR_DEFAULTS ?? {};
