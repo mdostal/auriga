@@ -44,3 +44,75 @@ test('squadPlanSummary: renders enabled perspectives + qa/Playwright tag', () =>
   assert.match(summary, /squad\[full\]/);
   assert.match(summary, /qa\+Playwright/);
 });
+
+// ---- PANT-1794: rigor integration -------------------------------------------
+
+test('reviewSquadPlan: default rigor -> no independent_review', () => {
+  const plan = reviewSquadPlan({ title: 'Add a new API endpoint' }, {});
+  assert.equal(plan.rigor, 'default');
+  assert.equal(plan.independent_review, false);
+});
+
+test('reviewSquadPlan: quick rigor -> no independent_review', () => {
+  const plan = reviewSquadPlan({ title: 'Add a new API endpoint', description: 'rigor: quick' }, {});
+  assert.equal(plan.rigor, 'quick');
+  assert.equal(plan.independent_review, false);
+});
+
+test('reviewSquadPlan: careful rigor -> independent_review=true', () => {
+  const plan = reviewSquadPlan({ title: 'Add a new API endpoint', description: 'rigor: careful' }, {});
+  assert.equal(plan.rigor, 'careful');
+  assert.equal(plan.independent_review, true);
+});
+
+test('reviewSquadPlan: careful rigor from metadata', () => {
+  const plan = reviewSquadPlan({ title: 'Fix bug', metadata: { rigor: 'careful' } }, {});
+  assert.equal(plan.rigor, 'careful');
+  assert.equal(plan.independent_review, true);
+});
+
+test('reviewSquadPlan: repo default rigor is used', () => {
+  const cfg = { RIGOR_DEFAULTS: { 'proj-1': 'careful' } };
+  const plan = reviewSquadPlan({ title: 'Fix bug', project_id: 'proj-1' }, cfg);
+  assert.equal(plan.rigor, 'careful');
+  assert.equal(plan.independent_review, true);
+});
+
+test('reviewSquadPlan: explicit rigor overrides repo default', () => {
+  const cfg = { RIGOR_DEFAULTS: { 'proj-1': 'careful' } };
+  const plan = reviewSquadPlan({ title: 'Fix bug', project_id: 'proj-1', description: 'rigor: quick' }, cfg);
+  assert.equal(plan.rigor, 'quick');
+  assert.equal(plan.independent_review, false);
+});
+
+test('reviewSquadPlan: rigor does not change tier classification', () => {
+  const quick = reviewSquadPlan({ title: 'Add a dashboard button', description: 'rigor: quick' }, {});
+  const careful = reviewSquadPlan({ title: 'Add a dashboard button', description: 'rigor: careful' }, {});
+  assert.equal(quick.tier, careful.tier, 'rigor does not affect tier');
+  assert.deepEqual(quick.perspectives, careful.perspectives, 'rigor does not affect perspectives');
+});
+
+test('reviewSquadPlan: required checks apply at every rigor level', () => {
+  // Required repository checks, approval rules and merge policy apply at every
+  // level — rigor scales the *extra* verification, never the floor. The plan
+  // always includes technical + qa perspectives regardless of rigor.
+  for (const level of ['quick', 'default', 'careful']) {
+    const plan = reviewSquadPlan({ title: 'Fix a bug', description: `rigor: ${level}` }, {});
+    assert.equal(plan.perspectives.technical, true, `${level}: technical always on`);
+    assert.equal(plan.perspectives.qa, true, `${level}: qa always on`);
+  }
+});
+
+test('squadPlanSummary: includes rigor level', () => {
+  const plan = reviewSquadPlan({ title: 'new UI page', description: 'rigor: careful' }, {});
+  const summary = squadPlanSummary(plan);
+  assert.match(summary, /rigor\[careful\]/);
+  assert.match(summary, /independent-review/);
+});
+
+test('squadPlanSummary: quick rigor omits independent-review', () => {
+  const plan = reviewSquadPlan({ title: 'new UI page', description: 'rigor: quick' }, {});
+  const summary = squadPlanSummary(plan);
+  assert.match(summary, /rigor\[quick\]/);
+  assert.ok(!summary.includes('independent-review'));
+});
