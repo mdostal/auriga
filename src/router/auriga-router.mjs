@@ -266,7 +266,7 @@ function tenantLog(tenantId) {
 // decision: { reason, candidates, lane } — pass it on the call that commits a
 // routing choice (not on a follow-up forced rerun) to emit its `decision`
 // record (PANT-816), with caps as they were before this dispatch.
-function commitDispatch(dc, { identifier, agent, runtime, pass, action, issue, reserve = 'slot', countDispatch = true, decision = null }) {
+function commitDispatch(dc, { identifier, agent, runtime, pass, action, issue, reserve = 'slot', countDispatch = true, decision = null, rescue = null }) {
   const caps = decision ? decisionCaps(dc, agent, runtime) : null;
   const emit = (error) => {
     if (decision) recordDecision(dc, { identifier, pass, action, agent, runtime, ...decision, caps, error });
@@ -313,7 +313,13 @@ function commitDispatch(dc, { identifier, agent, runtime, pass, action, issue, r
       // A rerun in the same cycle as an override (the forced rerun after an
       // assign) keeps that task's model; any other rerun is unchanged.
       const model = dc.modelOverrides.get(identifier);
-      if (model) dc.spawn.rerunIssue(identifier, { model });
+      // PANT-1232: a run a provider limit interrupted is continued from its own
+      // session when the adapter can do that; Multica fails the rescue rather
+      // than starting fresh, so there is no fallback to a plain rerun here.
+      if (rescue && typeof dc.spawn.rescueRun === 'function') {
+        dc.log('rescue_rerun', { identifier, pass, agent, run_id: rescue.runId, branch: rescue.branch ?? null });
+        dc.spawn.rescueRun(identifier, rescue.runId, { branch: rescue.branch });
+      } else if (model) dc.spawn.rerunIssue(identifier, { model });
       else dc.spawn.rerunIssue(identifier);
     }
   } catch (error) {
@@ -1575,7 +1581,8 @@ async function runCycle(opts, state) {
       if (dryRun) {
         recordDecision(dc, { identifier: a.identifier, pass: 'assigned-idle', action: 'rerun', agent: a.agent, runtime: a.runtime, ...decision });
       } else {
-        const res = commitDispatch(dc, { identifier: a.identifier, agent: a.agent, runtime: a.runtime, pass: 'assigned-idle', action: 'rerun', decision });
+        const rescue = a.rescueRunId ? { runId: a.rescueRunId, branch: a.rescueBranch } : null;
+        const res = commitDispatch(dc, { identifier: a.identifier, agent: a.agent, runtime: a.runtime, pass: 'assigned-idle', action: 'rerun', decision, rescue });
         if (!res.ok) logImpl('assigned_idle_error', { identifier: a.identifier, error: res.error.message });
       }
     }

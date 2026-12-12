@@ -9,7 +9,7 @@ import {
   isRouterManagedAssignment,
   recordedAssignmentAgent,
 } from './fingerprint.mjs';
-import { classifyRun, hasActiveRun, isQueuedNotStarted, latestRun, countedRuns, quotaHoldUntilMs, diagnoseFailedRuns } from './run-classification.mjs';
+import { classifyRun, hasActiveRun, isQueuedNotStarted, latestRun, countedRuns, quotaHoldUntilMs, diagnoseFailedRuns, rescueSourceRun } from './run-classification.mjs';
 import { storyKey, slugKey, descStoryDeps, descStoryId, descIdentifierDeps, dependencyParkIds } from './story-identity.mjs';
 import {
   hasTargetRepo, prReferencesIssue, prMatchesStory, prIdentityMatchesStory,
@@ -1682,6 +1682,7 @@ export function detectAssignedIdle(todoIssues, runsByIssue, cfg, knownAgentIds =
 
     const lr = latestRun(runs);
     const classified = lr ? classifyRun(lr, now) : null;
+    const rescue = rescueSourceRun(runs, now);
     actions.push({
       identifier: i.identifier,
       issueId: i.id,
@@ -1691,6 +1692,7 @@ export function detectAssignedIdle(todoIssues, runsByIssue, cfg, knownAgentIds =
       idleAgeMs,
       action: 'start',
       reason: !lr ? 'assigned-todo-no-runs' : (classified.failed ? 'assigned-todo-last-run-failed' : 'assigned-todo-stale'),
+      ...(rescue ? { rescueRunId: rescue.id, ...(rescue.branch_name ? { rescueBranch: rescue.branch_name } : {}) } : {}),
     });
   }
   return actions;
