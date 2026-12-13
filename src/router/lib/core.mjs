@@ -33,6 +33,14 @@ import {
   REVIEW_HOLD, REVIEW_HOLD_KEY, REVIEW_PROMOTED_HEAD_KEY, REVIEW_DISPATCHED_HEAD_KEY, REVIEW_HOLD_NOTE_KEY,
   openChildren, isReviewHeld, reviewHeadKey, reviewHoldTag, reviewHoldComment, prUrlsInText, mentionedPrRows,
 } from './review-gate.mjs';
+import {
+  ticketHosts, ticketTeam, ticketProject, ticketOperator,
+  agentCapability, agentOperator, capabilityRefusal, teamsRoutingRefusal,
+} from './teams-routing.mjs';
+export {
+  ticketHosts, ticketTeam, ticketProject, ticketOperator,
+  agentCapability, agentOperator, capabilityRefusal, teamsRoutingRefusal,
+};
 export {
   REVIEW_HOLD, REVIEW_HOLD_KEY, REVIEW_PROMOTED_HEAD_KEY, REVIEW_DISPATCHED_HEAD_KEY, REVIEW_HOLD_NOTE_KEY,
   openChildren, isReviewHeld, reviewHeadKey, reviewHoldTag, reviewHoldComment, prUrlsInText, mentionedPrRows,
@@ -335,14 +343,16 @@ export function depsSatisfied(issue, statusById) {
   return true;
 }
 
-// Rank a lane: drop agents without capacity, on a blocked runtime or over the
-// per-cycle cap, then prefer lowest current+projected load, lane order breaking
-// ties. Returns { chosen, candidates } (candidates: see laneCandidates).
-function rankLane(lane, cfg, inflight, runtimeInflight, projected, blockedRuntimes, maxPerAgent) {
+// Rank a lane: drop agents without capacity, on a blocked runtime, over the
+// per-cycle cap, or disallowed by operator/team/machine/lane rules (PANT-2422),
+// then prefer lowest current+projected load, lane order breaking ties.
+// Returns { chosen, candidates } (candidates: see laneCandidates).
+function rankLane(lane, cfg, inflight, runtimeInflight, projected, blockedRuntimes, maxPerAgent, issue = null, prevAgent = null) {
   const skips = new Map(lane.map((name) => [name,
     agentCapacityReason(name, cfg.AGENTS, cfg.RUNTIME_CAP, inflight, runtimeInflight, projected) ||
     (blockedRuntimes.has(cfg.AGENTS[name]?.runtime) ? 'runtime_blocked' : null) ||
-    ((projected.perAgentCycle?.[name] || 0) >= maxPerAgent ? 'per_cycle_per_agent_cap' : null),
+    ((projected.perAgentCycle?.[name] || 0) >= maxPerAgent ? 'per_cycle_per_agent_cap' : null) ||
+    (issue ? teamsRoutingRefusal(name, issue, cfg, { prevAgent }) : null),
   ]));
   const eligible = lane.filter((name) => skips.get(name) === null);
   eligible.sort((x, y) => {
@@ -377,7 +387,7 @@ export function chooseAgentForProject(projectId, cfg, inflight, runtimeInflight,
     lane = cfg.DEFAULT_LANE;
     reason = 'default_lane';
   }
-  const { chosen, candidates } = rankLane(lane, cfg, inflight, runtimeInflight, projected, blockedRuntimes, maxPerAgent);
+  const { chosen, candidates } = rankLane(lane, cfg, inflight, runtimeInflight, projected, blockedRuntimes, maxPerAgent, issue);
   if (trace) {
     trace.reason = reason;
     trace.candidates = candidates;
@@ -392,12 +402,12 @@ export function chooseAgentForProject(projectId, cfg, inflight, runtimeInflight,
 // chooseAgentForProject; a fallback keeps the rejected tree-path candidates.
 export function chooseAgentForIssue(issue, cfg, inflight, runtimeInflight, projected, blockedRuntimes = new Set(), maxPerAgent = Infinity, trace = null) {
   if (isHiveStory(issue)) {
-    return chooseAgentForProject(issue.project_id, cfg, inflight, runtimeInflight, projected, true, blockedRuntimes, maxPerAgent, trace);
+    return chooseAgentForProject(issue.project_id, cfg, inflight, runtimeInflight, projected, true, blockedRuntimes, maxPerAgent, trace, issue);
   }
   const treeLane = getEligibleAgentsByTreePath(issue, cfg);
   let treeCandidates = [];
   if (treeLane.length) {
-    const tree = rankLane(treeLane, cfg, inflight, runtimeInflight, projected, blockedRuntimes, maxPerAgent);
+    const tree = rankLane(treeLane, cfg, inflight, runtimeInflight, projected, blockedRuntimes, maxPerAgent, issue);
     if (tree.chosen) {
       if (trace) { trace.reason = 'tree_attachment'; trace.candidates = tree.candidates; }
       return tree.chosen;
