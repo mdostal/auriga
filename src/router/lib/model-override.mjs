@@ -11,10 +11,11 @@
 //   model_swap       non-null when `model` is a swap: { preferred_model, model, cause, ... }
 //
 // Rules this module enforces:
-//   - A per-task override only when Heimdall named a swap: `model_swap` is set,
-//     or `model` differs from `preferred_model`. Pantheon fills `model` from the
-//     lane declaration on every answer, so a bare `model` is the preference,
-//     not an override, and dispatch stays unchanged.
+//   - PANT-2326: the verdict's `model` is dispatched whenever it differs from
+//     the agent's own default model, swap or not. With complexity routing
+//     (heimdall PANT-2324) Heimdall picks Fable or Opus per task from the work
+//     class and complexity, so a plain `model` is a real choice, not filler.
+//     A verdict naming the agent's own model dispatches unchanged.
 //   - Only for the lane the agent actually runs on. A verdict for another lane
 //     names another account's model; applying it here would pick a model
 //     Heimdall did not name for this lane.
@@ -92,15 +93,73 @@ export function planDispatchFromRoute(route, { executedLane = null, preferredMod
   if (!model) return { kind: 'default' };
   const swap = route.model_swap && typeof route.model_swap === 'object' ? route.model_swap : null;
   const lanePreferred = str(route.preferred_model) || str(swap && swap.preferred_model);
-  const swapped = swap !== null || (lanePreferred !== null && lanePreferred !== model);
-  if (!swapped) return { kind: 'default' };
   // The swap must name the same model as the verdict; a mismatch is a
   // malformed answer, and guessing between the two would be picking a model.
   if (swap && str(swap.model) && str(swap.model) !== model) return { kind: 'default' };
 
-  const preferred = str(preferredModel) || lanePreferred;
-  if (preferred && preferred === model) return { kind: 'default' };
-  return { kind: 'override', model, preferredModel: preferred, lane, reason: describeSwapCause(route) };
+  // PANT-2326: no swap required. When the agent row names its default model,
+  // the verdict overrides exactly when it names a different one. When it
+  // names none, the dispatch's model is unknown here, so the verdict counts
+  // only when Heimdall explicitly chose it: a swap, a complexity-routing
+  // `model_selection`, or a model differing from the lane's preference. A
+  // bare echo of the lane preference stays a no-op.
+  const agentDefault = str(preferredModel);
+  const baseline = agentDefault || lanePreferred;
+  if (agentDefault) {
+    if (agentDefault === model) return { kind: 'default' };
+  } else {
+    const explicit = swap !== null || !!route.model_selection || (lanePreferred !== null && lanePreferred !== model);
+    if (!explicit) return { kind: 'default' };
+  }
+  const reason = swap ? describeSwapCause(route) : describeSelection(route);
+  return { kind: 'override', model, preferredModel: baseline, lane, reason };
+}
+
+// Why Heimdall picked this model when nothing was swapped: its complexity
+// routing selection (work class / complexity), else its rationale.
+export function describeSelection(route) {
+  const sel = route && route.model_selection && typeof route.model_selection === 'object' ? route.model_selection : null;
+  const parts = sel ? [str(sel.work_class), str(sel.complexity)].filter(Boolean) : [];
+  if (!parts.length) {
+    const c = str(route && route.complexity);
+    if (c) parts.push(c);
+  }
+  if (parts.length) return `heimdall route: ${parts.join('/')}`;
+  return str(route && route.rationale) || 'heimdall route verdict';
+}
+
+// ---- request side (PANT-2326) ---------------------------------------------
+
+export const COMPLEX_VALUES = Object.freeze(['complex', 'high']);
+
+function labelName(l) {
+  if (typeof l === 'string') return l;
+  return l && typeof l === 'object' ? (l.name ?? l.label ?? null) : null;
+}
+
+// The task's complexity for Heimdall's route request: 'complex' when the
+// issue's metadata.complexity is complex/high or it carries a complex/high
+// label, otherwise 'standard'. Heimdall rejects anything else, so nothing
+// else is ever returned.
+export function issueComplexity(issue) {
+  if (!issue || typeof issue !== 'object') return 'standard';
+  const meta = issue.metadata && typeof issue.metadata === 'object' ? issue.metadata : {};
+  const m = typeof meta.complexity === 'string' ? meta.complexity.trim().toLowerCase() : '';
+  if (COMPLEX_VALUES.includes(m)) return 'complex';
+  const labels = Array.isArray(issue.labels) ? issue.labels : [];
+  for (const l of labels) {
+    const n = labelName(l);
+    if (typeof n === 'string' && COMPLEX_VALUES.includes(n.trim().toLowerCase())) return 'complex';
+  }
+  return 'standard';
+}
+
+// Heimdall's work class for one dispatch: 'review' for the review pass,
+// 'planning' when the planning agent takes it, otherwise 'build'.
+export function routeWorkClass(pass, agent, planningAgent = 'minerva-dev') {
+  if (pass === 'review') return 'review';
+  if (agent && agent === planningAgent) return 'planning';
+  return 'build';
 }
 
 // When does the hold recorded on this issue end? null when there is none or
