@@ -44,7 +44,7 @@ import { ISSUE_STATUS, ISSUE_STATUS_ALT_SPELLINGS, isTerminalIssueStatus, isPlai
 import { createPantheonV2L2BacklogAdapter, createPantheonV2L2SpawnAdapter } from './lib/adapters/pantheon-v2-l2/index.mjs';
 import { assignmentMetadata } from './lib/fingerprint.mjs';
 import { dispatchEligible, isRateLimitError } from './lib/dispatch-guards.mjs';
-import { holdMetadata, modelOverrideConfig, planDispatchFromRoute } from './lib/model-override.mjs';
+import { holdMetadata, issueComplexity, modelOverrideConfig, planDispatchFromRoute, routeWorkClass } from './lib/model-override.mjs';
 import { buildDecision, capsSnapshot, createSkipLimiter, laneReason } from './lib/decisions.mjs';
 import { readDiskBackoff } from './lib/disk-backoff.mjs';
 import { readDerivedLaneMap, withDerivedAgentLanes } from './lib/lane-map.mjs';
@@ -289,7 +289,13 @@ function commitDispatch(dc, { identifier, agent, runtime, pass, action, issue, r
         const kind = pass === 'review' ? 'review' : 'build';
         try {
           const executedLane = dc.cfg.AGENTS[agent]?.laneId;
-          const route = dc.spawn.selectRoute(identifier, kind, executedLane);
+          // PANT-2326: Heimdall's complexity routing picks Fable or Opus from
+          // the work class and the issue's complexity.
+          const routeIssue = issue || dc.issues.find((i) => i.identifier === identifier) || null;
+          const route = dc.spawn.selectRoute(identifier, kind, executedLane, {
+            workClass: routeWorkClass(pass, agent, dc.core?.PLANNING_AGENT),
+            complexity: issueComplexity(routeIssue),
+          });
           const suggestedLane = route?.chosen_lane || route?.lane_id;
           if (suggestedLane && suggestedLane !== executedLane && route?.verdict !== 'queue') {
             dc.log('route_lane_mismatch', { identifier, suggested_lane: suggestedLane, executed_lane: executedLane ?? null, reason: 'configured-lane-executor; outcome withheld' });
