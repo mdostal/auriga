@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { cycle } from '../auriga-router.mjs';
 import * as cfg from '../lib/config.mjs';
 import { dispatchEligible } from '../lib/dispatch-guards.mjs';
-import { heimdallHoldUntilMs, planDispatchFromRoute } from '../lib/model-override.mjs';
+import { heimdallHoldUntilMs, issueComplexity, planDispatchFromRoute, routeWorkClass } from '../lib/model-override.mjs';
 import { createLogSink } from './support/mock-mca.mjs';
 import { linkedOpenPrs } from './support/linked-pr.mjs';
 
@@ -68,6 +68,78 @@ test('planner: never returns a model the verdict did not name', () => {
   assert.equal(plan.model, OPUS);
   // And the row's preferred model being what Heimdall named is no override at all.
   assert.deepEqual(planDispatchFromRoute(swapVerdict(), { executedLane: LANE, preferredModel: OPUS, now: NOW }), { kind: 'default' });
+});
+
+// ---- PANT-2326: complexity routing (Fable/Opus) ---------------------------
+
+// Heimdall complexity-routing verdict: no swap, `model` is the selection.
+const selectionVerdict = (model, workClass, complexity, overrides = {}) => ({
+  decision_id: 'dec-3', verdict: 'route', chosen_lane: LANE, resets_at: null,
+  model, preferred_model: model, model_swap: null, complexity,
+  model_selection: { work_class: workClass, complexity },
+  ...overrides,
+});
+
+test('planner (PANT-2326): Opus for a standard build dispatches on Opus with no model_swap', () => {
+  const plan = planDispatchFromRoute(selectionVerdict(OPUS, 'build', 'standard'), { executedLane: LANE, preferredModel: FABLE, now: NOW });
+  assert.deepEqual(plan, { kind: 'override', model: OPUS, preferredModel: FABLE, lane: LANE, reason: 'heimdall route: build/standard' });
+});
+
+test('planner (PANT-2326): Fable for planning/review/complex build dispatches on Fable when the agent defaults to Opus', () => {
+  for (const [wc, c] of [['planning', 'standard'], ['review', 'standard'], ['build', 'complex']]) {
+    const plan = planDispatchFromRoute(selectionVerdict(FABLE, wc, c), { executedLane: LANE, preferredModel: OPUS, now: NOW });
+    assert.equal(plan.kind, 'override', `${wc}/${c}`);
+    assert.equal(plan.model, FABLE);
+    assert.equal(plan.preferredModel, OPUS);
+  }
+});
+
+test('planner (PANT-2326): agent row with no model still takes Heimdall\'s explicit selection', () => {
+  const plan = planDispatchFromRoute(selectionVerdict(FABLE, 'review', 'standard'), { executedLane: LANE, now: NOW });
+  assert.equal(plan.kind, 'override');
+  assert.equal(plan.model, FABLE);
+  // ... but a bare lane-preference echo (no selection, no swap) is still no override.
+  assert.deepEqual(planDispatchFromRoute(plainVerdict(), { executedLane: LANE, now: NOW }), { kind: 'default' });
+});
+
+test('planner (PANT-2326): safety invariants hold for selection verdicts', () => {
+  const ctx = { executedLane: LANE, preferredModel: FABLE, now: NOW };
+  // Same model as the agent default: nothing to change.
+  assert.deepEqual(planDispatchFromRoute(selectionVerdict(FABLE, 'build', 'complex'), ctx), { kind: 'default' });
+  // Another lane's verdict is never applied here.
+  assert.deepEqual(planDispatchFromRoute(selectionVerdict(OPUS, 'build', 'standard', { chosen_lane: 'gemini' }), ctx), { kind: 'default' });
+  // No model named: nothing invented.
+  assert.deepEqual(planDispatchFromRoute(selectionVerdict(null, 'build', 'standard'), ctx), { kind: 'default' });
+  // Fable fallback to Opus (swap with a pacing cause) is the verdict's own model.
+  const fallback = selectionVerdict(OPUS, 'review', 'standard', { preferred_model: FABLE, model_swap: { preferred_model: FABLE, model: OPUS, cause: { kind: 'pacing', reason: 'fable over pace' } } });
+  const plan = planDispatchFromRoute(fallback, ctx);
+  assert.equal(plan.model, OPUS);
+  assert.match(plan.reason, /pacing: fable over pace/);
+});
+
+test('issueComplexity (PANT-2326): metadata complex/high or a complex/high label is complex, all else standard', () => {
+  const complex = [
+    { metadata: { complexity: 'complex' } },
+    { metadata: { complexity: 'high' } },
+    { metadata: { complexity: ' High ' } },
+    { labels: ['complex'] },
+    { labels: [{ name: 'high' }] },
+    { labels: [{ name: 'Complex' }], metadata: {} },
+  ];
+  for (const i of complex) assert.equal(issueComplexity(i), 'complex', JSON.stringify(i));
+  const standard = [
+    null, {}, { metadata: {} }, { metadata: { complexity: 'medium' } }, { metadata: { complexity: 3 } },
+    { labels: [] }, { labels: ['bug', { name: 'complexity' }] }, { labels: 'complex' },
+  ];
+  for (const i of standard) assert.equal(issueComplexity(i), 'standard', JSON.stringify(i));
+});
+
+test('routeWorkClass (PANT-2326): review pass, planning agent, else build', () => {
+  assert.equal(routeWorkClass('review', 'auriga-review'), 'review');
+  assert.equal(routeWorkClass('build', 'minerva-dev'), 'planning');
+  assert.equal(routeWorkClass('build', 'auriga-build'), 'build');
+  assert.equal(routeWorkClass('cascade', 'auriga-build'), 'build');
+  assert.equal(routeWorkClass('zombie-assign', 'planner-x', 'planner-x'), 'planning');
 });
 
 test('planner: a queue verdict with a future resets_at holds until then', () => {
@@ -132,8 +204,8 @@ function mockAdapters(board, agents, verdicts) {
     },
   };
   const spawn = {
-    selectRoute: (identifier, taskType, executedLane) => {
-      calls.selectRoute.push({ identifier, taskType, executedLane });
+    selectRoute: (identifier, taskType, executedLane, opts) => {
+      calls.selectRoute.push({ identifier, taskType, executedLane, opts });
       return verdicts.shift() ?? null;
     },
     assignIssue: (...args) => {
@@ -245,4 +317,43 @@ test('MODEL_OVERRIDE.enabled=false: the verdict is ignored and dispatch is uncha
   await cycle({ backlog, spawn, cfg: offCfg, log, sleep: NOOP_SLEEP, readLaneState: laneUp, now: NOW });
   assert.deepEqual(calls.assign[0].args, [a.identifier, agent]);
   assert.equal(log.byEvent('model_override').length, 0);
+});
+
+// ---- PANT-2326 through cycle() ----------------------------------------------
+
+test('PANT-2326: a complex issue sends complexity=complex + work_class=build and dispatches Heimdall\'s Fable with no model_swap', async () => {
+  const { agent, project, fixtureCfg } = fixture();
+  const optsCfg = { ...fixtureCfg, AGENTS: { ...fixtureCfg.AGENTS, [agent]: { ...fixtureCfg.AGENTS[agent], model: OPUS } } };
+  const issue = { ...makeIssue(project), metadata: { complexity: 'complex' } };
+  const { backlog, spawn, calls } = mockAdapters([issue], optsCfg.AGENTS, [selectionVerdict(FABLE, 'build', 'complex')]);
+  const log = createLogSink();
+
+  await cycle({ backlog, spawn, cfg: optsCfg, log, sleep: NOOP_SLEEP, readLaneState: laneUp, now: NOW });
+
+  assert.equal(calls.selectRoute.length, 1);
+  assert.deepEqual(calls.selectRoute[0].opts, { workClass: 'build', complexity: 'complex' });
+  assert.deepEqual(calls.assign[0].args, [issue.identifier, agent, { model: FABLE }]);
+  const [ov] = log.byEvent('model_override');
+  assert.equal(ov.model, FABLE);
+  assert.equal(ov.preferred_model, OPUS);
+});
+
+test('PANT-2326: an ordinary issue sends complexity=standard and dispatches Heimdall\'s Opus with no model_swap', async () => {
+  const { agent, project, fixtureCfg } = fixture();
+  const issue = makeIssue(project);
+  const { backlog, spawn, calls } = mockAdapters([issue], fixtureCfg.AGENTS, [selectionVerdict(OPUS, 'build', 'standard')]);
+  const log = createLogSink();
+
+  await cycle({ backlog, spawn, cfg: fixtureCfg, log, sleep: NOOP_SLEEP, readLaneState: laneUp, now: NOW });
+
+  assert.deepEqual(calls.selectRoute[0].opts, { workClass: 'build', complexity: 'standard' });
+  assert.deepEqual(calls.assign[0].args, [issue.identifier, agent, { model: OPUS }]);
+});
+
+test('PANT-2326: a `complex` label also routes as complex', async () => {
+  const { project, fixtureCfg } = fixture();
+  const issue = { ...makeIssue(project), labels: [{ name: 'complex' }] };
+  const { backlog, spawn, calls } = mockAdapters([issue], fixtureCfg.AGENTS, [plainVerdict()]);
+  await cycle({ backlog, spawn, cfg: fixtureCfg, log: createLogSink(), sleep: NOOP_SLEEP, readLaneState: laneUp, now: NOW });
+  assert.equal(calls.selectRoute[0].opts.complexity, 'complex');
 });

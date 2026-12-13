@@ -582,6 +582,16 @@ test('selectRoute() POSTs to /api/route/select with task_id and task_type', asyn
   assert.equal(res.decision_id, 'dec-1');
 });
 
+test('selectRoute() sends work_class and complexity when given (PANT-2326)', async (t) => {
+  const calls = makeCurlMock(t, () => ({ status: 200, body: { decision_id: 'dec-1', chosen_lane: 'build' } }));
+  const { createPantheonV2L2SpawnAdapter } = await freshAdapterModule();
+  const spawn = createPantheonV2L2SpawnAdapter({ baseUrl: BASE_URL });
+
+  spawn.selectRoute('PAN-1', 'build', 'build', { workClass: 'build', complexity: 'complex' });
+
+  assert.deepEqual(calls[0].body, { task_id: 'PAN-1', task_type: 'build', work_class: 'build', complexity: 'complex' });
+});
+
 test('selectRoute() degrades to null on failure — never throws', async (t) => {
   makeCurlMock(t, () => new Error('HTTP 503'));
   const { createPantheonV2L2SpawnAdapter } = await freshAdapterModule();

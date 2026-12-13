@@ -455,10 +455,16 @@ export function createPantheonV2L2SpawnAdapter(cfg = {}) {
   // can record the routing decision and inform future lane selection. Stores the
   // returned decision_id keyed by identifier for the matching reportRouteOutcome()
   // call. Never throws — a failure is logged to stderr and dispatch continues.
-  function selectRoute(identifier, taskType, executedLane) {
+  // PANT-2326: `work_class` (planning/review/build) and `complexity`
+  // (standard/complex) feed Heimdall's complexity routing; each is sent only
+  // when the caller supplies it.
+  function selectRoute(identifier, taskType, executedLane, { workClass, complexity } = {}) {
     _decisions.delete(identifier);
     try {
-      const res = run('POST', '/api/route/select', { task_id: identifier, task_type: taskType });
+      const body = { task_id: identifier, task_type: taskType };
+      if (workClass) body.work_class = workClass;
+      if (complexity) body.complexity = complexity;
+      const res = run('POST', '/api/route/select', body);
       if (res && res.decision_id && executedLane && (res.chosen_lane || res.lane_id) === executedLane) {
         _decisions.set(identifier, res.decision_id);
       }
