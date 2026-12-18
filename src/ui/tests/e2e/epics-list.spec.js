@@ -35,3 +35,36 @@ test('dashboard renders this repo\'s real epics with accurate story counts', asy
   await expect(page.locator('body')).toContainText('p1-dispatch-throughput')
   await expect(page.locator('body')).toContainText('p3-auriga-ui')
 })
+
+test('every view has its own URL: a hard refresh on a story stays on that story', async ({ page }) => {
+  await page.goto('/epics/p2-adapter-interface/stories/p2-router-cutover')
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Acceptance Criteria' })).toBeVisible()
+  await page.reload()
+  await expect(page.getByRole('heading', { name: 'Acceptance Criteria' })).toBeVisible()
+})
+
+test('an unknown story or address ends on a page with a way back, not a blank screen', async ({ page }) => {
+  await page.goto('/epics/p2-adapter-interface/stories/not-a-story')
+  await expect(page.getByText("That story isn't in this epic")).toBeVisible()
+  await page.getByRole('link', { name: 'Back to p2-adapter-interface' }).click()
+  await expect(page.getByRole('row', { name: /p2-router-cutover/ })).toBeVisible()
+
+  await page.goto('/nowhere')
+  await expect(page.getByRole('heading', { name: "That page isn't on the board" })).toBeVisible()
+})
+
+// Playwright defaults to a light OS setting, so pin it to see the toggle's first state.
+test.describe('theme', () => {
+  test.use({ colorScheme: 'dark' })
+
+  test('the theme toggle switches between the night and day charts and remembers the choice', async ({ page }) => {
+    await page.goto('/')
+    await expect(page.getByRole('button', { name: 'Day chart' })).toHaveAttribute('aria-pressed', 'false')
+    await page.getByRole('button', { name: 'Day chart' }).click()
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
+    await page.reload()
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
+    await expect(page.getByRole('button', { name: 'Day chart' })).toHaveAttribute('aria-pressed', 'true')
+  })
+})

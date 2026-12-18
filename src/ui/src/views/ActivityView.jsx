@@ -1,147 +1,142 @@
-import { useEffect, useState } from 'react'
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card'
-import { Badge } from '@/components/ui/badge'
+import { useState } from 'react'
+import { Card, CardContent } from '@/components/ui/card'
+import PageHeader from '@/components/PageHeader'
+import { Empty, Failure, Loading } from '@/components/StateMessage'
+import { useApi } from '@/lib/api'
+import { useDocumentTitle } from '@/lib/router'
 
-function formatTime(iso) {
-  if (!iso) return ''
-  const d = new Date(iso)
-  if (Number.isNaN(d.getTime())) return iso
-  return d.toLocaleString()
+const INITIAL = 12
+
+const dayFormat = new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'short', day: 'numeric', year: 'numeric' })
+const timeFormat = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit' })
+
+function parseDate(iso) {
+  const d = iso ? new Date(iso) : null
+  return d && !Number.isNaN(d.getTime()) ? d : null
 }
 
-function CommitRow({ item }) {
+function dayKey(item) {
+  const d = parseDate(item.date || item.timestamp)
+  return d ? dayFormat.format(d) : 'Undated'
+}
+
+function When({ item }) {
+  const iso = item.date || item.timestamp
+  const d = parseDate(iso)
+  if (!d) return <span>{iso || 'unknown time'}</span>
+  return <time dateTime={d.toISOString()}>{timeFormat.format(d)}</time>
+}
+
+function CommitRow({ item, index }) {
   return (
-    <li className="relative pb-4 last:pb-0 pl-6 before:content-[''] before:absolute before:left-0 before:top-[7px] before:w-[9px] before:h-[9px] before:rounded-full before:bg-void before:border-2 before:border-star-done">
-      <div className="flex items-start gap-3 rounded-md border border-hairline bg-plate px-4 py-3">
-        <Badge
-          variant="outline"
-          className="mt-0.5 shrink-0 font-mono text-[10px] uppercase tracking-wider text-star-done border-transparent bg-star-done-soft"
-        >
-          commit
-        </Badge>
-        <div className="min-w-0">
-          <p className="text-sm text-ink-1">{item.subject}</p>
-          <p className="text-xs text-ink-3 mt-1">
-            <span className="font-mono text-ink-1 bg-panel border border-hairline rounded px-1.5 py-0.5">
-              {(item.hash || '').slice(0, 7)}
-            </span>
-            {' · '}
-            {formatTime(item.date)}
-          </p>
-        </div>
+    <li style={{ '--i': index }} className="reveal flex items-start gap-3 rounded-md border border-hairline bg-plate px-4 py-3">
+      <span className="mt-0.5 shrink-0 rounded bg-star-done-soft px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-star-done">commit</span>
+      <div className="min-w-0">
+        <p className="break-words text-sm text-ink-1">{item.subject}</p>
+        <p className="mt-1 text-xs text-ink-2">
+          <span className="rounded border border-hairline bg-panel px-1.5 py-0.5 font-mono text-ink-1">{(item.hash || '').slice(0, 7)}</span>
+          {' · '}
+          <When item={item} />
+        </p>
       </div>
     </li>
   )
 }
 
-function AuditRow({ item }) {
+function AuditRow({ item, index }) {
+  const a = item.work_artifacts
+  // Each work_artifacts field is independently optional, so only the ones present are shown.
+  const fragments = a
+    ? [
+        a.commits != null && `${a.commits} commits`,
+        a.files_changed != null && `${a.files_changed} files changed`,
+        a.tests_passing != null && `${a.tests_passing} tests passing`,
+      ].filter(Boolean)
+    : []
   return (
-    <li className="relative pb-4 last:pb-0 pl-6 before:content-[''] before:absolute before:left-0 before:top-[7px] before:w-[9px] before:h-[9px] before:rounded-full before:bg-star-planning before:border-2 before:border-star-planning">
-      <div className="flex items-start gap-3 rounded-md border border-star-planning/35 bg-star-planning-soft px-4 py-3">
-        <Badge
-          variant="secondary"
-          className="mt-0.5 shrink-0 font-mono text-[10px] uppercase tracking-wider text-star-planning border-transparent bg-transparent"
-        >
-          audit
-        </Badge>
-        <div className="min-w-0">
-          <p className="text-sm text-ink-1 font-mono">
-            {item.run_id || item.file}
-            {item.skill && <span className="text-ink-3"> · {item.skill}</span>}
+    <li style={{ '--i': index }} className="reveal flex items-start gap-3 rounded-md border border-hairline bg-star-planning-soft px-4 py-3">
+      <span className="mt-0.5 shrink-0 rounded px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-star-planning">audit</span>
+      <div className="min-w-0">
+        <p className="break-words font-mono text-sm text-ink-1">
+          {item.run_id || item.file}
+          {item.skill && <span className="text-ink-2"> · {item.skill}</span>}
+        </p>
+        <p className="mt-1 text-xs text-ink-2"><When item={item} /></p>
+        {fragments.length > 0 && (
+          <p className="mt-2 flex flex-wrap gap-1.5 text-xs text-star-planning">
+            {fragments.map((f) => (
+              <span key={f} className="rounded-full border border-hairline bg-plate px-2 py-0.5 font-mono">{f}</span>
+            ))}
           </p>
-          <p className="text-xs text-ink-3 mt-1">{formatTime(item.timestamp)}</p>
-          {item.work_artifacts && (() => {
-            // Every work_artifacts field is independently optional — build the
-            // summary as a joined list of only the fragments actually present,
-            // rather than string-concatenating a leading ", " onto later
-            // fragments under the assumption `commits` always renders first
-            // (it doesn't; any subset of these three fields can be present).
-            const fragments = [
-              item.work_artifacts.commits != null && `${item.work_artifacts.commits} commits`,
-              item.work_artifacts.files_changed != null && `${item.work_artifacts.files_changed} files changed`,
-              item.work_artifacts.tests_passing != null && `${item.work_artifacts.tests_passing} tests passing`,
-            ].filter(Boolean)
-            return fragments.length > 0 ? (
-              <p className="text-xs text-star-planning mt-2 flex flex-wrap gap-1.5">
-                {fragments.map((f) => (
-                  <span key={f} className="font-mono bg-star-planning-soft border border-star-planning/30 rounded-full px-2 py-0.5">
-                    {f}
-                  </span>
-                ))}
-              </p>
-            ) : null
-          })()}
-        </div>
+        )}
       </div>
     </li>
   )
 }
 
 /**
- * Fetches GET /api/activity (src/server/index.mjs, backed by
- * src/server/lib/read.mjs's listActivity()) and renders it as a single
- * chronological feed — real git commits from this repo's own git log merged
- * with real .pHive/audits/post-run/*.yaml records, already sorted most-recent
- * first by the read layer. Plain fetch-on-mount + React state, matching
- * EpicsListView's established pattern.
+ * GET /api/activity: real git commits merged with post-run audit records,
+ * newest first, grouped by day. The first 12 show; the rest sit behind one button.
  */
 export default function ActivityView() {
-  const [activity, setActivity] = useState(null)
-  const [error, setError] = useState(null)
+  useDocumentTitle('Activity')
+  const { data: activity, error, loading, reload } = useApi('/api/activity')
+  const [expanded, setExpanded] = useState(false)
 
-  useEffect(() => {
-    let cancelled = false
-    fetch('/api/activity')
-      .then((res) => {
-        if (!res.ok) throw new Error(`GET /api/activity failed: ${res.status}`)
-        return res.json()
-      })
-      .then((data) => {
-        if (!cancelled) setActivity(data)
-      })
-      .catch((err) => {
-        if (!cancelled) setError(err.message)
-      })
-    return () => {
-      cancelled = true
-    }
-  }, [])
+  const shown = activity ? (expanded ? activity : activity.slice(0, INITIAL)) : []
+  const groups = []
+  for (const item of shown) {
+    const key = dayKey(item)
+    const last = groups[groups.length - 1]
+    if (last && last.key === key) last.items.push(item)
+    else groups.push({ key, items: [item] })
+  }
 
+  let n = 0
   return (
-    <Card className="w-full max-w-4xl mx-auto text-left">
-      <CardHeader>
-        <p className="font-ui text-[11px] tracking-[0.14em] uppercase text-capella mb-1">Plate III · Observation Log</p>
-        <CardTitle className="text-2xl">Activity</CardTitle>
-        <CardDescription>
-          Real git commits merged with post-run audit records, most recent first.
-        </CardDescription>
-      </CardHeader>
+    <Card className="route-enter mx-auto w-full max-w-4xl text-left">
+      <PageHeader
+        eyebrow="Observation log"
+        title="Activity"
+        description="Real git commits merged with post-run audit records, most recent first."
+      />
       <CardContent>
-        {error && (
-          <p className="text-sm text-destructive" role="alert">
-            Failed to load activity: {error}
-          </p>
+        {error && <Failure what="activity" message={error} onRetry={reload} />}
+        {loading && <Loading what="activity" />}
+        {!error && activity && activity.length === 0 && (
+          <Empty title="Nothing logged yet">
+            <p>
+              Commits from this repo&apos;s git history and records in{' '}
+              <code className="font-mono text-ink-1">.pHive/audits/post-run/</code> show up here as work lands.
+            </p>
+          </Empty>
         )}
-        {!error && activity === null && (
-          <p className="text-sm text-ink-2">Loading activity…</p>
-        )}
-        {!error && activity !== null && activity.length === 0 && (
-          <p className="text-sm text-ink-2">No activity found.</p>
-        )}
-        {!error && activity !== null && activity.length > 0 && (
-          <ul className="relative before:content-[''] before:absolute before:left-[5px] before:top-1.5 before:bottom-1.5 before:w-px before:bg-hairline">
-            {activity.map((item, i) => (
-              item.type === 'audit'
-                ? <AuditRow key={`audit-${item.file || i}`} item={item} />
-                : <CommitRow key={`commit-${item.hash || i}`} item={item} />
+        {!error && activity && activity.length > 0 && (
+          <>
+            {groups.map((g) => (
+              <section key={g.key} aria-label={g.key} className="mb-6 last:mb-0">
+                <h2 className="eyebrow mb-2.5">{g.key}</h2>
+                <ul className="space-y-2.5">
+                  {g.items.map((item, i) => {
+                    const key = `${item.type}-${item.file || item.hash || i}`
+                    const index = Math.min(n++, 10)
+                    return item.type === 'audit'
+                      ? <AuditRow key={key} item={item} index={index} />
+                      : <CommitRow key={key} item={item} index={index} />
+                  })}
+                </ul>
+              </section>
             ))}
-          </ul>
+            {activity.length > INITIAL && (
+              <button
+                type="button"
+                onClick={() => setExpanded((v) => !v)}
+                className="press mt-2 rounded-md border border-hairline px-3 py-1.5 text-[13px] text-ink-1 hover:border-capella-line"
+              >
+                {expanded ? 'Show fewer' : `Show ${activity.length - INITIAL} older entries`}
+              </button>
+            )}
+          </>
         )}
       </CardContent>
     </Card>

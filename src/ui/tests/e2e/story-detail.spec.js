@@ -42,12 +42,10 @@ test('epics list -> epic -> story detail renders real acceptance criteria and cr
   await expect(page.locator('body')).toContainText('p2-multica-spawn-adapter')
 })
 
-// Regression test for a post-review fix: StoryDetailView's "← Back to
-// {epicId}" button used to always reset navigation to the TOP-LEVEL epics
-// list (losing the drill-down), even though its own label promises
-// returning to that epic's story list. Clicking it must land back on the
-// SAME epic's story list, not the top-level epics table.
-test('StoryDetailView\'s "Back to {epic}" button returns to that epic\'s story list, not the top-level epics list', async ({ page }) => {
+// Regression test: the epic crumb in a story's breadcrumb must land back on
+// the SAME epic's story list, not the top-level epics table. Each view has its
+// own URL (/epics/:id/stories/:storyId), so Back and refresh work too.
+test('the story breadcrumb returns to that epic\'s story list, not the top-level epics list', async ({ page }) => {
   await page.goto('/')
 
   const p2Row = page.getByRole('row', { name: /p2-adapter-interface/ })
@@ -60,13 +58,14 @@ test('StoryDetailView\'s "Back to {epic}" button returns to that epic\'s story l
 
   await expect(page.getByRole('heading', { name: 'Acceptance Criteria' })).toBeVisible()
 
-  const backButton = page.getByRole('button', { name: /Back to p2-adapter-interface/ })
-  await expect(backButton).toBeVisible()
-  await backButton.click()
+  const backLink = page.getByRole('navigation', { name: 'Breadcrumb' }).getByRole('link', { name: 'p2-adapter-interface' })
+  await expect(backLink).toBeVisible()
+  await backLink.click()
+  await expect(page).toHaveURL(/\/epics\/p2-adapter-interface$/)
 
   // Must land on p2-adapter-interface's OWN story list (not the top-level
   // epics table) — the same story row is visible again, and the top-level
   // epics list's description text (unique to the non-drilled view) is gone.
   await expect(page.getByRole('row', { name: /p2-router-cutover/ })).toBeVisible()
-  await expect(page.getByText("Live epic list from this repo's .pHive/epics/ state.")).not.toBeVisible()
+  await expect(page.getByText("Auriga hands each story to the right AI agent")).not.toBeVisible()
 })

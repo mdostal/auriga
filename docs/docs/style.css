@@ -1,41 +1,9 @@
-/* ============================= TOKENS ============================= */
+/* Colour, type and motion tokens come from the shared generated file
+   (.pHive/brand/tokens.json -> assets/auriga-tokens.css), so the docs follow
+   the same night and day charts as the landing page. */
+@import url('../assets/auriga-tokens.css');
+
 :root {
-  --bg-void:        #0a0d18;
-  --bg-void-2:      #0d1120;
-  --bg-plate:       #10152a;
-  --bg-plate-raised:#161d38;
-  --bg-inset:       #0c1024;
-
-  --line-hair:      #2a3155;
-  --line-hair-soft: #1b2140;
-  --line-hair-faint:#171c38;
-
-  --ink-1:  #eef1fb;
-  --ink-2:  #a3abd1;
-  --ink-3:  #6d7599;
-
-  --capella:      #f3c667;
-  --capella-soft: rgba(243,198,103,.14);
-  --capella-line: rgba(243,198,103,.35);
-
-  --star-done:      #bcd6ff;
-  --star-done-soft: rgba(188,214,255,.14);
-  --star-pending:      #747da3;
-  --star-pending-soft: rgba(116,125,163,.14);
-  --star-progress:      #f0954a;
-  --star-progress-soft: rgba(240,149,74,.16);
-  --star-planning:      #a390d8;
-  --star-planning-soft: rgba(163,144,216,.16);
-
-  --nova-high: #e2555f;
-  --nova-high-soft: rgba(226,85,95,.14);
-  --nova-mid:  #e0b155;
-  --nova-low:  #7fae8e;
-
-  --font-display: 'Iowan Old Style','Palatino Linotype',Palatino,'URW Palladio L',Georgia,serif;
-  --font-ui: Optima,Futura,'Century Gothic','URW Gothic','Avenir Next',-apple-system,'Segoe UI',sans-serif;
-  --font-mono: 'SF Mono','JetBrains Mono',Menlo,Consolas,'Liberation Mono',monospace;
-
   --radius-sm: 3px;
   --radius-md: 5px;
   --measure: 68ch;
@@ -68,7 +36,7 @@ pre { margin: 0; }
 /* ============================= TOP NAV ============================= */
 .topnav {
   position: sticky; top: 0; z-index: 10;
-  background: rgba(10,13,24,.92);
+  background: color-mix(in srgb, var(--bg-void) 92%, transparent);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line-hair);
   height: 52px;
