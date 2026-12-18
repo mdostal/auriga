@@ -115,6 +115,30 @@ test('rerunIssue propagates a CLI failure', async (t) => {
   assert.throws(() => adapter.rerunIssue('PAN-1'), /not found/);
 });
 
+test('PANT-1232: rescueRun invokes `issue rerun-task <run> --rescue`, with the branch only when given', async (t) => {
+  const calls = makeExecMock(t, (args) => {
+    if (args[0] === 'issue' && args[1] === 'rerun-task') return { id: 'new-task' };
+    throw new Error('unexpected args ' + args.join(' '));
+  });
+  const { createMulticaSpawnAdapter } = await freshAdapterModule();
+  const adapter = createMulticaSpawnAdapter({ cli: MULTICA_CLI });
+
+  assert.deepEqual(adapter.rescueRun('PAN-1', 'run-1'), { id: 'new-task' });
+  adapter.rescueRun('PAN-1', 'run-1', { branch: 'pan-1-fix' });
+  const cliCalls = calls.filter((c) => c.cmd === MULTICA_CLI).map((c) => stripProfile(c.args));
+  assert.deepEqual(cliCalls, [
+    ['issue', 'rerun-task', 'run-1', '--issue', 'PAN-1', '--rescue', '--output', 'json'],
+    ['issue', 'rerun-task', 'run-1', '--issue', 'PAN-1', '--rescue', '--rescue-branch', 'pan-1-fix', '--output', 'json'],
+  ]);
+});
+
+test('PANT-1232: rescueRun propagates a CLI failure (no silent fresh rerun)', async (t) => {
+  makeExecMock(t, () => new Error('source run has no session'));
+  const { createMulticaSpawnAdapter } = await freshAdapterModule();
+  const adapter = createMulticaSpawnAdapter({ cli: MULTICA_CLI });
+  assert.throws(() => adapter.rescueRun('PAN-1', 'run-1'), /no session/);
+});
+
 test('unassignIssue invokes `issue assign <id> --unassign` and returns the parsed CLI result', async (t) => {
   const calls = makeExecMock(t, (args) => {
     if (args[0] === 'issue' && args[1] === 'assign') return { ok: true };
@@ -250,7 +274,7 @@ test('the adapter exposes exactly the SpawnAdapter surface — no provision/ensu
   const adapter = createMulticaSpawnAdapter({ cli: MULTICA_CLI });
 
   const keys = Object.keys(adapter).sort();
-  assert.deepEqual(keys, ['assignIssue', 'describeLanes', 'dispatch', 'rerunIssue', 'unassignIssue']);
+  assert.deepEqual(keys, ['assignIssue', 'describeLanes', 'dispatch', 'rerunIssue', 'rescueRun', 'unassignIssue']);
   for (const k of keys) {
     assert.doesNotMatch(k.toLowerCase(), /provision|bootstrap|createenvironment|middleware|^hook/);
   }
