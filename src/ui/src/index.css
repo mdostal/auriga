@@ -1,107 +1,258 @@
+@import './tokens.css';
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 /* =============================================================
-   Star Atlas theme tokens — deep-space palette + Capella gold
-   accent, adapted from the p4-auriga-branding design reference
-   (Concept B — "Star Atlas"). Same custom-property NAMES the
-   shadcn/ui primitives already read (--background, --card, etc.)
-   so Card/Table/Badge keep working unmodified; values are now
-   plain hex (not HSL triples) — see tailwind.config.js, which
-   wraps them as `var(--x)` instead of `hsl(var(--x))`.
+   Auriga — Star Atlas. Palette, type, spacing, radius and motion
+   tokens live in .pHive/brand/tokens.json and are generated into
+   tokens.css (node scripts/build-tokens.mjs). This file only maps
+   them onto the shadcn/ui names the primitives read, and holds
+   the few global behaviours (focus, motion, responsive tables).
    ============================================================= */
 @layer base {
   :root {
-    /* -- shadcn/ui structural tokens, mapped onto Star Atlas hex -- */
-    --background: #0a0d18;
-    --foreground: #eef1fb;
-    --card: #10152a;
-    --card-foreground: #eef1fb;
-    --popover: #161d38;
-    --popover-foreground: #eef1fb;
-    --primary: #f3c667;
-    --primary-foreground: #0a0d18;
-    --secondary: #161d38;
-    --secondary-foreground: #eef1fb;
-    --muted: #0c1024;
-    --muted-foreground: #6d7599;
-    --accent: #161d38;
-    --accent-foreground: #eef1fb;
-    --destructive: #e2555f;
-    --destructive-foreground: #eef1fb;
-    --border: #2a3155;
-    --input: #2a3155;
-    --ring: #f3c667;
-    --chart-1: #f3c667;
-    --chart-2: #bcd6ff;
-    --chart-3: #f0954a;
-    --chart-4: #a390d8;
-    --chart-5: #e2555f;
+    --background: var(--bg-void);
+    --foreground: var(--ink-1);
+    --card: var(--bg-plate);
+    --card-foreground: var(--ink-1);
+    --popover: var(--bg-plate-raised);
+    --popover-foreground: var(--ink-1);
+    --primary: var(--capella);
+    --primary-foreground: var(--on-capella);
+    --secondary: var(--bg-plate-raised);
+    --secondary-foreground: var(--ink-1);
+    --muted: var(--bg-inset);
+    --muted-foreground: var(--ink-3);
+    --accent: var(--bg-plate-raised);
+    --accent-foreground: var(--ink-1);
+    --destructive: var(--nova-high);
+    --destructive-foreground: var(--ink-1);
+    --border: var(--line-hair);
+    --input: var(--line-hair);
+    --ring: var(--capella);
+    --chart-1: var(--capella);
+    --chart-2: var(--star-done);
+    --chart-3: var(--star-progress);
+    --chart-4: var(--star-planning);
+    --chart-5: var(--nova-high);
     --radius: 0.3125rem;
-
-    /* -- Star Atlas palette (raw), for bespoke plate/constellation UI -- */
-    --bg-void: #0a0d18;
-    --bg-void-2: #0d1120;
-    --bg-plate: #10152a;
-    --bg-plate-raised: #161d38;
-    --bg-inset: #0c1024;
-
-    --line-hair: #2a3155;
-    --line-hair-soft: #1b2140;
-    --line-hair-faint: #171c38;
-
-    --ink-1: #eef1fb;
-    --ink-2: #a3abd1;
-    --ink-3: #6d7599;
-
-    --capella: #f3c667;
-    --capella-soft: rgba(243, 198, 103, 0.14);
-    --capella-line: rgba(243, 198, 103, 0.35);
-
-    /* 4-state status color mapping, matching the reference's glyphs/pills */
-    --star-done: #bcd6ff;
-    --star-done-soft: rgba(188, 214, 255, 0.14);
-    --star-pending: #747da3;
-    --star-pending-soft: rgba(116, 125, 163, 0.14);
-    --star-progress: #f0954a;
-    --star-progress-soft: rgba(240, 149, 74, 0.16);
-    --star-planning: #a390d8;
-    --star-planning-soft: rgba(163, 144, 216, 0.16);
-
-    --nova-high: #e2555f;
-    --nova-high-soft: rgba(226, 85, 95, 0.14);
-    --nova-mid: #e0b155;
-    --nova-mid-soft: rgba(224, 177, 85, 0.14);
-    --nova-low: #7fae8e;
-    --nova-low-soft: rgba(127, 174, 142, 0.14);
-
-    --font-display: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'URW Palladio L', Georgia, serif;
-    --font-ui: Optima, Futura, 'Century Gothic', 'URW Gothic', 'Avenir Next', -apple-system, 'Segoe UI', sans-serif;
-    --font-mono: 'SF Mono', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace;
   }
-}
 
-@layer base {
   * {
     @apply border-border;
   }
   html {
     background: var(--bg-void);
+    scroll-padding-top: 1rem;
   }
   body {
     @apply bg-background text-foreground;
     margin: 0;
     font-family: var(--font-ui);
-    /* Faint fixed nebula wash behind every plate — a static stand-in for
-       the reference's animated canvas starfield, kept purely in CSS. */
+    /* Faint fixed nebula wash behind every plate. */
     background-image:
-      radial-gradient(ellipse 900px 500px at 15% -10%, rgba(163, 144, 216, 0.08), transparent 60%),
-      radial-gradient(ellipse 800px 600px at 100% 0%, rgba(243, 198, 103, 0.06), transparent 55%);
+      radial-gradient(ellipse 900px 500px at 15% -10%, var(--nebula-a), transparent 60%),
+      radial-gradient(ellipse 800px 600px at 100% 0%, var(--nebula-b), transparent 55%);
     background-attachment: fixed;
     -webkit-font-smoothing: antialiased;
   }
   h1, h2, h3, h4 {
     font-family: var(--font-display);
+  }
+
+  /* One visible focus treatment for every control. */
+  :focus-visible {
+    outline: 2px solid var(--capella);
+    outline-offset: 2px;
+    border-radius: 3px;
+  }
+  ::selection {
+    background: var(--capella-soft);
+  }
+}
+
+@layer components {
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 50;
+    padding: 0.5rem 0.9rem;
+    border-radius: var(--radius-small);
+    background: var(--capella);
+    color: var(--on-capella);
+    font-weight: 600;
+    font-size: 0.875rem;
+    transition: top var(--dur-fast) var(--ease-out);
+  }
+  .skip-link:focus {
+    top: 1rem;
+    outline-color: var(--ink-1);
+  }
+
+  .eyebrow {
+    font-family: var(--font-ui);
+    font-size: 11.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  /* Inline text link: underlined so it never relies on colour alone. */
+  .text-link {
+    color: var(--capella);
+    text-decoration: underline;
+    text-decoration-color: var(--capella-line);
+    text-underline-offset: 3px;
+    transition: text-decoration-color var(--dur-fast) var(--ease-out);
+  }
+  .text-link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  @media (max-width: 639px) {
+  header button, footer a { min-height: 44px; }
+  footer a { display: inline-flex; align-items: center; }
+}
+
+/* Tables turn into stacked cards on phones, each cell labelled by data-label. */
+  @media (max-width: 639px) {
+    .responsive-table thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+    }
+    .responsive-table,
+    .responsive-table tbody {
+      display: block;
+    }
+    .responsive-table tr {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 0.4rem 0.75rem;
+      padding: 1rem 0.25rem;
+      min-height: 44px;
+    }
+    .responsive-table td {
+      display: block;
+      padding: 0;
+    }
+    .responsive-table tr { position: relative; }
+    /* The whole card is one 44px+ tap target; the title link stretches over it. */
+    .responsive-table .row-title-link::after { content: ''; position: absolute; inset: 0; }
+    .responsive-table td[data-label='Epic'],
+    .responsive-table td[data-label='Story ID'] {
+      grid-column: 1 / -1;
+      order: -3;
+    }
+    .responsive-table td[data-label='Title'] {
+      grid-column: 1 / -1;
+      order: -2;
+      font-size: 1rem;
+    }
+    .responsive-table td[data-label='Status'] { order: -1; }
+    .responsive-table td[data-label='Progress'] { grid-column: 1 / -1; order: 1; }
+    .responsive-table td[data-label='Stories'] {
+      order: 0;
+      text-align: right;
+      font-size: 0.8rem;
+    }
+    .responsive-table td[data-label='Complexity'] { text-align: right; font-size: 0.8rem; }
+    .responsive-table td[data-label='Complexity']::before { content: 'Complexity '; color: var(--ink-2); }
+    .responsive-table td[data-label='Epic']::before,
+    .responsive-table td[data-label='Story ID']::before,
+    .responsive-table td[data-label='Title']::before,
+    .responsive-table td[data-label='Status']::before,
+    .responsive-table td[data-label='Progress']::before,
+    .responsive-table td[data-label='Stories']::before {
+      content: none;
+    }
+  }
+}
+
+/* ---------------------------------------------------------------
+   Motion. Every animation below is switched off under
+   prefers-reduced-motion (see the block at the end).
+   --------------------------------------------------------------- */
+@keyframes rise-in {
+  from { opacity: 0.35; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes bar-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes star-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.55; transform: scale(0.8); }
+}
+@keyframes draw-line {
+  from { stroke-dashoffset: 60; opacity: 0; }
+  to { stroke-dashoffset: 0; opacity: 1; }
+}
+@keyframes pop-in {
+  from { opacity: 0; transform: scale(0.6); }
+  to { opacity: 1; transform: none; }
+}
+
+.route-enter {
+  animation: rise-in var(--dur-base) var(--ease-out) both;
+}
+.reveal {
+  animation: rise-in var(--dur-base) var(--ease-out) both;
+  animation-delay: calc(min(var(--i, 0), 6) * 25ms);
+}
+.bar-fill {
+  transform-origin: left center;
+  animation: bar-grow var(--dur-slow) var(--ease-out) both;
+  animation-delay: calc(min(var(--i, 0), 6) * 25ms + 80ms);
+}
+.star-live {
+  animation: star-pulse 2.4s ease-in-out infinite;
+}
+.dep-line {
+  stroke-dasharray: 3 4;
+  animation: draw-line var(--dur-slow) var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 90ms);
+}
+.dep-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pop-in var(--dur-base) var(--ease-spring) both;
+  animation-delay: calc(var(--i, 0) * 90ms + 160ms);
+}
+.press {
+  transition: transform var(--dur-fast) var(--ease-spring), background-color var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast);
+}
+.press:active {
+  transform: scale(0.96);
+}
+.row-link {
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+.row-link:hover {
+  background-color: var(--bg-plate-raised);
+}
+.row-arrow {
+  transition: transform var(--dur-base) var(--ease-spring);
+}
+.row-link:hover .row-arrow,
+.row-link:focus-within .row-arrow {
+  transform: translateX(3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
   }
 }

@@ -23,12 +23,15 @@ test('activity view renders a real, recent commit from this repo\'s own git log'
   ).split('\x1f')
 
   await page.goto('/')
-  await page.getByRole('button', { name: 'Activity' }).click()
+  await page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Activity' }).click()
+  await expect(page).toHaveURL(/\/activity$/)
 
   await expect(page.getByText('Real git commits merged with post-run audit records')).toBeVisible()
   await expect(page.locator('body')).toContainText(subject)
   await expect(page.locator('body')).toContainText(hash.slice(0, 7))
 
-  // Real post-run audit record also present in the merged feed.
+  // Real post-run audit record also present in the merged feed (older than the
+  // first dozen entries, which sit behind the "Show older entries" button).
+  await page.getByRole('button', { name: /older entries/ }).click()
   await expect(page.locator('body')).toContainText('p2-adapter-interface-execute-20260816T161309Z')
 })

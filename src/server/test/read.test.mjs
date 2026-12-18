@@ -526,3 +526,34 @@ test('DEFAULT_PHIVE_ROOT honors AURIGA_PHIVE_ROOT when set — a fresh process, 
   );
   assert.equal(out, path.resolve(tmpRoot));
 });
+
+test('DEFAULT_GIT_ROOT is this repo by default and honors AURIGA_GIT_ROOT — a fresh process, read once at module load', (t) => {
+  const run = (env) => execFileSync(
+    process.execPath,
+    ['-e', `import(${JSON.stringify(READ_MJS_PATH)}).then((m) => { process.stdout.write(m.DEFAULT_GIT_ROOT); });`],
+    { env: { ...process.env, AURIGA_GIT_ROOT: '', ...env }, encoding: 'utf8' },
+  );
+  assert.equal(run({}), REPO_ROOT);
+
+  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'git-root-test-'));
+  t.after(() => fs.rmSync(tmpRoot, { recursive: true, force: true }));
+  assert.equal(run({ AURIGA_GIT_ROOT: tmpRoot }), path.resolve(tmpRoot));
+});
+
+test('listEpics() reports per-epic story progress: terminal -> done, pending -> pending, anything else -> active', (t) => {
+  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'phive-read-test-'));
+  t.after(() => fs.rmSync(tmpRoot, { recursive: true, force: true }));
+
+  const epicDir = path.join(tmpRoot, 'epics', 'mixed-epic');
+  const storiesDir = path.join(epicDir, 'stories');
+  fs.mkdirSync(storiesDir, { recursive: true });
+  fs.writeFileSync(path.join(epicDir, 'epic.yaml'), 'name: mixed-epic\ntitle: Mixed Epic\n');
+  const statuses = ['shipped', 'done', 'in_progress', 'in_review', 'pending'];
+  statuses.forEach((status, i) => {
+    fs.writeFileSync(path.join(storiesDir, `s${i}.yaml`), `id: s${i}\ntitle: Story ${i}\nstatus: ${status}\n`);
+  });
+
+  const [epic] = listEpics(tmpRoot);
+  assert.deepEqual(epic.progress, { done: 2, active: 2, pending: 1 });
+  assert.equal(epic.story_count, 5);
+});
