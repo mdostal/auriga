@@ -273,6 +273,22 @@ export function createPantheonV2L2BacklogAdapter(cfg = {}) {
     }
   }
 
+  // PANT-2963: pantheon-v2's runner registry (GET /api/runners/registry ->
+  // { runners: [descriptor] }, contracts/l1/runner-registry.ts), read once a
+  // cycle so seeds and label-claimed tickets route to the runner the registry
+  // names (lib/runner-registry.mjs). The read is unguarded on core-api. Returns
+  // null when it can't be read, which the router treats as "no registry" and
+  // keeps its hard-coded routing.
+  function listRunners() {
+    try {
+      const res = run('GET', '/api/runners/registry');
+      return res && Array.isArray(res.runners) ? res.runners : null;
+    } catch (e) {
+      process.stderr.write(`pantheon-v2-l2: listRunners failed: ${e.message}\n`);
+      return null;
+    }
+  }
+
   // Best-effort: merges metadataObj into the issue's existing metadata via
   // PUT /api/backlog/issues/:id/metadata (Pantheon's own setMetadata, which
   // does { ...existing, ...kv } — confirmed in core/api/backlog.ts +
@@ -324,6 +340,7 @@ export function createPantheonV2L2BacklogAdapter(cfg = {}) {
     commentOnIssue,
     listIssueComments,
     listAgents,
+    listRunners,
     createIssue,
     setIssueMetadata,
     writesReady: makeWritesReady(adapterTokenSource(cfg)),
