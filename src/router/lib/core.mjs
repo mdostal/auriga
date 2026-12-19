@@ -398,7 +398,7 @@ export function chooseAgentForProject(projectId, cfg, inflight, runtimeInflight,
   const runner = runnerLaneFor(issue, cfg);
   if (runner) {
     lane = [runner.agent];
-    reason = `runner:${runner.id}`;
+    reason = 'registry_runner';
   } else if (isHive) {
     lane = cfg.HIVE_LANE;
     reason = 'hive_story';
