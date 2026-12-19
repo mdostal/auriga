@@ -87,13 +87,13 @@
       </div>
 
       <h3>What Auriga does each cycle</h3>
-      <p class="prose">On every cycle (default: every 75 seconds), Auriga runs a single bounded pass:</p>
+      <p class="prose">A cycle runs when core-api reports a board change, a finished agent run or a merged PR (bursts coalesce into one cycle), and on a 10-minute safety sweep. Each cycle is a single bounded pass:</p>
       <ol class="prose" style="padding-left:22px; margin-top:12px;">
         <li style="margin-bottom:10px"><strong>Zombie recovery</strong> — finds stale or failed in-progress issues and re-queues them (up to <code>zombieMaxAttempts</code>).</li>
         <li style="margin-bottom:10px"><strong>Status advancement</strong> — moves <code>in_progress → in_review</code> when a run completes, and <code>in_review → done</code> when the linked PR merges. Pure board-fact derivation, no run-status trust.</li>
         <li style="margin-bottom:10px"><strong>Review dispatch</strong> — fires the review squad for <code>in_review</code> stories with open PRs (the "back-half" of the loop).</li>
         <li style="margin-bottom:10px"><strong>Todo dispatch</strong> — selects a capacity-capped batch of unassigned todos, routes each by capability and lane, assigns, verifies a run started.</li>
-        <li><strong>Sleep</strong> — waits <code>cycleMs</code> before the next cycle.</li>
+        <li><strong>Wait</strong> — until the next relevant event, or the safety sweep (<code>sweepMs</code>).</li>
       </ol>
       <p class="prose" style="margin-top:14px">A pidfile lock ensures exactly one router process is alive at a time, even if the supervisor starts multiple instances.</p>
     </section>

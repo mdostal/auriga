@@ -1,31 +1,57 @@
-import { Badge } from '@/components/ui/badge'
 import { cn } from '@/lib/utils'
+import { statusGroup, statusLabel } from '@/lib/status'
 
-// Shared status -> Star Atlas pill-color mapping, used by every view that
-// renders an epic or story status (EpicsListView's epic rows, EpicsListView's
-// story rows, StoryDetailView). Matches the design reference's 4-state glyph
-// legend: pending (unlit), planning (nebulous), in-progress (burning), done
-// (fixed in the chart). Falls back to the pending treatment for any status
-// value this dashboard doesn't explicitly know about, so an unrecognized
-// value still renders instead of throwing.
-const STATUS_STYLES = {
-  done: 'text-star-done bg-star-done-soft border-transparent',
-  'in-progress': 'text-star-progress bg-star-progress-soft border-transparent',
-  pending: 'text-star-pending bg-star-pending-soft border-transparent',
-  planning: 'text-star-planning bg-star-planning-soft border-transparent',
+// Status pill: a shape plus the real status word, so it never relies on
+// colour alone. Shapes follow the Star Atlas legend — pending (unlit ring),
+// planning (open diamond), in progress (burning, pulsing), done (fixed star).
+const STYLES = {
+  done: 'text-star-done bg-star-done-soft',
+  progress: 'text-star-progress bg-star-progress-soft',
+  pending: 'text-star-pending bg-star-pending-soft',
+  planning: 'text-star-planning bg-star-planning-soft',
+}
+
+function Glyph({ group }) {
+  const common = { viewBox: '0 0 12 12', width: 10, height: 10, 'aria-hidden': true, focusable: 'false', className: 'shrink-0' }
+  if (group === 'done') {
+    return (
+      <svg {...common}>
+        <path d="M6 0.5 7.4 4.6 11.5 6 7.4 7.4 6 11.5 4.6 7.4 0.5 6 4.6 4.6Z" fill="currentColor" />
+      </svg>
+    )
+  }
+  if (group === 'progress') {
+    return (
+      <svg {...common} className="shrink-0 star-live">
+        <circle cx="6" cy="6" r="4.5" fill="currentColor" />
+      </svg>
+    )
+  }
+  if (group === 'planning') {
+    return (
+      <svg {...common}>
+        <path d="M6 1 11 6 6 11 1 6Z" fill="none" stroke="currentColor" strokeWidth="1.6" />
+      </svg>
+    )
+  }
+  return (
+    <svg {...common}>
+      <circle cx="6" cy="6" r="4.2" fill="none" stroke="currentColor" strokeWidth="1.6" />
+    </svg>
+  )
 }
 
 export default function StatusBadge({ status }) {
-  const style = STATUS_STYLES[status] || STATUS_STYLES.pending
+  const group = statusGroup(status)
   return (
-    <Badge
-      variant="outline"
+    <span
       className={cn(
-        'font-ui text-[11px] font-semibold uppercase tracking-wide rounded-full',
-        style,
+        'inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 font-ui text-[11px] font-semibold uppercase tracking-wide whitespace-nowrap',
+        STYLES[group],
       )}
     >
-      {status}
-    </Badge>
+      <Glyph group={group} />
+      {statusLabel(status)}
+    </span>
   )
 }

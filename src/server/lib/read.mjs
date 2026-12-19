@@ -41,6 +41,12 @@ export const REPO_ROOT = path.resolve(__dirname, '..', '..', '..');
 export const DEFAULT_PHIVE_ROOT = process.env.AURIGA_PHIVE_ROOT
   ? path.resolve(process.env.AURIGA_PHIVE_ROOT)
   : path.join(REPO_ROOT, '.pHive');
+// AURIGA_GIT_ROOT points the Activity feed's `git log` at another working
+// copy. Pair it with AURIGA_PHIVE_ROOT to run the dashboard on sample data
+// (a sandbox, a demo, a screenshot) without showing this repo's own history.
+export const DEFAULT_GIT_ROOT = process.env.AURIGA_GIT_ROOT
+  ? path.resolve(process.env.AURIGA_GIT_ROOT)
+  : REPO_ROOT;
 
 // YAML parsing is delegated entirely to the `yaml` package (this server's
 // first real runtime dependency, deliberately — see package.json's
@@ -124,6 +130,19 @@ function listStoryFiles(epicDir) {
 // rollup bug (every shipped epic reported 'in-progress' instead of 'done').
 const TERMINAL_STORY_STATUSES = new Set(['done', 'complete', 'shipped']);
 
+// Story progress for one epic: how many stories are finished, moving, or
+// untouched. `done` is TERMINAL_STORY_STATUSES, `pending` is exactly
+// 'pending', and every other status (in_progress, in_review, ...) is `active`.
+function summarizeProgress(storyStatuses) {
+  const progress = { done: 0, active: 0, pending: 0 };
+  for (const s of storyStatuses) {
+    if (TERMINAL_STORY_STATUSES.has(s)) progress.done += 1;
+    else if (s === 'pending') progress.pending += 1;
+    else progress.active += 1;
+  }
+  return progress;
+}
+
 function deriveEpicStatus(storyStatuses) {
   if (storyStatuses.length === 0) return 'planning';
   if (storyStatuses.every((s) => TERMINAL_STORY_STATUSES.has(s))) return 'done';
@@ -140,7 +159,9 @@ function deriveEpicStatus(storyStatuses) {
  * see TERMINAL_STORY_STATUSES), 'in-progress' if any story has moved off
  * 'pending', 'planning' if the epic has no story files at all, else 'pending'.
  * @param {string} [root] .pHive root — overridable for tests
- * @returns {Array<{id:string,title:string,status:string,story_count:number,docs_path:string}>}
+ * Each entry also carries `progress` ({done, active, pending} story counts
+ * from readable story files) for the dashboard's progress bars.
+ * @returns {Array<{id:string,title:string,status:string,story_count:number,progress:{done:number,active:number,pending:number},docs_path:string}>}
  */
 export function listEpics(root = DEFAULT_PHIVE_ROOT) {
   const epicsDir = path.join(root, 'epics');
@@ -181,6 +202,7 @@ export function listEpics(root = DEFAULT_PHIVE_ROOT) {
       title: epic.title || epic.name || dirName,
       status: deriveEpicStatus(statuses),
       story_count: storyFiles.length,
+      progress: summarizeProgress(statuses),
       docs_path: path.relative(REPO_ROOT, path.join(epicDir, 'docs')),
     });
   }
@@ -313,7 +335,7 @@ function gitLog(cwd, limit = 30) {
  * @param {string} [root] .pHive root — overridable for tests
  * @param {string} [cwd] git working directory — overridable for tests
  */
-export function listActivity(root = DEFAULT_PHIVE_ROOT, cwd = REPO_ROOT) {
+export function listActivity(root = DEFAULT_PHIVE_ROOT, cwd = DEFAULT_GIT_ROOT) {
   const commits = gitLog(cwd);
 
   const auditDir = path.join(root, 'audits', 'post-run');

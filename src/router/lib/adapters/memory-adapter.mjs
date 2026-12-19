@@ -9,12 +9,11 @@
 // A THIRD adapter, alongside BacklogAdapter/SpawnAdapter — memory is a
 // genuinely different concern (context/knowledge, not work items or
 // execution) with its own real provider (Mnemosyne) and its own failure
-// mode (a memory miss must never break a ticket). See
-// ./mnemosyne/memory.mjs's own header comment for why the real
-// implementation talks to Mnemosyne DIRECTLY for now rather than through a
-// Pantheon proxy (no such proxy route exists yet, mirroring
-// multica/backlog.mjs's own pre-pantheon-v2-l2 history) and for the
-// operator's own framing: Auriga's core state-machine doesn't need to know
+// mode (a memory miss must never break a ticket). The production
+// implementation is ./pantheon-v2-l2/memory.mjs, which goes through
+// Pantheon's core-api memory facade (/api/memory/*, PANT-2104);
+// ./mnemosyne/memory.mjs is the older direct-to-Mnemosyne one, kept only as
+// a standalone opt-in. The operator's own framing: Auriga's core state-machine doesn't need to know
 // Mnemosyne's specific shape any more than it needs to know GitHub's or
 // Multica's — MemoryAdapter is the same kind of provider-agnostic boundary
 // as the other two.
@@ -25,9 +24,8 @@
 // section) — a real, deliberate constraint tied to THAT specific consumer.
 // MemoryAdapter has no such consumer yet: this epic wires it only into
 // `auriga memory recall/remember` (bin/auriga.mjs's `main()`, already
-// async), not into cycle()'s decision loop. Mnemosyne's own real transport
-// (recall/remember over HTTP, see mnemo-client.mjs in the mnemosyne repo)
-// is genuinely asynchronous, and forcing a synchronous shape here with no
+// async), not into cycle()'s decision loop. The real transport (core-api's
+// /api/memory/* over HTTP, Mnemosyne behind it) is genuinely asynchronous, and forcing a synchronous shape here with no
 // real synchronous consumer to justify it would be exactly the kind of
 // premature interface-shaping ./README.md's "Synchronous, deliberately"
 // section warns against doing to the OTHER two adapters. If/when a future
@@ -42,7 +40,7 @@
  *   to `scope` (e.g. a tenant id, a project id — whatever grouping the real
  *   provider uses to keep one context's memory from bleeding into
  *   another's). `via` names which real path served the result
- *   (implementation-specific, e.g. "service"/"cli"/"none") so a caller can
+ *   (implementation-specific, e.g. "pantheon"/"service"/"cli"/"none") so a caller can
  *   tell a genuine miss from a degraded-but-still-real answer.
  *
  * @property {(text: string, scope: string, opts?: { tag?: string }) => Promise<{ remembered: boolean, via: string }>} remember

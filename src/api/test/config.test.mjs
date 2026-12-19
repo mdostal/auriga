@@ -12,7 +12,7 @@ const CFG = {
   DEFAULT_LANE: ['agent-a'],
   TREE_AGENT_ATTACHMENTS: {},
   HUMAN_NAMES: ['mathew'],
-  CAPS: { perCyclePerAgent: 2, perCycleTotal: 5, cycleMs: 75000, zombieStaleMs: 1200000, verifyDelayMs: 6000 },
+  CAPS: { perCyclePerAgent: 2, perCycleTotal: 5, sweepMs: 600000, zombieStaleMs: 1200000, verifyDelayMs: 6000 },
 };
 
 async function withServer(app, fn) {

@@ -100,9 +100,14 @@
             <td>Max dispatches to a single agent per cycle. Overrides <code>CAPS.perCyclePerAgent</code>.</td>
           </tr>
           <tr>
-            <td class="name">AURIGA_CYCLE_MS</td>
-            <td class="default">75000</td>
-            <td>Sleep between cycles in milliseconds. Overrides <code>CAPS.cycleMs</code>.</td>
+            <td class="name">AURIGA_SWEEP_SECONDS</td>
+            <td class="default">600</td>
+            <td>Safety sweep: a cycle this long after the last one ended. Overrides <code>CAPS.sweepMs</code>. <code>AURIGA_SWEEP_ENABLED=0</code> turns it off; event-driven cycles keep running.</td>
+          </tr>
+          <tr>
+            <td class="name">AURIGA_EVENTS_ENABLED</td>
+            <td class="default">1</td>
+            <td><code>0</code> turns off the core-api event subscription (sweep only). Related: <code>AURIGA_EVENTS_PORT</code> (8791), <code>AURIGA_EVENTS_CALLBACK_URL</code>, <code>AURIGA_EVENTS_DEBOUNCE_MS</code> (3000), <code>AURIGA_EVENTS_MIN_GAP_MS</code> (10000).</td>
           </tr>
           <tr>
             <td class="name">AURIGA_PIDFILE</td>
@@ -111,8 +116,13 @@
           </tr>
           <tr>
             <td class="name">AURIGA_LOG</td>
-            <td class="default">/tmp/auriga-router.log</td>
-            <td>Path to the human-readable log file.</td>
+            <td class="default">(unset: stdout)</td>
+            <td>File to append the JSONL log to. Unset, the router writes JSONL to stdout.</td>
+          </tr>
+          <tr>
+            <td class="name">AURIGA_HEARTBEAT_FILE</td>
+            <td class="default">auriga-router.heartbeat next to the pidfile</td>
+            <td>Rewritten after every cycle; read by <code>bin/healthcheck.mjs</code>.</td>
           </tr>
           <tr>
             <td class="name">AURIGA_MEMORY_ADAPTER</td>
@@ -124,7 +134,7 @@
 
       <div class="callout callout-note">
         <p class="callout-title">Log files</p>
-        <p>In addition to <code>AURIGA_LOG</code>, the router also writes a structured JSONL log at <code>/tmp/auriga-router.jsonl</code> (not overridable). The supervisor has its own log at <code>/tmp/auriga-supervisor.log</code> and <code>/tmp/auriga-supervisor.pid</code>.</p>
+        <p>The router writes its JSONL log to stdout, or to <code>AURIGA_LOG</code> when set. Every cycle ends with a <code>cycle_summary</code> event (schema in <code>src/router/README.md</code>). The supervisor logs to stderr, or to <code>SUP_LOG</code> when set; <code>ROUTER_LOG</code> redirects the router's output. Its single-instance lock is <code>auriga-supervisor.lock</code> next to the pidfile.</p>
       </div>
     </section>
 
@@ -151,9 +161,9 @@
             <td>Max new dispatches across all agents in one cycle.</td>
           </tr>
           <tr>
-            <td class="name">cycleMs</td>
-            <td class="default">75000</td>
-            <td>Milliseconds to sleep between cycles.</td>
+            <td class="name">sweepMs</td>
+            <td class="default">600000</td>
+            <td>Safety sweep interval. Cycles otherwise run on core-api events (<code>eventDebounceMs</code> 3000, <code>eventMinGapMs</code> 10000).</td>
           </tr>
           <tr>
             <td class="name">zombieStaleMs</td>
@@ -188,11 +198,11 @@
         </tbody>
       </table>
 
-      <pre class="code-block"><span class="c">// Example: external override file to slow the cycle</span>
+      <pre class="code-block"><span class="c">// Example: external override file with a slower sweep</span>
 {
   "CAPS": {
     "perCycleTotal": 3,
-    "cycleMs": 120000,
+    "sweepMs": 1200000,
     "zombieMaxAttempts": 2
   }
 }</pre>
@@ -294,7 +304,11 @@ RUNTIME_CAP['claude-review'] = 1;</pre>
           </tr>
           <tr>
             <td class="name">DEFAULT_LANE</td>
-            <td>Fallback lane when no PROJECT_LANE entry matches (used for non-hive stories).</td>
+            <td>Fallback lane when no PROJECT_LANE entry matches (used for non-hive stories). Methodology-aware: a story that declares a methodology or skill (a <code>methodology:</code>/<code>skills:</code> line, or a <code>methodology:&lt;name&gt;</code>/<code>skill:&lt;name&gt;</code> label) not every DEFAULT_LANE agent can run goes to the DEFAULT_LANE/HIVE_LANE agents that can.</td>
+          </tr>
+          <tr>
+            <td class="name">RUNTIME_CAPABILITIES</td>
+            <td>Map from runtime → methodologies/skills its agents can run (default: <code>claude</code> runs <code>hive</code>, <code>classic</code>, <code>tdd</code>, <code>bdd</code>; codex/opencode none). An AGENTS entry's own <code>capabilities</code> array overrides its runtime's list.</td>
           </tr>
           <tr>
             <td class="name">HIVE_LANE</td>
@@ -330,7 +344,7 @@ AURIGA_CONFIG=/etc/auriga/prod.json node src/router/auriga-router.mjs</pre>
 {
   "CAPS": {
     "perCycleTotal": 8,
-    "cycleMs": 60000
+    "sweepMs": 300000
   },
   "HUMAN_NAMES": ["mathew", "dostal", "alice"],
   "RUNTIME_CAP": {

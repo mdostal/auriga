@@ -26,6 +26,7 @@
 // single source of truth for "which perspectives, and does QA need Playwright".
 
 import { targetRepoValue } from './pr-matching.mjs';
+import { resolveRigor, requiresIndependentReview } from './rigor.mjs';
 
 // Built-in rule set — used when cfg.REVIEW_SQUAD_RULES is absent so the classifier
 // is self-contained + unit-testable without a live config. cfg.REVIEW_SQUAD_RULES
@@ -70,7 +71,7 @@ function countSignals(hay, words) {
 }
 
 // Classify an in_review story into a review-squad plan.
-// Returns { tier, perspectives:{product,technical,qa,ux}, playwright, reason, signals }.
+// Returns { tier, perspectives:{product,technical,qa,ux}, playwright, reason, signals, rigor, independent_review }.
 // tier:
 //   'full'     — user-facing / UI change: product + technical + qa(Playwright) + ux.
 //   'backend'  — headless api/service/data change: product + technical + qa (no ux).
@@ -78,8 +79,14 @@ function countSignals(hay, words) {
 //   'standard' — default when signals are mixed/unknown: the full four (safe default,
 //                honoring "each and every ticket" — we only drop a perspective on a
 //                CLEAR backend/light signal, never on absence of signal).
+//
+// PANT-1794: the plan also carries the resolved rigor level and whether an
+// independent grill review is required (Careful rigor). Required repository
+// checks, approval rules and merge policy apply at every rigor level — rigor
+// scales the *extra* verification, never the floor.
 export function reviewSquadPlan(issue = {}, cfg = {}) {
   const rules = (cfg && cfg.REVIEW_SQUAD_RULES) || DEFAULT_SQUAD_RULES;
+  const rigor = resolveRigor(issue, cfg);
   const labelNames = (issue.labels || [])
     .map((l) => (typeof l === 'string' ? l : (l && l.name) || ''))
     .join(' ');
@@ -113,12 +120,16 @@ export function reviewSquadPlan(issue = {}, cfg = {}) {
   }
 
   const t = (rules.tiers && rules.tiers[tier]) || DEFAULT_SQUAD_RULES.tiers.standard;
+  const independentReview = requiresIndependentReview(rigor.level);
   return {
     tier,
     perspectives: { product: !!t.product, technical: !!t.technical, qa: !!t.qa, ux: !!t.ux },
     playwright: !!t.playwright,
     reason,
     signals,
+    rigor: rigor.level,
+    rigor_source: rigor.source,
+    independent_review: independentReview,
   };
 }
 
@@ -128,5 +139,8 @@ export function squadPlanSummary(plan) {
   const on = ['product', 'technical', 'qa', 'ux'].filter((k) => p[k]);
   const qaTag = p.qa ? (plan.playwright ? 'qa+Playwright' : 'qa') : null;
   const parts = on.map((k) => (k === 'qa' ? qaTag : k));
-  return `squad[${plan.tier}]: ${parts.join(' + ')} — ${plan.reason}`;
+  let summary = `squad[${plan.tier}]: ${parts.join(' + ')} — ${plan.reason}`;
+  if (plan.rigor) summary += ` | rigor[${plan.rigor}]`;
+  if (plan.independent_review) summary += ' + independent-review';
+  return summary;
 }

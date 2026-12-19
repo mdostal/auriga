@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Auriga design tokens</title><link rel="stylesheet" href="../../src/ui/src/tokens.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:var(--bg-void);color:var(--ink-1);font:16px/1.55 var(--font-ui)}
+main{max-width:960px;margin:0 auto;padding:var(--space-6) var(--space-4) var(--space-8)}
+h1,h2,h3{font-family:var(--font-display);font-weight:600;letter-spacing:-.01em}h1{font-size:var(--size-6);margin:var(--space-3) 0 var(--space-2)}h2{font-size:var(--size-4);margin:var(--space-7) 0 var(--space-3);border-bottom:1px solid var(--line-hair);padding-bottom:var(--space-2)}
+p{max-width:64ch;color:var(--ink-2)}code{font:12px var(--font-mono);color:var(--ink-1)}a{color:var(--capella)}
+.eyebrow{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin:0}
+.panel{background:var(--bg-plate);border:1px solid var(--line-hair);border-radius:var(--radius-medium);padding:var(--space-5)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:var(--space-3)}
+.sw{display:grid;grid-template-columns:36px 1fr;grid-template-rows:auto auto;column-gap:var(--space-3);align-items:center;padding:var(--space-2);border:1px solid var(--line-hair-soft);border-radius:var(--radius-small);background:var(--bg-plate)}
+.sw .chip{grid-row:1/3;width:36px;height:36px;border-radius:var(--radius-small);border:1px solid var(--line-hair)}.sw .n{font-weight:600;font-size:14px}.sw code{grid-column:2;color:var(--ink-2)}
+.sw code+code{display:none}.sw:hover code+code{display:block}
+.day{background:#f4f5fa;padding:var(--space-4);border-radius:var(--radius-medium)}.day .sw{background:#fff}
+.pill{display:inline-flex;gap:6px;align-items:center;border-radius:9999px;padding:2px 10px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.row{display:flex;gap:var(--space-3);flex-wrap:wrap;align-items:center}
+</style></head><body><main>
+<p class="eyebrow">Auriga · Design tokens</p><h1>Tokens in use</h1><p>Generated into <code>src/ui/src/tokens.css</code> and <code>docs/assets/auriga-tokens.css</code> from <code>tokens.json</code>. This page reads the same CSS file.</p>
+<h2>Components built from tokens</h2><div class="panel"><div class="row"><button style="background:var(--capella);color:var(--on-capella);border:0;border-radius:var(--radius-medium);padding:var(--space-2) var(--space-4);font:600 14px var(--font-ui)">Try again</button><button style="background:transparent;color:var(--ink-1);border:1px solid var(--line-hair);border-radius:var(--radius-medium);padding:var(--space-2) var(--space-4);font:14px var(--font-ui)">Day chart</button><span class="pill" style="color:var(--star-progress);background:var(--star-progress-soft)">● in progress</span></div>
+<div style="margin-top:var(--space-4);height:6px;border-radius:9999px;background:var(--bg-inset);border:1px solid var(--line-hair-soft);overflow:hidden;display:flex;max-width:300px"><span style="width:40%;background:var(--star-done)"></span><span style="width:25%;background:var(--star-progress)"></span></div></div>
+<h2>Night</h2><div class="grid"><div class="sw"><span class="chip" style="background:var(--bg-void)"></span><span class="n">Void</span><code>--bg-void</code><code>#0a0d18</code></div>
+<div class="sw"><span class="chip" style="background:var(--bg-void-2)"></span><span class="n">Void 2</span><code>--bg-void-2</code><code>#0d1120</code></div>
+<div class="sw"><span class="chip" style="background:var(--bg-plate)"></span><span class="n">Plate</span><code>--bg-plate</code><code>#10152a</code></div>
+<div class="sw"><span class="chip" style="background:var(--bg-plate-raised)"></span><span class="n">Plate raised</span><code>--bg-plate-raised</code><code>#161d38</code></div>
+<div class="sw"><span class="chip" style="background:var(--bg-inset)"></span><span class="n">Inset</span><code>--bg-inset</code><code>#0c1024</code></div>
+<div class="sw"><span class="chip" style="background:var(--line-hair)"></span><span class="n">Hairline</span><code>--line-hair</code><code>#39426d</code></div>
+<div class="sw"><span class="chip" style="background:var(--line-hair-soft)"></span><span class="n">Hairline soft</span><code>--line-hair-soft</code><code>#1b2140</code></div>
+<div class="sw"><span class="chip" style="background:var(--line-hair-faint)"></span><span class="n">Hairline faint</span><code>--line-hair-faint</code><code>#171c38</code></div>
+<div class="sw"><span class="chip" style="background:var(--ink-1)"></span><span class="n">Ink 1</span><code>--ink-1</code><code>#eef1fb</code></div>
+<div class="sw"><span class="chip" style="background:var(--ink-2)"></span><span class="n">Ink 2</span><code>--ink-2</code><code>#b0b7d9</code></div>
+<div class="sw"><span class="chip" style="background:var(--ink-3)"></span><span class="n">Ink 3</span><code>--ink-3</code><code>#8e97c0</code></div>
+<div class="sw"><span class="chip" style="background:var(--capella)"></span><span class="n">Capella</span><code>--capella</code><code>#f3c667</code></div>
+<div class="sw"><span class="chip" style="background:var(--on-capella)"></span><span class="n">On Capella</span><code>--on-capella</code><code>#0a0d18</code></div>
+<div class="sw"><span class="chip" style="background:var(--star-done)"></span><span class="n">Star · done</span><code>--star-done</code><code>#bcd6ff</code></div>
+<div class="sw"><span class="chip" style="background:var(--star-pending)"></span><span class="n">Star · pending</span><code>--star-pending</code><code>#9aa3c9</code></div>
+<div class="sw"><span class="chip" style="background:var(--star-progress)"></span><span class="n">Star · in progress</span><code>--star-progress</code><code>#f0954a</code></div>
+<div class="sw"><span class="chip" style="background:var(--star-planning)"></span><span class="n">Star · planning</span><code>--star-planning</code><code>#b7a6e8</code></div>
+<div class="sw"><span class="chip" style="background:var(--nova-high)"></span><span class="n">Nova · high</span><code>--nova-high</code><code>#f0707a</code></div>
+<div class="sw"><span class="chip" style="background:var(--nova-mid)"></span><span class="n">Nova · mid</span><code>--nova-mid</code><code>#e0b155</code></div>
+<div class="sw"><span class="chip" style="background:var(--nova-low)"></span><span class="n">Nova · low</span><code>--nova-low</code><code>#7fae8e</code></div></div>
+<h2>Day</h2><div class="day" style="--bg-void:#f4f5fa;--bg-void-2:#eceef6;--bg-plate:#ffffff;--bg-plate-raised:#eef0f8;--bg-inset:#eceff8;--line-hair:#aab2d0;--line-hair-soft:#d6dbec;--line-hair-faint:#e4e7f3;--ink-1:#12162b;--ink-2:#363d63;--ink-3:#525a82;--capella:#7d5200;--capella-soft:rgba(176, 118, 0, 0.12);--capella-line:rgba(125, 82, 0, 0.45);--on-capella:#ffffff;--star-done:#1d5aa3;--star-done-soft:rgba(29, 90, 163, 0.10);--star-pending:#4f587f;--star-pending-soft:rgba(79, 88, 127, 0.10);--star-progress:#9a4300;--star-progress-soft:rgba(154, 67, 0, 0.10);--star-planning:#5f439f;--star-planning-soft:rgba(95, 67, 159, 0.10);--nova-high:#b01e2a;--nova-high-soft:rgba(176, 30, 42, 0.09);--nova-mid:#7a5200;--nova-mid-soft:rgba(122, 82, 0, 0.10);--nova-low:#2a6a40;--nova-low-soft:rgba(42, 106, 64, 0.10);--nebula-a:rgba(95, 67, 159, 0.06);--nebula-b:rgba(176, 118, 0, 0.06);"><div class="grid"><div class="sw"><span class="chip" style="background:var(--bg-void)"></span><span class="n">Void</span><code>--bg-void</code><code>#f4f5fa</code></div>
+<div class="sw"><span class="chip" style="background:var(--bg-void-2)"></span><span class="n">Void 2</span><code>--bg-void-2</code><code>#eceef6</code></div>
+<div class="sw"><span class="chip" style="background:var(--bg-plate)"></span><span class="n">Plate</span><code>--bg-plate</code><code>#ffffff</code></div>
+<div class="sw"><span class="chip" style="background:var(--bg-plate-raised)"></span><span class="n">Plate raised</span><code>--bg-plate-raised</code><code>#eef0f8</code></div>
+<div class="sw"><span class="chip" style="background:var(--bg-inset)"></span><span class="n">Inset</span><code>--bg-inset</code><code>#eceff8</code></div>
+<div class="sw"><span class="chip" style="background:var(--line-hair)"></span><span class="n">Hairline</span><code>--line-hair</code><code>#aab2d0</code></div>
+<div class="sw"><span class="chip" style="background:var(--line-hair-soft)"></span><span class="n">Hairline soft</span><code>--line-hair-soft</code><code>#d6dbec</code></div>
+<div class="sw"><span class="chip" style="background:var(--line-hair-faint)"></span><span class="n">Hairline faint</span><code>--line-hair-faint</code><code>#e4e7f3</code></div>
+<div class="sw"><span class="chip" style="background:var(--ink-1)"></span><span class="n">Ink 1</span><code>--ink-1</code><code>#12162b</code></div>
+<div class="sw"><span class="chip" style="background:var(--ink-2)"></span><span class="n">Ink 2</span><code>--ink-2</code><code>#363d63</code></div>
+<div class="sw"><span class="chip" style="background:var(--ink-3)"></span><span class="n">Ink 3</span><code>--ink-3</code><code>#525a82</code></div>
+<div class="sw"><span class="chip" style="background:var(--capella)"></span><span class="n">Capella</span><code>--capella</code><code>#7d5200</code></div>
+<div class="sw"><span class="chip" style="background:var(--on-capella)"></span><span class="n">On Capella</span><code>--on-capella</code><code>#ffffff</code></div>
+<div class="sw"><span class="chip" style="background:var(--star-done)"></span><span class="n">Star · done</span><code>--star-done</code><code>#1d5aa3</code></div>
+<div class="sw"><span class="chip" style="background:var(--star-pending)"></span><span class="n">Star · pending</span><code>--star-pending</code><code>#4f587f</code></div>
+<div class="sw"><span class="chip" style="background:var(--star-progress)"></span><span class="n">Star · in progress</span><code>--star-progress</code><code>#9a4300</code></div>
+<div class="sw"><span class="chip" style="background:var(--star-planning)"></span><span class="n">Star · planning</span><code>--star-planning</code><code>#5f439f</code></div>
+<div class="sw"><span class="chip" style="background:var(--nova-high)"></span><span class="n">Nova · high</span><code>--nova-high</code><code>#b01e2a</code></div>
+<div class="sw"><span class="chip" style="background:var(--nova-mid)"></span><span class="n">Nova · mid</span><code>--nova-mid</code><code>#7a5200</code></div>
+<div class="sw"><span class="chip" style="background:var(--nova-low)"></span><span class="n">Nova · low</span><code>--nova-low</code><code>#2a6a40</code></div></div></div>
+<h2>Spacing</h2><div class="row"><div style="text-align:center"><div style="width:4px;height:4px;background:var(--capella)"></div><code>1</code></div><div style="text-align:center"><div style="width:8px;height:8px;background:var(--capella)"></div><code>2</code></div><div style="text-align:center"><div style="width:12px;height:12px;background:var(--capella)"></div><code>3</code></div><div style="text-align:center"><div style="width:16px;height:16px;background:var(--capella)"></div><code>4</code></div><div style="text-align:center"><div style="width:24px;height:24px;background:var(--capella)"></div><code>5</code></div><div style="text-align:center"><div style="width:32px;height:32px;background:var(--capella)"></div><code>6</code></div><div style="text-align:center"><div style="width:48px;height:48px;background:var(--capella)"></div><code>7</code></div><div style="text-align:center"><div style="width:64px;height:64px;background:var(--capella)"></div><code>8</code></div></div>
+<h2>Radius</h2><div class="row"><div style="text-align:center"><div style="width:64px;height:48px;background:var(--bg-plate-raised);border:1px solid var(--line-hair);border-radius:4px"></div><code>small 4px</code></div><div style="text-align:center"><div style="width:64px;height:48px;background:var(--bg-plate-raised);border:1px solid var(--line-hair);border-radius:8px"></div><code>medium 8px</code></div><div style="text-align:center"><div style="width:64px;height:48px;background:var(--bg-plate-raised);border:1px solid var(--line-hair);border-radius:16px"></div><code>large 16px</code></div><div style="text-align:center"><div style="width:64px;height:48px;background:var(--bg-plate-raised);border:1px solid var(--line-hair);border-radius:9999px"></div><code>full 9999px</code></div></div>
+</main></body></html>

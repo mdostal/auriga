@@ -21,7 +21,7 @@ const STATUS_NODE_COLOR = {
   planning: 'var(--star-planning)',
 }
 
-const CHAR_WIDTH = 6.4
+const CHAR_WIDTH = 7.2
 const MIN_SLOT = 118
 const NODE_R = 4.5
 const CENTER_R = 7
@@ -39,12 +39,14 @@ export default function DependencyConstellation({ storyId, status, dependsOn }) 
   if (deps.length === 0) return null
 
   const slotWidths = deps.map((d) => Math.max(MIN_SLOT, d.length * CHAR_WIDTH + 28))
-  const totalWidth = slotWidths.reduce((a, b) => a + b, 0)
+  const slotsWidth = slotWidths.reduce((a, b) => a + b, 0)
+  // Never narrower than a readable chart: a lone dependency is centred in it.
+  const totalWidth = Math.max(slotsWidth, 360)
   const height = HEIGHT
   const centerX = totalWidth / 2
   const centerY = CENTER_Y
 
-  let cursor = 0
+  let cursor = (totalWidth - slotsWidth) / 2
   const positions = slotWidths.map((w) => {
     const x = cursor + w / 2
     cursor += w
@@ -52,13 +54,15 @@ export default function DependencyConstellation({ storyId, status, dependsOn }) 
   })
 
   const centerColor = STATUS_NODE_COLOR[status] || STATUS_NODE_COLOR.pending
-  const depColor = 'var(--ink-3)'
+  const depColor = 'var(--ink-2)'
 
   return (
     <svg
       viewBox={`0 0 ${totalWidth} ${height}`}
-      className="dep-diagram w-full h-auto"
-      style={{ minWidth: `${Math.max(totalWidth, 320)}px` }}
+      width={totalWidth}
+      height={height}
+      className="dep-diagram mx-auto max-w-none"
+      style={{ minWidth: `${totalWidth}px` }}
       role="img"
       aria-label={`Dependency constellation: ${storyId} depends on ${deps.join(', ')}`}
     >
@@ -71,13 +75,14 @@ export default function DependencyConstellation({ storyId, status, dependsOn }) 
           y2={TOP_Y}
           stroke="var(--capella-line)"
           strokeWidth="1"
-          strokeDasharray="3 4"
+          className="dep-line"
+          style={{ '--i': i }}
         />
       ))}
 
       <circle cx={centerX} cy={centerY} r={CENTER_R} fill={centerColor} />
       {positions.map((x, i) => (
-        <circle key={`node-${deps[i]}`} cx={x} cy={TOP_Y} r={NODE_R} fill={depColor} opacity="0.9" />
+        <circle key={`node-${deps[i]}`} cx={x} cy={TOP_Y} r={NODE_R} fill={depColor} className="dep-node" style={{ '--i': i }} />
       ))}
 
       <text
@@ -85,7 +90,7 @@ export default function DependencyConstellation({ storyId, status, dependsOn }) 
         y={centerY + 25}
         textAnchor="middle"
         className="font-mono"
-        style={{ fontSize: '9.5px', fill: 'var(--ink-1)', fontWeight: 600 }}
+        style={{ fontSize: '11px', fill: 'var(--ink-1)', fontWeight: 600 }}
       >
         {storyId}
       </text>
@@ -94,7 +99,7 @@ export default function DependencyConstellation({ storyId, status, dependsOn }) 
         y={centerY + 38}
         textAnchor="middle"
         className="font-ui uppercase"
-        style={{ fontSize: '8px', letterSpacing: '0.08em', fill: centerColor }}
+        style={{ fontSize: '9px', letterSpacing: '0.08em', fill: centerColor }}
       >
         this story
       </text>
@@ -106,7 +111,7 @@ export default function DependencyConstellation({ storyId, status, dependsOn }) 
           y={TOP_Y - 16}
           textAnchor="middle"
           className="font-mono"
-          style={{ fontSize: '9.5px', fill: 'var(--ink-2)' }}
+          style={{ fontSize: '11px', fill: 'var(--ink-2)' }}
         >
           {deps[i]}
         </text>
@@ -118,7 +123,7 @@ export default function DependencyConstellation({ storyId, status, dependsOn }) 
           y={TOP_Y - 28}
           textAnchor="middle"
           className="font-ui uppercase"
-          style={{ fontSize: '8px', letterSpacing: '0.08em', fill: 'var(--ink-3)' }}
+          style={{ fontSize: '9px', letterSpacing: '0.08em', fill: 'var(--ink-3)' }}
         >
           dependency
         </text>

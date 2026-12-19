@@ -77,7 +77,7 @@
     <!-- ROUTING CYCLE -->
     <section class="doc-section" id="routing-cycle">
       <h2>The routing cycle</h2>
-      <p class="prose"><code>cycle()</code> is the core function exported from <code>auriga-router.mjs</code>. It runs one complete scan-and-dispatch pass. In production, <code>main()</code> calls it in a <code>while(true)</code> loop separated by <code>sleep(cfg.CAPS.cycleMs)</code>. Each pass runs exactly this sequence:</p>
+      <p class="prose"><code>cycle()</code> is the core function exported from <code>auriga-router.mjs</code>. It runs one complete scan-and-dispatch pass. In production, <code>main()</code> calls it when core-api delivers a relevant bus event (coalesced, never two at once) and on the safety sweep (<code>cfg.CAPS.sweepMs</code>, 10 min). Each pass runs exactly this sequence:</p>
 
       <pre class="code-block">1. acquireLock()                  <span class="c">// pidfile — single-instance safety</span>
 2. detectZombies()                 <span class="c">// find stale in_progress → requeue or give up</span>

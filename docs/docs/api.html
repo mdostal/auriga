@@ -347,27 +347,23 @@ auriga agent status   <span class="c"># verify registration</span></pre>
         <thead><tr><th>Tool</th><th>Description</th></tr></thead>
         <tbody>
           <tr>
-            <td class="name">auriga_list_epics</td>
-            <td>List all epics and their story counts.</td>
-          </tr>
-          <tr>
-            <td class="name">auriga_list_stories</td>
-            <td>List stories in an epic with status and metadata.</td>
+            <td class="name">auriga_list_board</td>
+            <td>List epics and stories on the board with their status. Scope to one <code>project_id</code>, or filter by exact status such as <code>in_progress</code> or <code>blocked</code>.</td>
           </tr>
           <tr>
             <td class="name">auriga_get_story</td>
-            <td>Get full detail for a single story including acceptance criteria and risks.</td>
+            <td>Full detail for one issue by identifier: status, hierarchy, dispatch and run history, and linked pull requests.</td>
           </tr>
           <tr>
-            <td class="name">auriga_list_activity</td>
-            <td>List recent audit records and commits from <code>.pHive/</code> state.</td>
+            <td class="name">auriga_list_blocked_and_inflight</td>
+            <td>Issues blocked on an unmet dependency, and issues in flight (<code>in_progress</code> or <code>in_review</code>, dispatched but not yet merged).</td>
           </tr>
         </tbody>
       </table>
 
       <div class="callout callout-tip">
         <p class="callout-title">Read-only</p>
-        <p>The MCP server exposes only read operations — it is a window onto Auriga's planning state, not a control channel. No board mutations can be triggered through MCP.</p>
+        <p>The MCP server exposes only read operations — it is a window onto the board Auriga routes, not a control channel. No board mutations can be triggered through MCP.</p>
       </div>
     </section>
 
