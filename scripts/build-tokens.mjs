@@ -16,7 +16,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const TOKENS_PATH = path.join(ROOT, '.pHive/brand/tokens.json');
 export const OUTPUTS = [
   path.join(ROOT, 'src/ui/src/tokens.css'),
-  path.join(ROOT, 'docs/assets/auriga-tokens.css'),
+  path.join(ROOT, 'docs/docs/assets/auriga-tokens.css'),
 ];
 
 const unit = (v) => (Array.isArray(v) ? v.map((x) => (/\s/.test(x) ? `'${x}'` : x)).join(', ') : v);
