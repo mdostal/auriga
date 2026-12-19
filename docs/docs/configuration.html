@@ -7,6 +7,11 @@
 <meta name="description" content="Auriga configuration reference: environment variables, CAPS, HUMAN_NAMES, REVIEW_SQUAD_RULES, agent config, and external overrides." />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48bGluZSB4MT0iMzgiIHkxPSIzMCIgeDI9IjYyIiB5Mj0iMzIiIHN0cm9rZT0iI2YzYzY2NyIgc3Ryb2tlLXdpZHRoPSI0Ii8+PGxpbmUgeDE9IjYyIiB5MT0iMzIiIHgyPSI2NiIgeTI9IjU4IiBzdHJva2U9IiNmM2M2NjciIHN0cm9rZS13aWR0aD0iNCIvPjxsaW5lIHgxPSI2NiIgeTE9IjU4IiB4Mj0iNTAiIHkyPSI4MiIgc3Ryb2tlPSIjZjNjNjY3IiBzdHJva2Utd2lkdGg9IjQiLz48bGluZSB4MT0iNTAiIHkxPSI4MiIgeDI9IjIyIiB5Mj0iNjIiIHN0cm9rZT0iI2YzYzY2NyIgc3Ryb2tlLXdpZHRoPSI0Ii8+PGxpbmUgeDE9IjIyIiB5MT0iNjIiIHgyPSIzOCIgeTI9IjMwIiBzdHJva2U9IiNmM2M2NjciIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjM4IiBjeT0iMzAiIHI9IjgiIGZpbGw9IiNmM2M2NjciLz48Y2lyY2xlIGN4PSI2MiIgY3k9IjMyIiByPSI1LjUiIGZpbGw9IiNlZWYxZmIiLz48Y2lyY2xlIGN4PSI2NiIgY3k9IjU4IiByPSI1IiBmaWxsPSIjZWVmMWZiIi8+PGNpcmNsZSBjeD0iNTAiIGN5PSI4MiIgcj0iNS41IiBmaWxsPSIjZWVmMWZiIi8+PGNpcmNsZSBjeD0iMjIiIGN5PSI2MiIgcj0iNSIgZmlsbD0iI2VlZjFmYiIvPjwvc3ZnPg==" />
 <link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="assets/motion-kit.css" />
+<link rel="canonical" href="https://mdostal.github.io/auriga/docs/configuration.html" />
+<script>try{var t=localStorage.getItem('auriga.theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<script src="assets/theme.js" defer></script>
+<script type="module" src="assets/motion.js"></script>
 </head>
 <body>
 
@@ -35,6 +40,7 @@
       <a href="api.html">API Reference</a>
       <a href="guides.html">Guides</a>
     </div>
+    <button class="theme-btn" type="button" data-theme-btn aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"></svg><span>Day chart</span></button>
     <a class="topnav-gh" href="https://github.com/mdostal/auriga" target="_blank" rel="noopener">GitHub ↗</a>
   </div>
 </nav>
@@ -370,6 +376,10 @@ AURIGA_CONFIG=/etc/auriga/prod.json node src/router/auriga-router.mjs</pre>
     <a href="../">Project page</a>
     &nbsp;·&nbsp;
     <a href="https://github.com/mdostal/auriga" target="_blank" rel="noopener">GitHub</a>
+    &nbsp;·&nbsp;
+    <a href="https://github.com/mdostal/auriga/blob/main/LICENSE" target="_blank" rel="noopener">MIT license</a>
+    &nbsp;·&nbsp;
+    <a href="https://tools.mdostal.com">More tools</a>
   </span>
 </footer>
 
