@@ -1,7 +1,7 @@
 /* Colour, type and motion tokens come from the shared generated file
    (.pHive/brand/tokens.json -> assets/auriga-tokens.css), so the docs follow
    the same night and day charts as the landing page. */
-@import url('../assets/auriga-tokens.css');
+@import url('assets/auriga-tokens.css');
 
 :root {
   --radius-sm: 3px;
@@ -13,8 +13,7 @@
 
 /* ============================= RESET ============================= */
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: no-preference) { html:not([data-motion="reduce"]) { scroll-behavior: smooth; } }
 body {
   margin: 0;
   background: var(--bg-void);
@@ -221,3 +220,22 @@ pre { margin: 0; }
   .doc-main { overflow-x: hidden; }
   .param-table { display: block; overflow-x: auto; }
 }
+
+/* ============================= THEME BUTTON ============================= */
+.theme-btn {
+  display: inline-flex; align-items: center; gap: 8px; flex: none;
+  min-height: 36px; min-width: 36px; padding: 6px 12px; justify-content: center;
+  background: transparent; color: var(--ink-2); cursor: pointer;
+  border: 1px solid var(--line-hair); border-radius: var(--radius-md);
+  font-family: var(--font-mono); font-size: 12px;
+}
+.theme-btn:hover { color: var(--ink-1); border-color: var(--ink-3); }
+.theme-btn:focus-visible { outline: 2px solid var(--capella); outline-offset: 2px; }
+.theme-btn svg { width: 15px; height: 15px; }
+@media (max-width: 640px) {
+  .theme-btn { margin-left: auto; }
+  .theme-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+
+/* The same still end state when the page is told to reduce motion (html[data-motion="reduce"]). */
+html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-motion="reduce"] *::after { animation: none !important; transition: none !important; }

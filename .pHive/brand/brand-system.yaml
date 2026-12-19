@@ -25,12 +25,12 @@ logo: "Charioteer's Pentagon, five stars joined in gold. Keep Capella largest."
 logo_decision:
   status: kept-existing
   mark: "Charioteer's Pentagon (Auriga's own asterism), shipped before this overhaul in the dashboard favicon and the Pages hero."
-  shipped_as: "src/ui/public/favicon.svg, favicon-32.png, icon-192.png, apple-touch-icon.png; docs/assets/ (Pages)"
+  shipped_as: "src/ui/public/favicon.svg, favicon-32.png, icon-192.png, apple-touch-icon.png; docs/docs/assets/ (Pages)"
   exploration: "logo-explorations/20261218T032651Z is offered as an option only. Its 8 raster candidates (Gemini Nano Banana 3 and xAI), as reviewed, are less faithful to the constellation than the existing hand-drawn mark, so none replaces it."
 themes:
   night: "Default. Deep-space surfaces with Capella gold."
   day: "Added in the overhaul. Follows prefers-color-scheme: light, or the toggle in the header. Capella darkens to #7d5200 so gold text reaches AA on paper."
-tokens: "tokens.json (W3C DTCG), generated into src/ui/src/tokens.css and docs/assets/auriga-tokens.css by scripts/build-tokens.mjs"
+tokens: "tokens.json (W3C DTCG), generated into src/ui/src/tokens.css and docs/docs/assets/auriga-tokens.css by scripts/build-tokens.mjs"
 assumptions:
   - The overhaul keeps the Star Atlas identity and lifts its low-contrast greys (ink-3, star-pending, star-planning, nova-high) so every text colour reaches WCAG AA in both themes.
   - Retain the Star Atlas identity from the dashboard and Pages.

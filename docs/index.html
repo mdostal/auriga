@@ -5,17 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Auriga — the router god of Pantheon</title>
 <meta name="description" content="Auriga senses the work board and dispatches every ticket to the lane and agent best able to do it, then keeps the board honest as work finishes. Open source, standalone-capable, with a read-only dashboard and an MCP server.">
+<link rel="canonical" href="https://mdostal.github.io/auriga/">
 <meta name="theme-color" content="#0a0d18">
 <meta property="og:title" content="Auriga — the router god of Pantheon">
 <meta property="og:description" content="Every ticket to the right lane and agent. Deterministic, unit-tested routing for a multi-agent SDLC pipeline.">
 <meta property="og:type" content="website">
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/auriga-tokens.css">
-<link rel="stylesheet" href="assets/site.css">
+<meta property="og:site_name" content="Auriga">
+<meta property="og:url" content="https://mdostal.github.io/auriga/">
+<meta property="og:image" content="https://mdostal.github.io/auriga/docs/assets/icon-192.png">
+<meta property="og:image:alt" content="The Auriga mark: five stars joined as a kite, Capella in gold">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Auriga — the router god of Pantheon">
+<meta name="twitter:description" content="Every ticket to the right lane and agent. Deterministic, unit-tested routing for a multi-agent SDLC pipeline.">
+<meta name="twitter:image" content="https://mdostal.github.io/auriga/docs/assets/icon-192.png">
+<link rel="icon" type="image/svg+xml" href="docs/assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="docs/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="docs/assets/icon-192.png">
+<link rel="apple-touch-icon" href="docs/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="docs/assets/auriga-tokens.css">
+<link rel="stylesheet" href="docs/assets/site.css">
+<link rel="stylesheet" href="docs/assets/motion-kit.css">
+<style>:root{--mk-slow:var(--dur-slow);--mk-ease-out:var(--ease-out)}</style>
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('auriga.theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<script src="docs/assets/theme.js" defer></script>
+<script type="module" src="docs/assets/motion.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -39,7 +52,7 @@
       <a class="keep" href="#quickstart">Quickstart</a>
       <a href="docs/">Docs</a>
     </nav>
-    <button class="btn btn-ghost btn-sm theme" id="theme" type="button" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true" id="theme-ic"></svg><span id="theme-txt">Day chart</span></button>
+    <button class="btn btn-ghost btn-sm theme" type="button" data-theme-btn aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"></svg><span>Day chart</span></button>
     <a class="btn btn-ghost btn-sm" href="https://github.com/mdostal/auriga" rel="noopener">GitHub</a>
   </div>
 </header>
@@ -88,7 +101,7 @@
       </div>
 
       <div role="tabpanel" id="p-board" aria-labelledby="t-board">
-        <div class="stats"><div class="stat"><b>5</b><span>Epics</span></div><div class="stat"><b>8</b><span>Stories</span></div><div class="stat"><b>1</b><span>In progress</span></div><div class="stat"><b>4</b><span>Done</span></div></div>
+        <div class="stats"><div class="stat"><b data-roll-from="0">5</b><span>Epics</span></div><div class="stat"><b data-roll-from="0">8</b><span>Stories</span></div><div class="stat"><b data-roll-from="0">1</b><span>In progress</span></div><div class="stat"><b data-roll-from="0">4</b><span>Done</span></div></div>
         <table>
           <caption class="sr" style="position:absolute;left:-9999px">Sample epics</caption>
           <thead><tr><th>Epic</th><th>Title</th><th>Status</th><th>Progress</th><th style="text-align:right">Stories</th></tr></thead>
@@ -272,23 +285,18 @@ PORT=8787 node index.mjs</code></pre><button class="copy" type="button" data-cop
       <a class="brand" href="#top" style="margin-bottom:10px"><svg aria-hidden="true"><use href="#mark"/></svg>Auriga</a>
       <p class="about">The router god of Pantheon. Open source and standalone-capable.</p>
     </div>
-    <div><h4>Project</h4><ul><li><a href="https://github.com/mdostal/auriga" rel="noopener">GitHub</a></li><li><a href="https://github.com/mdostal/auriga/blob/main/CHANGELOG.md" rel="noopener">Changelog</a></li><li><a href="https://github.com/mdostal/auriga/blob/main/CONTRIBUTING.md" rel="noopener">Contributing</a></li></ul></div>
+    <div><h4>Project</h4><ul><li><a href="https://github.com/mdostal/auriga" rel="noopener">GitHub</a></li><li><a href="https://github.com/mdostal/auriga/blob/main/CHANGELOG.md" rel="noopener">Changelog</a></li><li><a href="https://github.com/mdostal/auriga/blob/main/CONTRIBUTING.md" rel="noopener">Contributing</a></li><li><a href="https://github.com/mdostal/auriga/blob/main/LICENSE" rel="noopener">MIT license</a></li></ul></div>
     <div><h4>Docs</h4><ul><li><a href="docs/">Documentation</a></li><li><a href="docs/architecture.html">Architecture</a></li><li><a href="docs/api.html">API and MCP</a></li><li><a href="docs/configuration.html">Configuration</a></li></ul></div>
-    <div><h4>Pantheon</h4><ul><li><a href="https://github.com/mdostal/pantheon-v2" rel="noopener">Pantheon</a></li><li><a href="install.sh">install.sh</a></li></ul></div>
+    <div><h4>Pantheon</h4><ul><li><a href="install.sh">install.sh</a></li><li><a href="https://tools.mdostal.com">More tools</a></li></ul></div>
     <p class="legal">MIT licensed. The sample board on this page is fictional, a static illustration and not a live feed.</p>
   </div>
 </footer>
 
 <script>
 (function(){
-  var root=document.documentElement, reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // theme toggle (night is the default; day follows the OS until a choice is saved)
-  var btn=document.getElementById('theme'), ic=document.getElementById('theme-ic'), tx=document.getElementById('theme-txt');
-  function isLight(){var d=root.dataset.theme;return d?d==='light':matchMedia('(prefers-color-scheme: light)').matches}
-  function paint(){var l=isLight();btn.setAttribute('aria-pressed',l);ic.innerHTML=l?'<g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/></g>':'<path d="M13 9.5A5.5 5.5 0 0 1 6.5 3a5.5 5.5 0 1 0 6.5 6.5Z" fill="currentColor"/>'}
-  btn.addEventListener('click',function(){var n=isLight()?'dark':'light';root.dataset.theme=n;try{localStorage.setItem('auriga.theme',n)}catch(e){}paint()});
-  paint();
+  var root=document.documentElement, mq=matchMedia('(prefers-reduced-motion: reduce)');
+  // <html data-motion="reduce"> counts like the OS setting; "full" overrides it.
+  function still(){var m=root.dataset.motion;return m==='reduce'||(m!=='full'&&mq.matches)}
 
   // tabs: arrow keys, Home/End, roving tabindex
   document.querySelectorAll('[role=tablist]').forEach(function(list){
@@ -308,12 +316,14 @@ PORT=8787 node index.mjs</code></pre><button class="copy" type="button" data-cop
     });
   });
 
-  // reveal on scroll (transform only, so content is never hidden) and active nav
-  var rv=document.querySelectorAll('.rv');
-  if('IntersectionObserver' in window&&!reduce){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
-    rv.forEach(function(el,i){el.style.transitionDelay=(i%3)*60+'ms';io.observe(el)});
-  } else rv.forEach(function(el){el.classList.add('in')});
+  // reveal on scroll (transform only, so text is never faint). Only what starts below the fold waits, and
+  // nothing waits without JS or under reduced motion.
+  var rv=[].filter.call(document.querySelectorAll('.rv'),function(el){return el.getBoundingClientRect().top>innerHeight});
+  if('IntersectionObserver' in window&&!still()){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.replace('rv-wait','rv-in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+    rv.forEach(function(el,i){el.style.transitionDelay=(i%3)*60+'ms';el.classList.add('rv-wait');io.observe(el)});
+    addEventListener('beforeprint',function(){rv.forEach(function(el){el.classList.remove('rv-wait')})});
+  }
   var links=[].slice.call(document.querySelectorAll('.nav a[href^="#"]'));
   if('IntersectionObserver' in window){
     var no=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)links.forEach(function(a){a.setAttribute('aria-current',a.getAttribute('href')==='#'+e.target.id)})})},{rootMargin:'-45% 0px -50% 0px'});
