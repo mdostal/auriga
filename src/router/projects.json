@@ -13,7 +13,7 @@
     "from real dispatch/cascade \u2014 see core.mjs's selectAssignments/detectCascadeDispatch.",
     "Order determines dispatch priority (aligned lanes first, Consus last so it's",
     "drained sparingly). A project can be registered below (known to Auriga, has a",
-    "lane) without being dispatch-eligible \u2014 see the Minerva entry.",
+    "lane) without being dispatch-eligible.",
     "",
     "`projects`: every project Auriga knows about. Each entry is",
     "{id, name, notes, lane, registered_at}. `lane` is an optional array of candidate",
@@ -37,7 +37,11 @@
     "simply never routes anything -- selectAssignments/detectCascadeDispatch silently",
     "no-op), but actively misleading: they implied per-repo 'aligned lane' project",
     "routing was live for this workspace when it structurally could not be. Minerva",
-    "stays -- see its own entry's note for why that one is a different, intentional case.",
+    "stayed then as a lane-fallback placeholder.",
+    "",
+    "PANT-2963: the Minerva placeholder (6327fdaf-...) is removed. It was never a real",
+    "project in this workspace and routed nothing; seeds reach the planning agent through",
+    "pantheon-v2's runner registry (lib/runner-registry.mjs), not a project lane.",
     "",
     "PANT-59 (2026-08-31): added 6 per-god projects created live in workspace f32af269.",
     "The per-god projects replace Pantheon Core as the primary project-per-repo dispatch",
@@ -160,15 +164,6 @@
         "auriga-build"
       ],
       "registered_at": "2026-08-31T23:59:00Z"
-    },
-    {
-      "id": "6327fdaf-789e-4290-ab41-1421957b55c6",
-      "name": "Minerva",
-      "notes": "Dispatch-ineligible today (deliberately absent from dispatch_order above, exactly as it was absent from the hardcoded PROJECT_IDS) but routing-policy-load-bearing: PROJECT_LANE routed it to auriga-dev (no dedicated agent, nearest Codex lane) and that lane assignment is preserved here. Registered so `auriga project scan` doesn't perpetually flag it as wholly undiscovered. Migrated verbatim from config-substrate.mjs's hardcoded PROJECT_LANE by p6-registry-core. NOTE (2026-08-29 audit): like the 4 pruned entries above, this id does not correspond to a real project in the current live workspace (f32af269-...) either -- GET /api/projects returns only 032ea2e7 (Pantheon Core). Left in place, unlike those 4, because it is dispatch-ineligible by design (never routes anything on its own) and exists purely as a documented lane-fallback placeholder, not a claim that a real 'Minerva' project exists.",
-      "lane": [
-        "auriga-dev"
-      ],
-      "registered_at": "2026-08-19T00:00:00Z"
     },
     {
       "id": "767ba977-ea3c-41e8-9d83-e01224f9f0e7",

@@ -207,15 +207,15 @@ test('HARD GATE: config-substrate.mjs\'s real (live-loaded) PROJECT_IDS matches 
     assert.ok(PROJECT_IDS.includes(id), `core project ${id} must remain in dispatch order`);
   }
   assert.equal(PROJECT_IDS.length, 48, 'dispatch_order count: 7 core + 41 batch-onboarded (2026-09-15)');
-  assert.ok(!PROJECT_IDS.includes('6327fdaf-789e-4290-ab41-1421957b55c6'), 'Minerva must stay dispatch-ineligible');
+  assert.ok(!PROJECT_IDS.includes('6327fdaf-789e-4290-ab41-1421957b55c6'), 'the removed Minerva placeholder (PANT-2963) never dispatches');
 });
 
-test('HARD GATE: config-substrate.mjs\'s real (live-loaded) PROJECT_LANE matches the registry — core god projects verified, batch-onboarded repos (2026-09-15) expand total to 49', async () => {
+test('HARD GATE: config-substrate.mjs\'s real (live-loaded) PROJECT_LANE matches the registry — core god projects verified, batch-onboarded repos (2026-09-15) expand total to 48 (Minerva placeholder removed, PANT-2963)', async () => {
   const { PROJECT_LANE } = await import('../lib/config-substrate.mjs');
   // Core lane assignments from PANT-59 (2026-08-31) and GH #80 (2026-09-06) must stay intact.
   // GH #80: 'heimdall-dev' pruned — not a real agent, caused every Heimdall dispatch to fail.
   // Batch onboarding (2026-09-15): 41 additional repos all route to ['auriga-build'].
-  // Total entries: 49 (7 core + 1 Minerva placeholder + 41 batch-onboarded).
+  // Total entries: 48 (7 core + 41 batch-onboarded). PANT-2963 removed the Minerva placeholder.
   assert.deepEqual(PROJECT_LANE['032ea2e7-39b0-46d4-804e-57e74f627310'], ['auriga-build']);              // Pantheon Core
   assert.deepEqual(PROJECT_LANE['8c13f273-ab62-425f-aee2-45e7c324dc09'], ['consus-dev', 'auriga-build']); // Consus (god)
   assert.deepEqual(PROJECT_LANE['9ebce7eb-01db-4274-8829-5472d13b76ae'], ['auriga-build']);              // Auriga (god)
@@ -223,8 +223,8 @@ test('HARD GATE: config-substrate.mjs\'s real (live-loaded) PROJECT_LANE matches
   assert.deepEqual(PROJECT_LANE['6a21cc72-5ca5-47d2-a791-9db5dce112bb'], ['mnemosyne-dev', 'auriga-build']); // Mnemosyne (god)
   assert.deepEqual(PROJECT_LANE['23dd7a13-d801-4d68-9886-ed5a86b3ec40'], ['auriga-build']);              // Janus (god)
   assert.deepEqual(PROJECT_LANE['0e3d94f1-4846-43b9-90c3-b449d26869d6'], ['auriga-build']);              // Portunus (god)
-  assert.deepEqual(PROJECT_LANE['6327fdaf-789e-4290-ab41-1421957b55c6'], ['auriga-dev']);                 // Minerva (placeholder)
-  assert.equal(Object.keys(PROJECT_LANE).length, 49, '49 total: 7 core + 1 Minerva + 41 batch-onboarded (2026-09-15)');
+  assert.equal(PROJECT_LANE['6327fdaf-789e-4290-ab41-1421957b55c6'], undefined);                      // Minerva placeholder removed (PANT-2963)
+  assert.equal(Object.keys(PROJECT_LANE).length, 48, '48 total: 7 core + 41 batch-onboarded (2026-09-15)');
 });
 
 // GH #80 regression: chooseAgentForProject must never be ABLE to select a
@@ -243,10 +243,10 @@ test('GH #80: the real Heimdall lane never offers heimdall-dev as a candidate �
   assert.equal(agent, 'heimdall-dev-codex');
 });
 
-test('HARD GATE: config-substrate.mjs\'s real PROJECT_NAMES resolves the 2 remaining registered ids (cosmetic, but must not regress)', async () => {
+test('HARD GATE: config-substrate.mjs\'s real PROJECT_NAMES resolves Pantheon Core; the Minerva placeholder is gone (PANT-2963)', async () => {
   const { PROJECT_NAMES } = await import('../lib/config-substrate.mjs');
   assert.equal(PROJECT_NAMES['032ea2e7-39b0-46d4-804e-57e74f627310'], 'Pantheon Core');
-  assert.equal(PROJECT_NAMES['6327fdaf-789e-4290-ab41-1421957b55c6'], 'Minerva');
+  assert.equal(PROJECT_NAMES['6327fdaf-789e-4290-ab41-1421957b55c6'], undefined);
 });
 
 // ---- 3. Integration graceful-degrade: the REAL config-substrate.mjs import path,

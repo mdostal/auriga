@@ -7,7 +7,7 @@
 
 import { hasUnfinishedNativeBlockers } from './issue-status.mjs';
 import { heimdallHoldUntilMs } from './model-override.mjs';
-import { PLANNING_AGENT, isAgentParked, isHiveStory, isSeedByLabel, isSeedForTenant } from './core.mjs';
+import { planningAgentFor, isAgentParked, isHiveStory, isSeedByLabel, isSeedForTenant } from './core.mjs';
 
 // Passes that route an issue to a newly chosen agent. The other passes rerun
 // an issue on its current assignee, which never re-routes it anywhere.
@@ -61,8 +61,8 @@ export function dispatchEligible(issue, pass, ctx = {}) {
   const holdUntil = heimdallHoldUntilMs(issue, now, cfg);
   if (holdUntil !== null) return { ok: false, reason: `heimdall-queue-until ${new Date(holdUntil).toISOString()}`, stop: false };
   if (agent && cfg?.AGENTS?.[agent]?.available === false) return { ok: false, reason: cfg.AGENTS[agent].availabilityReason || 'agent-unavailable', stop: false };
-  if (agent && agent !== PLANNING_AGENT && ROUTING_PASSES.has(pass) && issue && !isHiveStory(issue)) {
-    const seed = pass === 'build' ? isSeedForTenant(issue, allIssues, cfg) : isSeedByLabel(issue);
+  if (agent && agent !== planningAgentFor(cfg, issue) && ROUTING_PASSES.has(pass) && issue && !isHiveStory(issue)) {
+    const seed = pass === 'build' ? isSeedForTenant(issue, allIssues, cfg) : isSeedByLabel(issue, cfg);
     if (seed) return { ok: false, reason: 'seed', stop: false };
   }
   if (runtime && blockedRuntimes.has(runtime)) {
