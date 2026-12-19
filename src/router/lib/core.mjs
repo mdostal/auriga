@@ -25,6 +25,7 @@ import {
   isSmokeScratch, smokeScratchReason, HUMAN_TODO_LABEL, isHumanTodo, isAgentParked, isStaleRouterPark, isStaleReviewPark, isStalePark, isSeedByLabel, isReviewDispatchSkipped,
 } from './review-eligibility.mjs';
 import { getEligibleAgentsByTreePath } from './tree-aware.mjs';
+import { PLANNING_AGENT, NOT_A_SEED_LABEL, labelNames, planningAgentFor, isExplicitSeed, claimingRunner } from './runner-registry.mjs';
 import {
   assignedIdleGiveUp, isDeclinedRun, isFounderClaimed, founderClaimMarkers, runOutputText,
   DECLINE_PARKED_AT_KEY, DECLINE_PARK_REASON, NO_PROGRESS_PARK_REASON,
@@ -226,27 +227,34 @@ export function methodologyFallbackLane(issue, cfg) {
 // (see minerva-dev's own live agent instructions), and it's checked FIRST,
 // before the explicit-mark and heuristic legs, so it always wins even if a
 // human later adds 'idea'/'needs-plan' back by mistake.
-export function isSeed(issue, allIssues = []) {
-  // `multica issue list`/`get` return labels as an array of label OBJECTS
-  // ({ id, name, color, ... }), not plain strings — normalize to names so
-  // this matches real API data, not just string-array test fixtures.
-  const labelNames = (issue.labels || []).map((l) => (typeof l === 'string' ? l : l && l.name));
-  if (labelNames.includes('not-a-seed')) return false;
-  const explicitlyMarked = labelNames.includes('idea') || labelNames.includes('needs-plan') || labelNames.includes('consus-idea');
-  if (explicitlyMarked) return true;
+//
+// PANT-2963: with the runner registry attached (cfg.RUNNERS, see
+// lib/runner-registry.mjs) the explicit-label leg is the registry's: a ticket
+// whose labels select a seed runner is a seed, and a ticket a non-seed runner
+// claims by label (e.g. `change` -> change-applier) is NOT, heuristic or not:
+// an explicit label beats the childless guess. The top-level+childless leg is
+// structural, which the registry's label-only match can't express, so it stays
+// here and applies only to tickets no runner claims. Without a registry (or
+// with no seed runner in it) the hard-coded seed labels apply, as before.
+export function isSeed(issue, allIssues = [], cfg = null) {
+  if (labelNames(issue).includes(NOT_A_SEED_LABEL)) return false;
+  if (isExplicitSeed(issue, cfg)) return true;
+  if (claimingRunner(issue, cfg)) return false;
   const isTopLevel = !issue.parent_issue_id;
   const isChildless = !allIssues.some((i) => i.parent_issue_id === issue.id);
   return isTopLevel && isChildless;
 }
 
-// The planning lane every seed routes to (PAN-6646).
-export const PLANNING_AGENT = 'minerva-dev';
+// The planning lane every seed routes to (PAN-6646). PLANNING_AGENT is the
+// fallback; planningAgentFor(cfg, issue) reads it from the runner registry's
+// seed runner when the cycle has one (PANT-2963).
+export { PLANNING_AGENT, planningAgentFor, claimingRunner };
 
 // Does this tenant's config include the planning lane? A cfg with no AGENTS map
 // at all (bare {} in pure-function tests/callers) is "unknown" and keeps the
 // historical behaviour, so only a real agent roster lacking minerva-dev counts.
-export function hasPlanningAgent(cfg) {
-  return !cfg || !cfg.AGENTS || !!cfg.AGENTS[PLANNING_AGENT];
+export function hasPlanningAgent(cfg, issue = null) {
+  return !cfg || !cfg.AGENTS || !!cfg.AGENTS[planningAgentFor(cfg, issue)];
 }
 
 // isSeed, scoped to what this tenant can actually do with a seed (PANT-772).
@@ -256,9 +264,9 @@ export function hasPlanningAgent(cfg) {
 // heuristic-only seed is just a build ticket. Explicitly-labeled seeds
 // ('idea'/'needs-plan'/'consus-idea') stay seeds — a human asked for planning.
 export function isSeedForTenant(issue, allIssues = [], cfg) {
-  if (!isSeed(issue, allIssues)) return false;
-  if (hasPlanningAgent(cfg)) return true;
-  return isSeedByLabel(issue);
+  if (!isSeed(issue, allIssues, cfg)) return false;
+  if (hasPlanningAgent(cfg, issue)) return true;
+  return isSeedByLabel(issue, cfg);
 }
 
 // Is this issue explicitly marked for hand-up to this instance's registered
@@ -365,7 +373,19 @@ function rankLane(lane, cfg, inflight, runtimeInflight, projected, blockedRuntim
   return { chosen, candidates: laneCandidates(lane, chosen, skips, cfg.AGENTS) };
 }
 
-// Choose the best lane agent for a project: hive-tagged stories go to HIVE_LANE
+// PANT-2963: the registry runner that claims this issue by label (e.g. `change`
+// -> change-applier), when this tenant has its agent. Its agent is the issue's
+// whole lane, ahead of hive/tree/project lanes: it is the only agent that knows
+// the job, so with no room this cycle the issue waits rather than going
+// elsewhere. A runner whose agent the tenant lacks is ignored.
+function runnerLaneFor(issue, cfg) {
+  if (!issue) return null;
+  const runner = claimingRunner(issue, cfg);
+  return runner && cfg.AGENTS && cfg.AGENTS[runner.agent] ? runner : null;
+}
+
+// Choose the best lane agent for a project: a registry runner's agent when one
+// claims the issue (runnerLaneFor); hive-tagged stories go to HIVE_LANE
 // (never codex/opencode) regardless of project; everything else honors PROJECT_LANE
 // order, else the methodology-aware DEFAULT_LANE (methodologyFallbackLane —
 // needs `issue`; without it the plain DEFAULT_LANE). Picks the candidate with
@@ -375,7 +395,11 @@ function rankLane(lane, cfg, inflight, runtimeInflight, projected, blockedRuntim
 export function chooseAgentForProject(projectId, cfg, inflight, runtimeInflight, projected, isHive = false, blockedRuntimes = new Set(), maxPerAgent = Infinity, trace = null, issue = null) {
   let lane;
   let reason;
-  if (isHive) {
+  const runner = runnerLaneFor(issue, cfg);
+  if (runner) {
+    lane = [runner.agent];
+    reason = `runner:${runner.id}`;
+  } else if (isHive) {
     lane = cfg.HIVE_LANE;
     reason = 'hive_story';
   } else if (cfg.PROJECT_LANE[projectId]) {
@@ -401,7 +425,7 @@ export function chooseAgentForProject(projectId, cfg, inflight, runtimeInflight,
 // all matched agents are at capacity or on blocked runtimes. `trace` as for
 // chooseAgentForProject; a fallback keeps the rejected tree-path candidates.
 export function chooseAgentForIssue(issue, cfg, inflight, runtimeInflight, projected, blockedRuntimes = new Set(), maxPerAgent = Infinity, trace = null) {
-  if (isHiveStory(issue)) {
+  if (runnerLaneFor(issue, cfg) || isHiveStory(issue)) {
     return chooseAgentForProject(issue.project_id, cfg, inflight, runtimeInflight, projected, true, blockedRuntimes, maxPerAgent, trace, issue);
   }
   const treeLane = getEligibleAgentsByTreePath(issue, cfg);
@@ -534,6 +558,36 @@ export function selectAssignments(issues, cfg, inflight, opts = {}) {
   const handDownRejected = [];
 
   const chosen = [];
+
+  // Dispatch to one fixed agent (the planning lane, or a registry runner's agent)
+  // instead of ranking lanes. True when the issue is handled this cycle (assigned
+  // or already there), false when the agent has no room or is missing.
+  function pinTo(issue, agent, decisionReason) {
+    if (!cfg.AGENTS[agent]
+        || !agentHasCapacity(agent, cfg.AGENTS, cfg.RUNTIME_CAP, inflight, runtimeInflight, projected)) return false;
+    const runtime = cfg.AGENTS[agent].runtime;
+    if (blockedRuntimes.has(runtime) || (projected.perAgentCycle[agent] || 0) >= maxPerAgent) return false;
+    const decision = assignmentDecision(issue, agent, cfg, opts);
+    if (decision.action !== 'noop') {
+      projected.perAgent[agent] = (projected.perAgent[agent] || 0) + 1;
+      projected.perRuntime[runtime] = (projected.perRuntime[runtime] || 0) + 1;
+      projected.perAgentCycle[agent] = (projected.perAgentCycle[agent] || 0) + 1;
+      chosen.push({
+        identifier: issue.identifier,
+        issueId: issue.id,
+        projectId: issue.project_id,
+        lane: cfg.PROJECT_NAMES[issue.project_id] || issue.project_id,
+        agent,
+        runtime,
+        assignmentFingerprint: assignmentFingerprint(issue, agent, cfg, opts),
+        assignmentReason: decision.reason,
+        decisionReason,
+        candidates: [{ agent, runtime, selected: true }],
+      });
+    }
+    return true; // dispatched or noop — either way the issue is handled
+  }
+
   for (const issue of candidates) {
     if (chosen.length >= maxTotal) break;
 
@@ -555,37 +609,12 @@ export function selectAssignments(issues, cfg, inflight, opts = {}) {
     // PANT-518: when the planning lane is unavailable, fall through to the
     // isHandUp check (below) rather than always continuing — a seed with the
     // hand-up label and no planning route must escalate, not silently defer.
-    const seed = isSeed(issue, issues) && !isHiveStory(issue);
-    if (seed && !hasPlanningAgent(cfg)) {
-      seedNoPlanning.push({ identifier: issue.identifier, issueId: issue.id, fallback: !isSeedByLabel(issue) });
+    const seed = isSeed(issue, issues, cfg) && !isHiveStory(issue);
+    if (seed && !hasPlanningAgent(cfg, issue)) {
+      seedNoPlanning.push({ identifier: issue.identifier, issueId: issue.id, fallback: !isSeedByLabel(issue, cfg) });
     }
     if (seed && isSeedForTenant(issue, issues, cfg)) {
-      let seedHandled = false;
-      if (cfg.AGENTS[PLANNING_AGENT]
-          && agentHasCapacity(PLANNING_AGENT, cfg.AGENTS, cfg.RUNTIME_CAP, inflight, runtimeInflight, projected)) {
-        const runtime = cfg.AGENTS[PLANNING_AGENT].runtime;
-        if (!blockedRuntimes.has(runtime) && (projected.perAgentCycle[PLANNING_AGENT] || 0) < maxPerAgent) {
-          const seedDecision = assignmentDecision(issue, PLANNING_AGENT, cfg, opts);
-          if (seedDecision.action !== 'noop') {
-            projected.perAgent[PLANNING_AGENT] = (projected.perAgent[PLANNING_AGENT] || 0) + 1;
-            projected.perRuntime[runtime] = (projected.perRuntime[runtime] || 0) + 1;
-            projected.perAgentCycle[PLANNING_AGENT] = (projected.perAgentCycle[PLANNING_AGENT] || 0) + 1;
-            chosen.push({
-              identifier: issue.identifier,
-              issueId: issue.id,
-              projectId: issue.project_id,
-              lane: cfg.PROJECT_NAMES[issue.project_id] || issue.project_id,
-              agent: PLANNING_AGENT,
-              runtime,
-              assignmentFingerprint: assignmentFingerprint(issue, PLANNING_AGENT, cfg, opts),
-              assignmentReason: seedDecision.reason,
-              decisionReason: 'seed_planning',
-              candidates: [{ agent: PLANNING_AGENT, runtime, selected: true }],
-            });
-          }
-          seedHandled = true; // dispatched or noop — either way the issue is handled
-        }
-      }
+      const seedHandled = pinTo(issue, planningAgentFor(cfg, issue), 'seed_planning');
       // Seeds never fall through to build-lane dispatch. When the planning
       // lane had no route, check hand-up before skipping this cycle.
       if (!seedHandled && isHandUp(issue) && opts.parentBoardConfig) {
@@ -654,7 +683,7 @@ export function detectRunCompletions(inProgressIssues, runsByIssue, now = Date.n
     if (isSmokeScratch(i)) continue;
     if (isAgentParked(i)) continue;
     if (isHumanTodo(i, cfg)) continue;
-    if (isSeedByLabel(i)) continue; // label-only: heuristic fires on any top-level in_progress story
+    if (isSeedByLabel(i, cfg)) continue; // label-only: heuristic fires on any top-level in_progress story
     const lr = latestRun(runsByIssue[i.identifier] || []);
     if (!lr) continue;
     if (classifyRun(lr, now).done) {
@@ -722,7 +751,7 @@ export function detectZombies(inProgressIssues, runsByIssue, cfg, now = Date.now
     if (isSmokeScratch(i)) continue;
     if (isAgentParked(i)) continue;
     if (isHumanTodo(i, cfg)) continue;
-    if (isSeedByLabel(i)) continue; // PANT-519: Minerva owns seeds; zombie recovery re-triggers PANT-79 loop
+    if (isSeedByLabel(i, cfg)) continue; // PANT-519: Minerva owns seeds; zombie recovery re-triggers PANT-79 loop
     // auriga#274 / PANT-1203: a member (human) holding an in_progress ticket is
     // doing their own work, not a stalled agent run. A rerun on it has no agent
     // to land on and changes nothing, and with zero runs the zombieMaxAttempts
@@ -1418,7 +1447,7 @@ export function detectParentDone(issues, cfg = {}) {
     // be added). PANT-930 (GH #244): once the planner moves the seed to in_review it
     // has declared the plan finished, and seeds are skipped by the review lane
     // (PANT-625/737), so nothing else would ever close it. Roll that one up.
-    if (isSeed(parent, issues) && pst !== ISSUE_STATUS.IN_REVIEW) continue;
+    if (isSeed(parent, issues, cfg) && pst !== ISSUE_STATUS.IN_REVIEW) continue;
     if (isTerminalIssueStatus(pst)) continue; // already closed
     if (!kids.length) continue;
     const allDone = kids.every((k) => isTerminalIssueStatus((k.status || '').toLowerCase()));
@@ -1505,7 +1534,7 @@ export function detectCascadeDispatch(issues, completedIds, statusById, cfg = {}
     if (isSmokeScratch(i)) continue;
     if (aligned.size && !aligned.has(i.project_id)) continue;
     if (isHumanTodo(i, cfg)) continue;
-    if (isSeedByLabel(i)) continue; // seeds belong to the planning lane — never cascade to build
+    if (isSeedByLabel(i, cfg)) continue; // seeds belong to the planning lane — never cascade to build
     if (isChildRouted(i, cfg)) continue; // t016: handed down to a child board, never built here
     if (!hasDeclaredDeps(i)) continue;
     if (!dependsOnAny(i, completedIds, issues)) continue;
@@ -1526,7 +1555,7 @@ export function detectChangesRequested(changesRequestedIssues, cfg = {}, _allIss
     if (isSmokeScratch(i)) continue;
     if (isAgentParked(i)) continue;
     if (isHumanTodo(i, cfg)) continue;
-    if (isSeedByLabel(i)) continue; // never override a human changes_requested on a labeled planning seed
+    if (isSeedByLabel(i, cfg)) continue; // never override a human changes_requested on a labeled planning seed
     actions.push({ identifier: i.identifier, issueId: i.id, projectId: i.project_id, action: 'changeback-to-todo' });
   }
   return actions;
