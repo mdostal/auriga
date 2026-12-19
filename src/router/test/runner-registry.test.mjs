@@ -192,3 +192,12 @@ test('cycle: a top-level change ticket goes to change-applier; an unreadable reg
   }
   assert.equal(log.byEvent('runner_registry_fallback').length, 1);
 });
+
+test('cycle: a non-empty registry with no usable descriptor falls back and says so', async () => {
+  const log = createLogSink();
+  const bad = cycleAdapters([{ ...todo('PAN-9102'), project_id: FIXTURE_PROJECT }], () => [{ id: 'no-agent', match: { labels_all: ['x'] } }]);
+  await cycle({ backlog: bad.backlog, spawn: bad.spawn, cfg: fixtureCfg, log, sleep: NOOP_SLEEP, laneMapLogState: {} });
+  assert.deepEqual(bad.assigned.map((a) => a.agentName), [PLANNING_AGENT]);
+  const [fallback] = log.byEvent('runner_registry_fallback');
+  assert.equal(fallback.error, 'no usable runner descriptors');
+});

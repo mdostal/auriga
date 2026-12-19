@@ -708,13 +708,17 @@ function readRunnerRegistry(backlog, logImpl, logState) {
   let runners = null;
   let error = null;
   try { runners = backlog.listRunners(); } catch (e) { error = e.message; }
-  if (Array.isArray(runners) && runners.length) {
+  // A non-empty read whose descriptors are all unusable falls back too
+  // (withRunnerRegistry drops them), so it is logged the same way.
+  const usable = Array.isArray(runners) && withRunnerRegistry({}, runners).RUNNERS;
+  if (usable) {
     logState.runnerRegistryFallbackLogged = false;
     return runners;
   }
   if (!logState.runnerRegistryFallbackLogged) {
     logState.runnerRegistryFallbackLogged = true;
-    logImpl('runner_registry_fallback', { error: error || 'registry unreadable or empty', note: 'routing seeds by hard-coded labels to the default planning agent' });
+    const reason = error || (Array.isArray(runners) && runners.length ? 'no usable runner descriptors' : 'registry unreadable or empty');
+    logImpl('runner_registry_fallback', { error: reason, note: 'routing seeds by hard-coded labels to the default planning agent' });
   }
   return null;
 }
