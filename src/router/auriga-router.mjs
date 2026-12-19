@@ -47,6 +47,7 @@ import { dispatchEligible, isRateLimitError } from './lib/dispatch-guards.mjs';
 import { holdMetadata, issueComplexity, modelOverrideConfig, planDispatchFromRoute, routeWorkClass } from './lib/model-override.mjs';
 import { buildDecision, capsSnapshot, createSkipLimiter, laneReason } from './lib/decisions.mjs';
 import { readDiskBackoff } from './lib/disk-backoff.mjs';
+import { planningAgentFor, withRunnerRegistry } from './lib/runner-registry.mjs';
 import { readDerivedLaneMap, withDerivedAgentLanes } from './lib/lane-map.mjs';
 import { loadRealTopology, resolveParentBoardConfig, resolveChildBoardConfigs } from './lib/orchestrator-topology.mjs';
 import { loadExternalConfig } from './lib/config-loader.mjs';
@@ -293,7 +294,7 @@ function commitDispatch(dc, { identifier, agent, runtime, pass, action, issue, r
           // the work class and the issue's complexity.
           const routeIssue = issue || dc.issues.find((i) => i.identifier === identifier) || null;
           const route = dc.spawn.selectRoute(identifier, kind, executedLane, {
-            workClass: routeWorkClass(pass, agent, dc.core?.PLANNING_AGENT),
+            workClass: routeWorkClass(pass, agent, planningAgentFor(dc.cfg, routeIssue)),
             complexity: issueComplexity(routeIssue),
           });
           const suggestedLane = route?.chosen_lane || route?.lane_id;
@@ -699,6 +700,29 @@ function readAgentRoster(backlog, logImpl) {
   catch (e) { logImpl('agent_roster_error', { error: e.message }); return null; }
 }
 
+// PANT-2963: pantheon-v2's runner registry via the backlog adapter, or null (keep
+// the hard-coded seed/planning routing) when the adapter has no listRunners() or
+// the read fails. The fallback is logged once per outage, not every cycle.
+function readRunnerRegistry(backlog, logImpl, logState) {
+  if (typeof backlog.listRunners !== 'function') return null;
+  let runners = null;
+  let error = null;
+  try { runners = backlog.listRunners(); } catch (e) { error = e.message; }
+  // A non-empty read whose descriptors are all unusable falls back too
+  // (withRunnerRegistry drops them), so it is logged the same way.
+  const usable = Array.isArray(runners) && withRunnerRegistry({}, runners).RUNNERS;
+  if (usable) {
+    logState.runnerRegistryFallbackLogged = false;
+    return runners;
+  }
+  if (!logState.runnerRegistryFallbackLogged) {
+    logState.runnerRegistryFallbackLogged = true;
+    const reason = error || (Array.isArray(runners) && runners.length ? 'no usable runner descriptors' : 'registry unreadable or empty');
+    logImpl('runner_registry_fallback', { error: reason, note: 'routing seeds by hard-coded labels to the default planning agent' });
+  }
+  return null;
+}
+
 async function runCycle(opts, state) {
   const backlog = opts.backlog || defaultBacklog;
   const spawn = opts.spawn || defaultSpawn;
@@ -727,7 +751,11 @@ async function runCycle(opts, state) {
   const laneState = opts.readLaneState || Object.keys(cycleCfg.AGENT_LANES || {}).length
     ? await (opts.readLaneState || readLaneState)() : { lanes: [], error: null, source: null };
   // PANT-1603: agents archived in Multica are out, whatever config says.
-  const cfgImpl = withAgentRoster(withLaneState(cycleCfg, laneState), readAgentRoster(backlog, opts.log));
+  // PANT-2963: seeds and label-claimed tickets route to the registry's runners.
+  const cfgImpl = withRunnerRegistry(
+    withAgentRoster(withLaneState(cycleCfg, laneState), readAgentRoster(backlog, opts.log)),
+    readRunnerRegistry(backlog, opts.log || log, laneMapLogState),
+  );
   const coreImpl = opts.core || core;
   const logImpl = opts.log;
   const sleepImpl = opts.sleep || sleep;
@@ -1602,7 +1630,7 @@ async function runCycle(opts, state) {
   // were already routed to the build lane (they appear in picks); explicitly
   // labeled ones are held. Log both every cycle so neither is ever silent.
   for (const s of picks.seedNoPlanning || []) {
-    logImpl('seed_no_planning_agent', { identifier: s.identifier, planningAgent: coreImpl.PLANNING_AGENT, fallback: s.fallback ? 'build_lane' : 'held' });
+    logImpl('seed_no_planning_agent', { identifier: s.identifier, planningAgent: planningAgentFor(cfgImpl), fallback: s.fallback ? 'build_lane' : 'held' });
   }
   // PANT-1008: todos dropped from the candidate pool as smoke/scratch, with the marker that matched.
   for (const s of picks.candidateSkips || []) {

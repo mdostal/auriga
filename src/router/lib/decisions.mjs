@@ -19,7 +19,7 @@ export const REVIEW_TIERS = Object.freeze(['full', 'light', 'backend', 'standard
 export const DECISION_REASONS = Object.freeze([
   // dispatch
   'hive_story', 'tree_attachment', 'project_lane', 'default_lane', 'methodology_lane', 'seed_planning',
-  'existing_assignee', ...REVIEW_TIERS.map((t) => `review_tier_${t}`),
+  'registry_runner', 'existing_assignee', ...REVIEW_TIERS.map((t) => `review_tier_${t}`),
   'no_local_route', 'project_route_child',
   // skip: dispatchEligible() guards
   'max_assign', 'pass_cap', 'waiting_on_blockers', 'agent_parked', 'seed', 'runtime_blocked',

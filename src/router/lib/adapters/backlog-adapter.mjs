@@ -62,6 +62,12 @@
  *   Optional (PANT-1457). The issue's comments, read by the review gate to find
  *   a PR url posted on the ticket when the PR linkage is empty. Best-effort: [].
  *
+ * @property {() => object[] | null} [listRunners]
+ *   Optional (PANT-2963). pantheon-v2's runner registry (GET
+ *   /api/runners/registry): every runner's capability descriptor, which the
+ *   router attaches to the cycle cfg (lib/runner-registry.mjs). null when it
+ *   can't be read; the router then keeps its hard-coded seed/planning routing.
+ *
  * @property {(ticket: {title: string, description?: string, project?: string, status?: string, labels?: string[], metadata?: object, parent?: string}) => object} createIssue
  *   Create a NEW issue (t015 — orchestrator hand-up). Every other method
  *   above acts on an EXISTING issue; this is the one genuinely new write

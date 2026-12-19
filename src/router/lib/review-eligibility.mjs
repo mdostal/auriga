@@ -9,6 +9,7 @@ import { hasUnfinishedNativeBlockers } from './issue-status.mjs';
 // review in the tenant (PANT-737 seeds, PANT-843 parked tickets).
 
 import { isFounderClaimed, DECLINE_PARK_REASON, NO_PROGRESS_PARK_REASON } from './agent-decline.mjs';
+import { isExplicitSeed } from './runner-registry.mjs'; // pure, imports nothing
 
 // PANT-1008 (GH #251): smoke/scratch tickets are recognised by an EXPLICIT
 // marker only — a `smoke`/`scratch` label, or a `[smoke]` / `[scratch]` /
@@ -110,10 +111,10 @@ export function isAgentParked(issue = {}) {
 // isSeed limited to the explicit-label legs only — used in detect* functions where
 // the childless+top-level heuristic is too broad (an in_progress story has no children
 // in that set, so the heuristic would fire on every top-level ticket).
-export function isSeedByLabel(issue) {
-  const labelNames = (issue.labels || []).map((l) => (typeof l === 'string' ? l : l && l.name));
-  if (labelNames.includes('not-a-seed')) return false;
-  return labelNames.includes('idea') || labelNames.includes('needs-plan') || labelNames.includes('consus-idea');
+// PANT-2963: with cfg carrying the runner registry (cfg.RUNNERS), the seed
+// labels are the ones the registry's seed runner matches (lib/runner-registry.mjs).
+export function isSeedByLabel(issue, cfg = null) {
+  return isExplicitSeed(issue, cfg);
 }
 
 // True when selectReviewDispatch never acts on this in_review ticket — and so
@@ -123,6 +124,6 @@ export function isReviewDispatchSkipped(issue, cfg) {
   if (isSmokeScratch(issue)) return true;
   if (isAgentParked(issue)) return true;
   if (isHumanTodo(issue, cfg)) return true; // human controls this review
-  if (isSeedByLabel(issue)) return true; // PANT-625/PANT-737: seeds are planning-lane
+  if (isSeedByLabel(issue, cfg)) return true; // PANT-625/PANT-737: seeds are planning-lane
   return false;
 }

@@ -197,9 +197,6 @@ export const RUNTIME_CAP = _ext.RUNTIME_CAP ?? {
 // matches the project) are preferred and listed first. "Others" spread across
 // the two Codex agents; Claude used sparingly (Consus only). Unchanged
 // semantics from the former hardcoded literal, including:
-//   - Minerva: no dedicated agent; nearest Codex lane (auriga-dev) — present
-//     here despite being ABSENT from PROJECT_IDS above (dispatch-ineligible
-//     but routing-policy-load-bearing; see projects.json's Minerva entry).
 //   - Pantheon Core: the dogfood seed drop (Consus ideabox) AND where Minerva
 //     now files the decomposed child stories of those seeds (a seed dropped
 //     here yields stories here — see Minerva's fileStoriesToMultica project
