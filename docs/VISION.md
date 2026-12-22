@@ -175,6 +175,10 @@ Combined with Pantheon's toggle-and-compare model, this makes routing policy —
 and runtimes, pick where a given instance's authority ends and its parent's begins, flip rules on
 and off, and compare throughput and cost at every step.
 
+Model and tier choice is not part of Auriga's routing policy: Heimdall owns the work-type → model
+tier mapping ([heimdall#132](https://github.com/mdostal/heimdall/issues/132)), and Auriga acts on its
+route verdict. The old in-Auriga table (PAN-7938) was removed in PANT-2964 so there is one source of truth.
+
 ---
 
 ## ④ Auriga's UI — a clean operator dashboard (landed, epic `p3-auriga-ui`)
