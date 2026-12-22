@@ -256,6 +256,27 @@ Excluded issues aren't just dropped — run
 `node scripts/export-human-queue.mjs` (from the repo root) to write them to
 `.pHive/human-queue.yaml` for a human to triage.
 
+## Candidate order: priority, aging, share (PANT-2967)
+
+`selectAssignments` takes build candidates in this order: effective priority,
+then foundations first (a ticket another open ticket depends on), then
+`PROJECT_IDS` order, then issue number. See `lib/priority-order.mjs`.
+
+- **Priority** is p0 (most urgent) to p3: a `priority:pN` or bare `pN` label,
+  else the board's `priority` field (`urgent`=p0, `high`=p1, `medium`=p2,
+  `low`=p3), else p2.
+- **Aging**: the effective priority rises one level per
+  `PRIORITY_AGING_INTERVAL` (default `"24h"`; `0` = off) since the ticket's
+  `created_at`, so a stale p3 eventually outranks fresh p2s.
+- **Share**: `PRIORITY_SHARE` (e.g. `{"p0":0.6,"p1":0.25,"rest":0.15}`; unset =
+  strict priority) interleaves the bands by weight, so a lower band still gets
+  slots when the caps allow one pick per cycle. Its counters are kept per
+  tenant for the life of the process; a band with no candidates banks no credit.
+- `PRIORITY_ORDER_ENABLED: false` restores the old order exactly.
+
+All three are `AURIGA_CONFIG` keys; a bad value stops the router at startup.
+The order applies inside one tenant's pass; tenant rotation is unchanged.
+
 ## Tree-aware routing
 
 When an issue carries `tree_path` (either as a top-level field or in metadata),
