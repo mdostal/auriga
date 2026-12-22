@@ -1097,6 +1097,12 @@ export function selectReviewDispatch(inReviewIssues, runsByIssue, cfg, reviewInf
       if (quotaHoldUntilMs(runs, now, quotaCooldownMs)) continue; // PANT-1025
     }
 
+    // PANT-3272: whoever holds the ticket (a reviewer outside REVIEW_LANE such as
+    // pantheon-review-hive, or anyone else) may have a live run on it right now.
+    // Dispatching a second reviewer over it ran a duplicate parallel review on
+    // PANT-3162 and kicked off the reassign churn the health check flagged.
+    if (hasActiveRun(runs, now, staleMs)) continue;
+
     // not yet under review — pick a review agent with free capacity. Dispatch is
     // status-only now (reviewEligible no longer checks GitHub) — see
     // reviewEligible's own doc comment for why.
