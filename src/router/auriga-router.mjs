@@ -45,7 +45,7 @@ import { createPantheonV2L2BacklogAdapter, createPantheonV2L2SpawnAdapter } from
 import { assignmentMetadata } from './lib/fingerprint.mjs';
 import { dispatchEligible, isRateLimitError } from './lib/dispatch-guards.mjs';
 import { holdMetadata, issueComplexity, modelOverrideConfig, planDispatchFromRoute, routeWorkClass } from './lib/model-override.mjs';
-import { buildDecision, capsSnapshot, createSkipLimiter, laneReason } from './lib/decisions.mjs';
+import { buildDecision, capsSnapshot, createSkipLimiter, decisionPass, laneReason, routeFields } from './lib/decisions.mjs';
 import { readDiskBackoff } from './lib/disk-backoff.mjs';
 import { planningAgentFor, withRunnerRegistry } from './lib/runner-registry.mjs';
 import { readDerivedLaneMap, withDerivedAgentLanes } from './lib/lane-map.mjs';
@@ -269,8 +269,10 @@ function tenantLog(tenantId) {
 // record (PANT-816), with caps as they were before this dispatch.
 function commitDispatch(dc, { identifier, agent, runtime, pass, action, issue, reserve = 'slot', countDispatch = true, decision = null }) {
   const caps = decision ? decisionCaps(dc, agent, runtime) : null;
-  const emit = (error) => {
-    if (decision) recordDecision(dc, { identifier, pass, action, agent, runtime, ...decision, caps, error });
+  // Schema-2 route fields: what Heimdall answered for this dispatch, if asked.
+  let routeAsk = { asked: false };
+  const emit = (error, { held = false } = {}) => {
+    if (decision) recordDecision(dc, { identifier, pass, action, agent, runtime, ...decision, caps, error, route: routeFields({ ...routeAsk, held }) });
   };
   let override = null;
   // PANT-1461: an issue never holds two live tasks for one agent. Assigning an
@@ -290,6 +292,7 @@ function commitDispatch(dc, { identifier, agent, runtime, pass, action, issue, r
         const kind = pass === 'review' ? 'review' : 'build';
         try {
           const executedLane = dc.cfg.AGENTS[agent]?.laneId;
+          routeAsk = { asked: true, route: null, executedLane: executedLane ?? null };
           // PANT-2326: Heimdall's complexity routing picks Fable or Opus from
           // the work class and the issue's complexity.
           const routeIssue = issue || dc.issues.find((i) => i.identifier === identifier) || null;
@@ -297,6 +300,7 @@ function commitDispatch(dc, { identifier, agent, runtime, pass, action, issue, r
             workClass: routeWorkClass(pass, agent, planningAgentFor(dc.cfg, routeIssue)),
             complexity: issueComplexity(routeIssue),
           });
+          routeAsk.route = route;
           const suggestedLane = route?.chosen_lane || route?.lane_id;
           if (suggestedLane && suggestedLane !== executedLane && route?.verdict !== 'queue') {
             dc.log('route_lane_mismatch', { identifier, suggested_lane: suggestedLane, executed_lane: executedLane ?? null, reason: 'configured-lane-executor; outcome withheld' });
@@ -379,7 +383,7 @@ function holdDispatch(dc, { identifier, agent, pass, plan, emit }) {
     catch (e) { dc.log('hold_metadata_error', { identifier, error: e.message }); }
   }
   const error = new Error(`held by heimdall queue until ${plan.until}`);
-  emit(error);
+  emit(error, { held: true });
   return { ok: false, held: true, until: plan.until, error };
 }
 
@@ -394,10 +398,10 @@ function decisionCaps(dc, agent, runtime) {
   });
 }
 
-function recordDecision(dc, { identifier, pass, action, agent = null, runtime = null, lane, reason, candidates, caps, error = null }) {
+function recordDecision(dc, { identifier, pass, action, agent = null, runtime = null, lane, reason, candidates, caps, error = null, classification, route = null }) {
+  const issue = dc.issues.find((i) => i.identifier === identifier) || null;
   let laneName = lane;
   if (laneName === undefined) {
-    const issue = dc.issues.find((i) => i.identifier === identifier);
     laneName = issue ? (dc.cfg.PROJECT_NAMES?.[issue.project_id] || issue.project_id || null) : null;
   }
   const rt = runtime ?? (agent ? dc.cfg.AGENTS?.[agent]?.runtime ?? null : null);
@@ -406,7 +410,16 @@ function recordDecision(dc, { identifier, pass, action, agent = null, runtime = 
     identifier, pass, action, agent: agent ?? null, runtime: rt, lane: laneName, reason,
     candidates: candidates || (agent ? [{ agent, runtime: rt, selected: true }] : []),
     caps: caps || decisionCaps(dc, agent, rt), dryRun: dc.dryRun, error,
+    classification: classification ?? decisionClassification(dc, issue, pass, agent), route,
   }), ...laneStateFields(dc.cfg.laneState), executed_lane: agent ? dc.cfg.AGENTS[agent]?.laneId ?? null : null });
+}
+
+// Schema 2's classification until classifyWork() (auriga#279) supplies one:
+// the work class Heimdall is already sent (routeWorkClass), sourced `pass`.
+// No priority is read yet, so it stays null.
+function decisionClassification(dc, issue, pass, agent) {
+  const workClass = routeWorkClass(decisionPass(pass), agent, planningAgentFor(dc.cfg, issue));
+  return { work_class: workClass, priority: null, source: 'pass' };
 }
 
 // PANT-1385: which Heimdall read gated this decision. `live` = this cycle's read;
