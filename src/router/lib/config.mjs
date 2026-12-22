@@ -25,6 +25,7 @@ import {
   RUNTIME_CAPABILITIES, REVIEW_LANE, FORMER_REVIEW_AGENT_IDS,
 } from './config-substrate.mjs';
 import { loadExternalConfig } from './config-loader.mjs';
+import { parsePriorityConfig } from './priority-order.mjs';
 const _ext = loadExternalConfig();
 export const AGENT_LANES = _ext.AGENT_LANES ?? {};
 export {
@@ -100,6 +101,21 @@ export const CAPS = _ext.CAPS ?? {
   redispatchCooldownMs: 15 * 60 * 1000, // IDEMPOTENT DISPATCH: never cascade-re-dispatch a story whose last run finished < 15 min ago (PAN-7771)
   decisionSkipWindowCycles: 10, // PANT-816: at most one `skip` decision record per issue per N cycles (see lib/decisions.mjs)
 };
+
+// PANT-2967 (auriga#280): build-candidate ordering by priority, with aging and
+// an optional per-band share. AURIGA_CONFIG keys: PRIORITY_ORDER_ENABLED
+// (default true; false = the old foundations/project/number order),
+// PRIORITY_AGING_INTERVAL (ms or "24h"; 0 = no aging), PRIORITY_SHARE (e.g.
+// {"p0":0.6,"p1":0.25,"rest":0.15}; unset = strict priority). A bad value
+// fails closed, like config-loader. See lib/priority-order.mjs.
+export const PRIORITY_ORDER = (() => {
+  try {
+    return parsePriorityConfig(_ext);
+  } catch (e) {
+    process.stderr.write(`[auriga] AURIGA_CONFIG: ${e.message}\n`);
+    process.exit(1);
+  }
+})();
 
 // PANT-2102: the router's declared timers (the rule is that nothing polls; a
 // timer that stays is listed, with its interval and its off switch, like
