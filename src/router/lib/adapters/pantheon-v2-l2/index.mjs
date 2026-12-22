@@ -551,7 +551,7 @@ export function createPantheonV2L2SpawnAdapter(cfg = {}) {
       if (agent && d.agent && d.agent !== agent) continue;
       const attribution = { dispatched_lane: d.dispatched_lane || null, agent: d.agent || null, pass: d.pass };
       try {
-        const body = { outcome, ...attribution, metadata: { ...(metadata || {}), ...attribution } };
+        const body = { outcome, ...attribution, metadata: { ...metadata, ...attribution } };
         const res = run('POST', `/api/route/${encodeURIComponent(d.decision_id)}/outcome`, body);
         _decisions.delete(key);
         last = res ?? last;
