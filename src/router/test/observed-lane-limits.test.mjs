@@ -110,7 +110,7 @@ test('file-backed stores round-trip and tolerate missing/corrupt files', () => {
     d.set('PANT-1', 'dec-1');
     d.set('PANT-2', 'dec-2');
     d.delete('PANT-2');
-    assert.equal(createDecisionStore(df, { now: () => t, maxAgeMs: 60 * MIN }).get('PANT-1'), 'dec-1');
+    assert.deepEqual(createDecisionStore(df, { now: () => t, maxAgeMs: 60 * MIN }).get('PANT-1'), { decision_id: 'dec-1', at: NOW });
     assert.equal(createDecisionStore(df, { now: () => t, maxAgeMs: 60 * MIN }).has('PANT-2'), false);
     t = NOW + 2 * 60 * MIN;
     assert.equal(createDecisionStore(df, { now: () => t, maxAgeMs: 60 * MIN }).has('PANT-1'), false);

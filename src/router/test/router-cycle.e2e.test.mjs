@@ -2809,3 +2809,131 @@ test('native blockers leave the assigned-idle slot free and emit one skip per wi
   await cycle(opts);
   assert.deepEqual(calls.rerun.map((call) => call.identifier), [ready.identifier, waiting.identifier]);
 });
+
+// ---- PANT-2966 / auriga#283: failures and give-ups reach Heimdall ----------
+// A fake of the spawn adapter's route-decision surface: selectRoute() stores a
+// pending decision per identifier+pass, reportRouteOutcome() records and
+// consumes it (the real adapter's contract, covered in tenant-adapters.test.mjs).
+// The lane the cycle resolves each agent to (AGENT_LANES + an 'up' lane state),
+// so the dispatched_lane a report carries is the cycle's own.
+const LANED_CFG = { ...cfg, AGENT_LANES: Object.fromEntries(Object.keys(cfg.AGENTS).map((k) => [k, `lane-${k}`])) };
+const lanesUp = async () => ({ lanes: Object.values(LANED_CFG.AGENT_LANES).map((lane_id) => ({ lane_id, status: 'up' })), error: null });
+
+function withRouteRecorder(spawn, seed = []) {
+  const pending = new Map(seed.map((d) => [`${d.identifier}#${d.pass}`, d]));
+  const reports = [];
+  spawn.selectRoute = (identifier, taskType, executedLane, opts = {}) => {
+    pending.set(`${identifier}#${opts.pass}`, { identifier, pass: opts.pass, agent: opts.agent, dispatched_lane: executedLane, at: Date.now() });
+    return { decision_id: `dec-${identifier}-${opts.pass}`, chosen_lane: executedLane };
+  };
+  spawn.pendingRouteOutcomes = () => [...pending.values()];
+  spawn.reportRouteOutcome = (identifier, outcome, metadata, opts = {}) => {
+    for (const [key, d] of pending) {
+      if (d.identifier !== identifier || (opts.pass && d.pass !== opts.pass) || (opts.agent && d.agent && d.agent !== opts.agent)) continue;
+      reports.push({ identifier, outcome, metadata, pass: d.pass, agent: d.agent, dispatched_lane: d.dispatched_lane });
+      pending.delete(key);
+    }
+  };
+  return { reports, pending };
+}
+
+test('PANT-2966: a rate-limited assign reports credit_exhausted for the build decision it just made', async () => {
+  const story = makeIssue({ project_id: projectId('Pantheon Core'), parent_issue_id: 'fake-parent' });
+  const { backlog, spawn, calls } = createMockAdapters([story], LANED_CFG.AGENTS, { failAssignFor: new Set([story.identifier]) });
+  const { reports } = withRouteRecorder(spawn);
+
+  await cycle({ backlog, spawn, cfg: LANED_CFG, log: createLogSink(), sleep: NOOP_SLEEP, readLaneState: lanesUp });
+
+  const agent = calls.assign.find((c) => c.identifier === story.identifier).agentName;
+  assert.deepEqual(reports.map((r) => [r.identifier, r.outcome, r.pass, r.agent]), [[story.identifier, 'credit_exhausted', 'build', agent]]);
+  assert.equal(reports[0].dispatched_lane, `lane-${agent}`);
+  assert.equal(reports[0].metadata.source, 'auriga-dispatch-error');
+  assert.match(reports[0].metadata.error.message, /rate limited/);
+});
+
+test('PANT-2966: a failed run by the dispatched agent reports failure for that pass, once', async () => {
+  const [agent, def] = Object.entries(cfg.AGENTS).find(([, a]) => a.id);
+  const lane = `lane-${agent}`;
+  const issue = makeIssue({ project_id: projectId('Pantheon Core'), status: 'in_progress', assignee_id: def.id, labels: ['not-a-seed'] });
+  const { backlog, spawn, runsByIdentifier } = createMockAdapters([issue], cfg.AGENTS);
+  const decidedAt = Date.now() - 10 * 60 * 1000;
+  const { reports } = withRouteRecorder(spawn, [
+    { identifier: issue.identifier, pass: 'build', agent, dispatched_lane: lane, at: decidedAt },
+  ]);
+  runsByIdentifier[issue.identifier] = [{
+    id: 'run-1', agent_id: def.id, status: 'failed', error: 'tests failed',
+    created_at: new Date(decidedAt + 60 * 1000).toISOString(), completed_at: new Date(decidedAt + 120 * 1000).toISOString(),
+  }];
+  const log = createLogSink();
+
+  await cycle({ backlog, spawn, cfg, log, sleep: NOOP_SLEEP });
+  await cycle({ backlog, spawn, cfg, log, sleep: NOOP_SLEEP });
+
+  const failures = reports.filter((r) => r.outcome === 'failure');
+  assert.equal(failures.length, 1, 'reported once; the decision is consumed');
+  assert.deepEqual([failures[0].pass, failures[0].agent, failures[0].dispatched_lane], ['build', agent, lane]);
+  assert.equal(failures[0].metadata.run_id, 'run-1');
+  assert.equal(failures[0].metadata.error.message, 'tests failed');
+  assert.equal(log.byEvent('route_outcome').length, 1);
+});
+
+test('PANT-2966: a run from before the decision, or a cancelled one, is not reported', async () => {
+  const [agent, def] = Object.entries(cfg.AGENTS).find(([, a]) => a.id);
+  const lane = `lane-${agent}`;
+  const issue = makeIssue({ project_id: projectId('Pantheon Core'), status: 'in_progress', assignee_id: def.id, labels: ['not-a-seed'] });
+  const other = makeIssue({ project_id: projectId('Pantheon Core'), status: 'in_progress', assignee_id: def.id, labels: ['not-a-seed'] });
+  const { backlog, spawn, runsByIdentifier } = createMockAdapters([issue, other], cfg.AGENTS);
+  const decidedAt = Date.now() - 60 * 1000;
+  const { reports } = withRouteRecorder(spawn, [
+    { identifier: issue.identifier, pass: 'build', agent, dispatched_lane: lane, at: decidedAt },
+    { identifier: other.identifier, pass: 'build', agent, dispatched_lane: lane, at: decidedAt },
+  ]);
+  runsByIdentifier[issue.identifier] = [{ agent_id: def.id, status: 'failed', error: 'old', created_at: new Date(decidedAt - 60 * 1000).toISOString() }, activeRun()];
+  runsByIdentifier[other.identifier] = [{ agent_id: def.id, status: 'cancelled', created_at: new Date(decidedAt + 1000).toISOString() }, activeRun()];
+
+  await cycle({ backlog, spawn, cfg, log: createLogSink(), sleep: NOOP_SLEEP });
+
+  assert.deepEqual(reports.filter((r) => r.outcome === 'failure'), []);
+});
+
+test('PANT-2966: a zombie give-up reports timeout for the build decision', async () => {
+  const stale = Date.now() - (60 * 60 * 1000);
+  const stuckIssue = makeIssue({ project_id: projectId('Pantheon Core'), status: 'in_progress', assignee_id: 'A', labels: ['not-a-seed'] });
+  const { backlog, spawn, runsByIdentifier } = createMockAdapters([stuckIssue], cfg.AGENTS);
+  const { reports } = withRouteRecorder(spawn, [
+    { identifier: stuckIssue.identifier, pass: 'build', agent: null, dispatched_lane: 'some-lane', at: stale - 1000 },
+  ]);
+  runsByIdentifier[stuckIssue.identifier] = Array.from({ length: cfg.CAPS.zombieMaxAttempts }, () => ({
+    status: 'failed', error: 'boom', created_at: new Date(stale).toISOString(),
+  }));
+
+  await cycle({ backlog, spawn, cfg, log: createLogSink(), sleep: NOOP_SLEEP });
+
+  assert.deepEqual(reports.map((r) => [r.identifier, r.outcome, r.pass, r.dispatched_lane]), [[stuckIssue.identifier, 'timeout', 'build', 'some-lane']]);
+  assert.equal(reports[0].metadata.source, 'auriga-zombie-give-up');
+});
+
+test('PANT-2966: a review give-up reports timeout for the review decision and leaves the build one alone', async () => {
+  const REVIEW_AGENT_ID = cfg.AGENTS['auriga-review']?.id;
+  const stale = Date.now() - (60 * 60 * 1000);
+  const fixtureCfg = {
+    ...withFixtureLanes({ 'pant2966-review-proj': ['auriga-review'] }),
+    CAPS: { ...cfg.CAPS, reviewMaxAttempts: 2, reviewFairnessMaxAttempts: 10 },
+    REVIEW_LANE: ['auriga-review'],
+  };
+  const stuck = makeIssue({ project_id: 'pant2966-review-proj', status: 'in_review', assignee_id: REVIEW_AGENT_ID, labels: ['not-a-seed'] });
+  const { backlog, spawn, runsByIdentifier } = createMockAdapters([stuck], fixtureCfg.AGENTS);
+  const { reports, pending } = withRouteRecorder(spawn, [
+    { identifier: stuck.identifier, pass: 'build', agent: 'auriga-build', dispatched_lane: 'build-lane', at: stale - 5000 },
+    { identifier: stuck.identifier, pass: 'review', agent: null, dispatched_lane: 'review-lane', at: Date.now() },
+  ]);
+  runsByIdentifier[stuck.identifier] = Array.from({ length: 2 }, () => ({
+    status: 'failed', error: 'boom', created_at: new Date(stale).toISOString(), agent_id: REVIEW_AGENT_ID,
+  }));
+
+  await cycle({ backlog, spawn, cfg: fixtureCfg, log: createLogSink(), sleep: NOOP_SLEEP });
+
+  assert.deepEqual(reports.map((r) => [r.outcome, r.pass, r.dispatched_lane]), [['timeout', 'review', 'review-lane']]);
+  assert.equal(reports[0].metadata.source, 'auriga-review-give-up');
+  assert.ok(pending.has(`${stuck.identifier}#build`), 'the build decision is still pending');
+});
