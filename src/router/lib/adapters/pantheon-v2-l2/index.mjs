@@ -37,7 +37,7 @@ import { execFileSync } from 'node:child_process';
 import { makeHttpRun } from './http-runner.mjs';
 import { createOperatorTokenSource } from './operator-token.mjs';
 import { makeDispatch, makeDescribeLanes } from '../spawn-dispatch.mjs';
-import { decisionKey, keyPass, routePass } from '../route-outcomes.mjs';
+import { decisionKey, keyPass, routePass } from '../../route-outcomes.mjs';
 import {
   PROJECT_LANE as SUBSTRATE_PROJECT_LANE,
   DEFAULT_LANE as SUBSTRATE_DEFAULT_LANE,
