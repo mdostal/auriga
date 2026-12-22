@@ -37,6 +37,7 @@ import { execFileSync } from 'node:child_process';
 import { makeHttpRun } from './http-runner.mjs';
 import { createOperatorTokenSource } from './operator-token.mjs';
 import { makeDispatch, makeDescribeLanes } from '../spawn-dispatch.mjs';
+import { decisionKey, keyPass, routePass } from '../route-outcomes.mjs';
 import {
   PROJECT_LANE as SUBSTRATE_PROJECT_LANE,
   DEFAULT_LANE as SUBSTRATE_DEFAULT_LANE,
@@ -459,31 +460,46 @@ export function createPantheonV2L2SpawnAdapter(cfg = {}) {
     reviewLane: REVIEW_LANE, runtimeCap: RUNTIME_CAP,
   });
 
-  // Per-adapter decision store: identifier → decision_id.
+  // Per-adapter decision store: `identifier#pass` -> decision record
+  // ({ decision_id, chosen_lane, dispatched_lane, agent, pass, at }).
   // Populated at dispatch time by selectRoute(); consumed (and cleared) at
-  // outcome time by reportRouteOutcome(). Survives across cycles in the same
-  // process instance; entries are cleaned up once the outcome is reported.
-  // cfg.decisions lets a caller that rebuilds this adapter (mainMultiTenant,
-  // on a tenant config change) hand the same store to the new instance so
-  // decisions recorded before the rebuild can still be reported (PANT-388).
+  // outcome time by reportRouteOutcome(). Keyed by pass too (PANT-2966), so a
+  // review dispatch never overwrites the build decision it follows.
+  // cfg.decisions lets a caller hand in a store that outlives this adapter: the
+  // same Map across a tenant rebuild (PANT-388), or the file-backed one from
+  // lane-state.mjs across a process restart (PANT-1445, PANT-2966).
   const _decisions = cfg.decisions instanceof Map ? cfg.decisions : new Map();
+  const now = cfg.now || (() => Date.now());
 
   // Best-effort: calls POST /api/route/select before assignIssue() so Heimdall
   // can record the routing decision and inform future lane selection. Stores the
-  // returned decision_id keyed by identifier for the matching reportRouteOutcome()
-  // call. Never throws — a failure is logged to stderr and dispatch continues.
+  // returned decision for the matching reportRouteOutcome() call. Never throws —
+  // a failure is logged to stderr and dispatch continues.
   // PANT-2326: `work_class` (planning/review/build) and `complexity`
   // (standard/complex) feed Heimdall's complexity routing; each is sent only
   // when the caller supplies it.
-  function selectRoute(identifier, taskType, executedLane, { workClass, complexity } = {}) {
-    _decisions.delete(identifier);
+  // PANT-2966: `agent` is the agent the work is dispatched to and `pass` the
+  // dispatch pass (defaults to taskType); both are kept with the decision and
+  // sent back with its outcome, along with `executedLane` as dispatched_lane.
+  // The decision is kept only when Heimdall chose the lane that runs the work:
+  // until heimdall#139 ships, Heimdall credits an outcome to its chosen lane
+  // whatever ran it.
+  function selectRoute(identifier, taskType, executedLane, { workClass, complexity, agent, pass } = {}) {
+    const p = routePass(pass || taskType);
+    const key = decisionKey(identifier, p);
+    _decisions.delete(key);
+    if (p === 'build') _decisions.delete(identifier); // a pre-PANT-2966 entry
     try {
       const body = { task_id: identifier, task_type: taskType };
       if (workClass) body.work_class = workClass;
       if (complexity) body.complexity = complexity;
       const res = run('POST', '/api/route/select', body);
-      if (res && res.decision_id && executedLane && (res.chosen_lane || res.lane_id) === executedLane) {
-        _decisions.set(identifier, res.decision_id);
+      const chosenLane = res && (res.chosen_lane || res.lane_id);
+      if (res && res.decision_id && executedLane && chosenLane === executedLane) {
+        _decisions.set(key, {
+          decision_id: res.decision_id, chosen_lane: chosenLane, dispatched_lane: executedLane,
+          agent: agent || null, pass: p, at: now(),
+        });
       }
       return res;
     } catch (e) {
@@ -492,23 +508,58 @@ export function createPantheonV2L2SpawnAdapter(cfg = {}) {
     }
   }
 
-  // Best-effort: calls POST /api/route/:decisionId/outcome using the decision_id
-  // stored by a prior selectRoute() call for this identifier. No-ops silently
-  // when no prior select was recorded (e.g. the process restarted between
-  // dispatch and completion). Clears the stored entry on success.
-  function reportRouteOutcome(identifier, outcome, metadata) {
-    const decisionId = _decisions.get(identifier);
-    if (!decisionId) return null;
-    try {
-      const body = { outcome };
-      if (metadata !== undefined) body.metadata = metadata;
-      const res = run('POST', `/api/route/${encodeURIComponent(decisionId)}/outcome`, body);
-      _decisions.delete(identifier);
-      return res;
-    } catch (e) {
-      process.stderr.write(`pantheon-v2-l2: reportRouteOutcome(${identifier}) failed: ${e.message}\n`);
-      return null;
+  // This identifier's stored decisions as [key, record], optionally only one
+  // pass's. A bare-string value is a pre-PANT-2966 in-memory entry.
+  function decisionsFor(identifier, pass) {
+    const out = [];
+    for (const [key, value] of _decisions) {
+      const p = keyPass(key, identifier);
+      if (!p || (pass && p !== routePass(pass))) continue;
+      const record = typeof value === 'string' ? { decision_id: value } : value;
+      if (record && record.decision_id) out.push([key, { ...record, pass: record.pass || p }]);
     }
+    return out;
+  }
+
+  // Decisions still waiting for an outcome, for the cycle's failed-run pass.
+  function pendingRouteOutcomes() {
+    const out = [];
+    const seen = new Set();
+    for (const key of _decisions.keys()) {
+      const identifier = key.includes('#') ? key.slice(0, key.lastIndexOf('#')) : key;
+      if (seen.has(identifier)) continue;
+      seen.add(identifier);
+      for (const [, d] of decisionsFor(identifier)) {
+        out.push({ identifier, pass: d.pass, agent: d.agent || null, dispatched_lane: d.dispatched_lane || null, at: d.at });
+      }
+    }
+    return out;
+  }
+
+  // Best-effort: calls POST /api/route/:decisionId/outcome for each decision
+  // a prior selectRoute() stored for this identifier — every pass, or only
+  // opts.pass's; opts.agent further limits it to decisions dispatched to that
+  // agent. No-ops (returns null) when there is none (e.g. the lane Heimdall
+  // chose never ran the work). Each reported decision is cleared.
+  // Every report carries dispatched_lane, agent and pass (PANT-2966): at the top
+  // level for heimdall#139 / pantheon-v2's facade (heimdall#140), and in
+  // metadata, which today's facade already passes through.
+  // Returns the last response, or null when nothing was reported.
+  function reportRouteOutcome(identifier, outcome, metadata, { pass, agent } = {}) {
+    let last = null;
+    for (const [key, d] of decisionsFor(identifier, pass)) {
+      if (agent && d.agent && d.agent !== agent) continue;
+      const attribution = { dispatched_lane: d.dispatched_lane || null, agent: d.agent || null, pass: d.pass };
+      try {
+        const body = { outcome, ...attribution, metadata: { ...(metadata || {}), ...attribution } };
+        const res = run('POST', `/api/route/${encodeURIComponent(d.decision_id)}/outcome`, body);
+        _decisions.delete(key);
+        last = res ?? last;
+      } catch (e) {
+        process.stderr.write(`pantheon-v2-l2: reportRouteOutcome(${identifier}, ${d.pass}) failed: ${e.message}\n`);
+      }
+    }
+    return last;
   }
 
   return Object.freeze({
@@ -519,6 +570,7 @@ export function createPantheonV2L2SpawnAdapter(cfg = {}) {
     unassignIssue,
     selectRoute,
     reportRouteOutcome,
+    pendingRouteOutcomes,
     writesReady: makeWritesReady(adapterTokenSource(cfg)),
   });
 }
