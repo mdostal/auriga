@@ -197,8 +197,10 @@ test('PANT-1383: an issue back in in_review for a fresh review on the head alrea
   await run(b, c);
   assert.equal(commentsFor(b, story.identifier).filter((x) => /no new commit/.test(x.body)).length, 0);
 
-  // The builder puts it back in review with no new commit.
+  // The builder puts it back in review with no new commit; the reviewer's run
+  // has finished by then (a live one would hold dispatch, PANT-3272).
   story.assignee_id = BUILDER_ID;
+  b.runs[story.identifier] = [doneRun()];
   await run(b, c);
   await run(b, c);
   assert.equal(assignsFor(b, story.identifier).length, 1, 'no second review squad');
@@ -383,7 +385,9 @@ test('PANT-1461: an agent with a live task on the issue is not assigned again (n
   await run(b, c, { log });
   assert.equal(assignsFor(b, story.identifier).length, 0, 'no assign beside the queued review task');
   assert.equal(b.calls.rerun.filter((r) => r.identifier === story.identifier).length, 0);
-  assert.equal(log.byEvent('dispatch_skip_active_task').length, 1);
+  // PANT-3272: selectReviewDispatch already skips an issue with any live run, so
+  // the commitDispatch agent-task-active guard is never reached on this path.
+  assert.equal(log.byEvent('dispatch_skip_active_task').length, 0);
 });
 
 test('PANT-1461: review give-up parks the ticket with a blocked_note and no comment (FFE-605)', async () => {

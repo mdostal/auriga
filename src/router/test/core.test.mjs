@@ -1614,6 +1614,17 @@ test('selectReviewDispatch: former reviewer with a live run is left alone — PA
   assert.equal(picks.length, 0);
 });
 
+test('selectReviewDispatch: in_review ticket held by a non-lane reviewer with a live run is left alone — PANT-3272', () => {
+  // PANT-3162: pantheon-review-hive (not in REVIEW_LANE) was mid-review when Auriga
+  // dispatched auriga-review over it, a duplicate review that drove reassign churn.
+  const i = inReview('PANT-3272-LIVE', 3272, 'HIVE-RV');
+  const live = core.selectReviewDispatch([i], { 'PANT-3272-LIVE': [runBy('HIVE-RV', 5, 'running')] }, CFG, {}, { now: NOW });
+  assert.equal(live.length, 0);
+  const done = core.selectReviewDispatch([i], { 'PANT-3272-LIVE': [runBy('HIVE-RV', 5)] }, CFG, {}, { now: NOW });
+  assert.equal(done.length, 1);
+  assert.equal(done[0].action, 'dispatch-review');
+});
+
 test('selectReviewDispatch: former reviewer with exhausted runs gets give-up-review with a string agent — PANT-658', () => {
   const max = CFG.CAPS.reviewMaxAttempts ?? 5;
   const i = inReview('PANT-658-EXHA', 705, OLD_RV);
