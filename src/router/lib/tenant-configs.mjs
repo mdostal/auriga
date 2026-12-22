@@ -7,7 +7,7 @@
 // `_ext.<KEY> ?? default` pattern exactly -- a tenant's fetched config only
 // ever overrides the substrate keys it actually returns (PROJECT_IDS/AGENTS/
 // HIVE_LANE/DEFAULT_LANE/REVIEW_LANE); every other key (CAPS,
-// MODEL_PREFERENCES, HUMAN_NAMES, REVIEW_SQUAD_RULES, ...) is real, shared
+// HUMAN_NAMES, REVIEW_SQUAD_RULES, ...) is real, shared
 // GLOBAL policy and is never tenant-specific -- taken from the base `cfg`
 // module unchanged, not duplicated per tenant.
 
@@ -15,7 +15,7 @@
  * @param {object} opts
  * @param {string} opts.pantheonApiBaseUrl
  * @param {object} opts.baseCfg - the base config module (cfg), providing every
- *   non-substrate default (CAPS, MODEL_PREFERENCES, etc.) plus fallback
+ *   non-substrate default (CAPS, HUMAN_NAMES, etc.) plus fallback
  *   substrate defaults for any tenant that omits a given key.
  * @param {typeof fetch} [opts.fetchImpl]
  * @param {Set<string> | null} [opts.allowlist] - when set, only tenant_ids in

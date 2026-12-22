@@ -31,3 +31,19 @@ export function loadExternalConfig(envPath = process.env.AURIGA_CONFIG) {
 
   return parsed;
 }
+
+// Keys an AURIGA_CONFIG may still carry from older deployments but that no
+// longer do anything. They are ignored with a warning so the instance keeps
+// running.
+export const DEPRECATED_CONFIG_KEYS = {
+  MODEL_PREFERENCES: 'model choice now belongs to Heimdall routing (PANT-2964)',
+  MODEL_FALLBACK_CHAINS: 'model choice now belongs to Heimdall routing (PANT-2964)',
+};
+
+export function warnDeprecatedConfigKeys(ext, write = (msg) => process.stderr.write(msg)) {
+  const found = Object.keys(DEPRECATED_CONFIG_KEYS).filter((key) => Object.hasOwn(ext, key));
+  for (const key of found) {
+    write(`[auriga] AURIGA_CONFIG key ${key} is deprecated and ignored: ${DEPRECATED_CONFIG_KEYS[key]}\n`);
+  }
+  return found;
+}
