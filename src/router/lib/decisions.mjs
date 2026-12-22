@@ -4,7 +4,10 @@
 // can be compared across runs. The schema is documented in src/router/README.md
 // ("Decision records"). Pure except for the skip limiter's own state.
 
-export const DECISION_SCHEMA_VERSION = 1;
+// Schema 2 (PANT-2965, auriga#284): adds the ticket's classification
+// (work_class, priority, classification_source) and Heimdall's route verdict
+// (route_decision_id, route_verdict, chosen_lane, tier_served, route_agreement).
+export const DECISION_SCHEMA_VERSION = 2;
 
 export const DECISION_PASSES = Object.freeze([
   'build', 'cascade', 'zombie', 'assigned_idle', 'review', 'hand_up', 'hand_down',
@@ -30,6 +33,10 @@ export const DECISION_REASONS = Object.freeze([
 ]);
 
 const REASON_SET = new Set(DECISION_REASONS);
+
+// Heimdall's route verdicts (heimdall#136), plus `error` when Auriga asked and
+// got no answer (facade down, a throw, or a non-object reply).
+export const ROUTE_VERDICTS = Object.freeze(['route', 'queue', 'downgrade', 'no_route', 'error']);
 
 export function isDecisionReason(reason) {
   return REASON_SET.has(reason);
@@ -99,12 +106,67 @@ export function capsSnapshot({ agent, runtime, cfg, inflight = {}, queued = {}, 
   };
 }
 
+function str(v) {
+  return typeof v === 'string' && v.trim() ? v.trim() : null;
+}
+
+// The classification fields. `classification` is classifyWork()'s shape
+// ({ work_class, priority, source }, auriga#279) or null when nothing
+// classified the ticket.
+export function classificationFields(classification) {
+  const c = classification && typeof classification === 'object' ? classification : {};
+  return {
+    work_class: str(c.work_class),
+    priority: str(c.priority),
+    classification_source: str(c.source ?? c.classification_source),
+  };
+}
+
+const NO_ROUTE_FIELDS = Object.freeze({
+  route_decision_id: null, route_verdict: null, chosen_lane: null, tier_served: null, route_agreement: null,
+});
+
+// The route fields for one decision.
+//   asked:        whether Auriga asked Heimdall for this decision at all
+//   route:        the selectRoute() answer (null/undefined/non-object = no answer)
+//   executedLane: the lane of the agent Auriga picked
+//   held:         Auriga held the dispatch on this verdict (a queue with a reset)
+// Not asked: all null. Asked with no answer: route_verdict `error`, the rest null.
+// A verdict without `verdict` is a `route` (the pre-v2 Heimdall answer).
+// tier_served is the tier the work ran on: only set when it ran (route or
+// downgrade, not held), from the verdict's `tier_served`/`tier`.
+// route_agreement (advisory mode: did Auriga's own pick match Heimdall's?):
+//   route/downgrade  chosen_lane === executedLane (null if either is unknown)
+//   queue            true when held, false when Auriga dispatched anyway
+//   no_route/error   null (nothing to agree with)
+export function routeFields({ asked = false, route = null, executedLane = null, held = false } = {}) {
+  if (!asked) return { ...NO_ROUTE_FIELDS };
+  if (!route || typeof route !== 'object') return { ...NO_ROUTE_FIELDS, route_verdict: 'error' };
+  const verdict = str(route.verdict) || 'route';
+  const chosenLane = str(route.chosen_lane) || str(route.lane_id);
+  const ran = (verdict === 'route' || verdict === 'downgrade') && !held;
+  let agreement = null;
+  if (verdict === 'route' || verdict === 'downgrade') {
+    agreement = chosenLane && executedLane ? chosenLane === executedLane : null;
+  } else if (verdict === 'queue') {
+    agreement = Boolean(held);
+  }
+  return {
+    route_decision_id: str(route.decision_id),
+    route_verdict: verdict,
+    chosen_lane: chosenLane,
+    tier_served: ran ? str(route.tier_served) || str(route.tier) : null,
+    route_agreement: agreement,
+  };
+}
+
 // Builds one record. Every schema field is always present (null when unknown)
 // so consumers never branch on a missing key.
 export function buildDecision({
   now = Date.now(), tenantId = null, instanceId = null,
   identifier, pass, action, agent = null, runtime = null, lane = null,
   reason, candidates = [], caps = null, dryRun = false, error = null,
+  classification = null, route = null,
 }) {
   return {
     schema: DECISION_SCHEMA_VERSION,
@@ -122,6 +184,8 @@ export function buildDecision({
     caps,
     dry_run: Boolean(dryRun),
     error: error ? String(error.message ?? error) : null,
+    ...classificationFields(classification),
+    ...(route ? { ...NO_ROUTE_FIELDS, ...route } : NO_ROUTE_FIELDS),
   };
 }
 
