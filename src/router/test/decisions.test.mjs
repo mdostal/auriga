@@ -9,7 +9,8 @@ import { cycle } from '../auriga-router.mjs';
 import * as realCfg from '../lib/config.mjs';
 import { PLANNING_AGENT, chooseAgentForProject, chooseReviewAgent } from '../lib/core.mjs';
 import {
-  DECISION_ACTIONS, DECISION_PASSES, DECISION_SCHEMA_VERSION, buildDecision, createSkipLimiter, isDecisionReason, reasonCode,
+  DECISION_ACTIONS, DECISION_PASSES, DECISION_SCHEMA_VERSION, ROUTE_VERDICTS, buildDecision, classificationFields,
+  createSkipLimiter, isDecisionReason, reasonCode, routeFields,
 } from '../lib/decisions.mjs';
 import { createLogSink } from './support/mock-mca.mjs';
 import { linkedOpenPrs } from './support/linked-pr.mjs';
@@ -170,7 +171,11 @@ const decisionsFor = (log, identifier) => log.byEvent('decision').filter((d) => 
 const REQUIRED_FIELDS = [
   'schema', 'ts', 'tenant_id', 'instance_id', 'identifier', 'pass', 'action', 'agent', 'runtime', 'lane',
   'reason', 'candidates', 'caps', 'dry_run', 'error',
+  // schema 2 (PANT-2965)
+  'work_class', 'priority', 'classification_source',
+  'route_decision_id', 'route_verdict', 'chosen_lane', 'tier_served', 'route_agreement',
 ];
+const ROUTE_KEYS = ['route_decision_id', 'route_verdict', 'chosen_lane', 'tier_served', 'route_agreement'];
 
 function assertWellFormed(d) {
   for (const f of REQUIRED_FIELDS) assert.ok(Object.hasOwn(d, f), `decision is missing ${f}: ${JSON.stringify(d)}`);
@@ -183,6 +188,8 @@ function assertWellFormed(d) {
   assert.ok(Array.isArray(d.candidates));
   assert.equal(typeof d.caps, 'object');
   assert.equal(typeof d.dry_run, 'boolean');
+  assert.ok(d.route_verdict === null || ROUTE_VERDICTS.includes(d.route_verdict), `unknown route_verdict ${d.route_verdict}`);
+  assert.ok(d.route_agreement === null || typeof d.route_agreement === 'boolean');
 }
 
 // ---- every pass -------------------------------------------------------------
@@ -324,6 +331,127 @@ test('decision: a failed dispatch records its error', async () => {
   assert.match(d.error, /429/);
 });
 
+// ---- schema 2: classification + route verdict (PANT-2965) -------------------
+
+// Each agent bound to Heimdall lane `lane-<agent>` (AGENT_LANES -> AGENTS[*].laneId).
+const routedCfg = () => ({
+  ...makeCfg({ lane: ['build-a'] }),
+  AGENT_LANES: Object.fromEntries(Object.keys(AGENTS).map((n) => [n, `lane-${n}`])),
+});
+
+// A build assign with the spawn adapter answering selectRoute() with `route`
+// (a function of the call, or a value; a throw is a facade error).
+async function runRouted(route, { cfg = routedCfg(), scenario = SCENARIOS.build.make() } = {}) {
+  const { backlog, spawn } = createAdapters(scenario.issues, scenario.runs);
+  const calls = [];
+  spawn.selectRoute = (...args) => { calls.push(args); return typeof route === 'function' ? route(...args) : route; };
+  const log = createLogSink();
+  await cycle({ backlog, spawn, cfg, log, sleep: NOOP_SLEEP, tenantId: 'test-tenant', loadTopology: () => TOPOLOGY, loadExternalConfig: () => ({}) });
+  const [d] = decisionsFor(log, scenario.subject);
+  return { d, calls, log };
+}
+
+test('schema 2: an assign records the route verdict, tier served and agreement', async () => {
+  const { d, calls } = await runRouted({ verdict: 'route', decision_id: 'dec-1', chosen_lane: 'lane-build-a', tier: 'premium' });
+  assert.equal(calls.length, 1);
+  assertWellFormed(d);
+  assert.equal(d.schema, 2);
+  assert.equal(d.action, 'assign');
+  assert.equal(d.error, null);
+  assert.deepEqual(
+    Object.fromEntries(ROUTE_KEYS.map((k) => [k, d[k]])),
+    { route_decision_id: 'dec-1', route_verdict: 'route', chosen_lane: 'lane-build-a', tier_served: 'premium', route_agreement: true },
+  );
+  assert.equal(d.work_class, 'build');
+  assert.equal(d.priority, null);
+  assert.equal(d.classification_source, 'pass');
+});
+
+test('schema 2: advisory disagreement — Heimdall chose another lane, Auriga kept its pick', async () => {
+  const { d } = await runRouted({ verdict: 'route', decision_id: 'dec-2', chosen_lane: 'lane-elsewhere', tier: 'premium' });
+  assertWellFormed(d);
+  assert.equal(d.agent, 'build-a');
+  assert.equal(d.chosen_lane, 'lane-elsewhere');
+  assert.equal(d.route_agreement, false);
+});
+
+test('schema 2: a downgrade record carries the downgraded tier', async () => {
+  const { d } = await runRouted({ verdict: 'downgrade', decision_id: 'dec-3', chosen_lane: 'lane-build-a', tier_served: 'standard', tier: 'premium' });
+  assertWellFormed(d);
+  assert.equal(d.action, 'assign');
+  assert.equal(d.route_verdict, 'downgrade');
+  assert.equal(d.tier_served, 'standard');
+  assert.equal(d.route_agreement, true);
+});
+
+test('schema 2: a queue verdict that holds the task records queue, no tier, agreement true', async () => {
+  const resets = new Date(Date.now() + 60 * 60 * 1000).toISOString();
+  const { d, log } = await runRouted({ verdict: 'queue', decision_id: 'dec-4', chosen_lane: 'lane-build-a', tier: 'premium', resets_at: resets });
+  assert.equal(log.byEvent('dispatch_held').length, 1);
+  assertWellFormed(d);
+  assert.match(d.error, /held by heimdall queue/);
+  assert.equal(d.route_verdict, 'queue');
+  assert.equal(d.route_decision_id, 'dec-4');
+  assert.equal(d.tier_served, null);
+  assert.equal(d.route_agreement, true);
+});
+
+test('schema 2: a queue without a reset time dispatches anyway, agreement false', async () => {
+  const { d } = await runRouted({ verdict: 'queue', decision_id: 'dec-5', chosen_lane: 'lane-build-a', resets_at: null });
+  assertWellFormed(d);
+  assert.equal(d.error, null);
+  assert.equal(d.route_verdict, 'queue');
+  assert.equal(d.tier_served, null);
+  assert.equal(d.route_agreement, false);
+});
+
+test('schema 2: no answer from Heimdall is route_verdict error, the rest null', async () => {
+  for (const route of [null, () => { throw new Error('facade down'); }]) {
+    const { d } = await runRouted(route);
+    assertWellFormed(d);
+    assert.equal(d.action, 'assign');
+    assert.equal(d.route_verdict, 'error');
+    for (const k of ROUTE_KEYS.filter((x) => x !== 'route_verdict')) assert.equal(d[k], null, k);
+  }
+});
+
+test('schema 2: a skip record carries the classification and null route fields', async () => {
+  const s = SCENARIOS['zombie-rerun'].make();
+  const log = await runCycle(s, { initialBlockedRuntimes: new Set(['rt-a']) });
+  const [d] = decisionsFor(log, s.subject);
+  assertWellFormed(d);
+  assert.equal(d.action, 'skip');
+  assert.equal(d.work_class, 'build');
+  assert.equal(d.classification_source, 'pass');
+  for (const k of ROUTE_KEYS) assert.equal(d[k], null, k);
+});
+
+test('schema 2: work_class follows the pass and agent (review, planning)', async () => {
+  const review = SCENARIOS['review-dispatch'].make();
+  const [r] = decisionsFor(await runCycle(review), review.subject);
+  assert.equal(r.work_class, 'review');
+  const seed = SCENARIOS['build-seed'].make();
+  const [p] = decisionsFor(await runCycle(seed), seed.subject);
+  assert.equal(p.work_class, 'planning');
+});
+
+test('routeFields: not asked is all null; a verdict-less answer is a route', () => {
+  assert.deepEqual(routeFields(), {
+    route_decision_id: null, route_verdict: null, chosen_lane: null, tier_served: null, route_agreement: null,
+  });
+  assert.deepEqual(routeFields({ asked: true, route: { lane_id: 'L', decision_id: 'd' }, executedLane: 'L' }), {
+    route_decision_id: 'd', route_verdict: 'route', chosen_lane: 'L', tier_served: null, route_agreement: true,
+  });
+  assert.equal(routeFields({ asked: true, route: { verdict: 'no_route' }, executedLane: 'L' }).route_agreement, null);
+  assert.equal(routeFields({ asked: true, route: { verdict: 'route', chosen_lane: 'L' }, executedLane: null }).route_agreement, null);
+});
+
+test('classificationFields: classifyWork()\'s shape, nulls when absent', () => {
+  assert.deepEqual(classificationFields({ work_class: 'security', priority: 'p0', source: 'label' }),
+    { work_class: 'security', priority: 'p0', classification_source: 'label' });
+  assert.deepEqual(classificationFields(null), { work_class: null, priority: null, classification_source: null });
+});
+
 // ---- dry run ----------------------------------------------------------------
 
 // Everything but the timestamp and the dry_run flag must match.
@@ -394,6 +522,9 @@ test('buildDecision: every schema field present, reason normalised to the enum s
   assert.equal(d.reason, 'per_cycle_per_agent_cap');
   assert.equal(d.dry_run, false);
   assert.equal(d.error, null);
+  assert.equal(d.schema, 2);
+  for (const k of ROUTE_KEYS) assert.equal(d[k], null, k);
+  assert.equal(d.work_class, null);
 });
 
 test('reasonCode: every dispatchEligible reason maps into the enum', () => {

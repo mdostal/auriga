@@ -136,7 +136,7 @@ enums live in `lib/decisions.mjs`.
 {
   "ts": "2026-09-27T22:00:00.000Z",
   "event": "decision",
-  "schema": 1,
+  "schema": 2,
   "tenant_id": "dostal-tech",
   "instance_id": "auriga-1",
   "identifier": "PANT-816",
@@ -155,7 +155,15 @@ enums live in `lib/decisions.mjs`.
     "runtime_inflight": 2, "runtime_queued": 1, "runtime_cap": 4, "assigned": 0, "max_assign": null
   },
   "dry_run": false,
-  "error": null
+  "error": null,
+  "work_class": "build",
+  "priority": null,
+  "classification_source": "pass",
+  "route_decision_id": "rd-01J...",
+  "route_verdict": "route",
+  "chosen_lane": "claude-auriga-opus",
+  "tier_served": "premium",
+  "route_agreement": true
 }
 ```
 
@@ -163,7 +171,7 @@ Every field is always present. A field is `null` when it doesn't apply, never mi
 
 | Field | Meaning |
 |---|---|
-| `schema` | Record version, currently `1`. |
+| `schema` | Record version, currently `2`. Version 2 (PANT-2965, auriga#284) added the classification and route fields below; consumers that only know `1` must reject `2` records. |
 | `ts` | When the decision was made. |
 | `tenant_id` / `instance_id` | The tenant the cycle ran for (the multi-tenant tenant, else `AURIGA_TENANT_ID`), and `AURIGA_INSTANCE_ID`. |
 | `identifier` | The issue. |
@@ -176,6 +184,14 @@ Every field is always present. A field is `null` when it doesn't apply, never mi
 | `caps` | Headroom at decision time, before this dispatch was counted. `agent_inflight` + `agent_queued` / `agent_max_inflight`, `agent_cycle_assigns` / `per_cycle_per_agent`, `runtime_inflight` + `runtime_queued` / `runtime_cap`, and `assigned` / `max_assign` (the cycle-wide cap). `*_inflight` counts running issues plus this cycle's dispatches. `*_queued` counts assigned `todo` issues with a live run the runtime hasn't started yet (PANT-1158): they hold a slot until the runtime is done with them. An assigned `todo` with no run (the dispatch dead-zone) holds none. A `null` cap means uncapped. |
 | `dry_run` | `true` on a `--dry-run` cycle. A dry run emits the same decisions the live cycle would, at the point it would dispatch. |
 | `error` | The adapter error message when the dispatch or hand-off failed, else `null`. |
+| `work_class` | What kind of work the ticket is. Until ticket classification (auriga#279) lands this is the class Heimdall is already sent: `review` on the review pass, `planning` when the planning agent takes it, else `build`. |
+| `priority` | The ticket's priority (`p0`–`p3`) once classification supplies one; `null` today. |
+| `classification_source` | Where `work_class`/`priority` came from. `pass` = derived from the pass and agent (today's only source); classification adds its own (e.g. `label`). |
+| `route_decision_id` | Heimdall's `decision_id` for this dispatch (the id outcomes are reported against), else `null`. |
+| `route_verdict` | Heimdall's verdict: `route` \| `queue` \| `downgrade` \| `no_route`, or `error` when Auriga asked and got no answer (facade down, a throw). An answer without `verdict` counts as `route`. `null` when Auriga didn't ask: skips, reruns, hand-offs, and adapters with no `selectRoute`. Today Heimdall is asked only on an `assign`, after the agent is picked. |
+| `chosen_lane` | The lane Heimdall's verdict is for (`chosen_lane`, else `lane_id`). Compare with `executed_lane`, the lane of the agent that got the work. |
+| `tier_served` | The tier the work ran on, from the verdict's `tier_served` (else `tier`). Only set when it ran on a `route` or `downgrade`; `null` for a held queue, `no_route`, `error`, or when Heimdall names no tier. |
+| `route_agreement` | Advisory mode: did Auriga's own pick match Heimdall's? `route`/`downgrade`: `chosen_lane === executed_lane` (`null` if either is unknown). `queue`: `true` when Auriga held the task, `false` when it dispatched anyway (a queue with no reset time). `null` for `no_route`, `error` and not asked. The agreement rate over `route_agreement != null` records is the advisory-to-enforced readiness signal (heimdall#132). |
 
 `reason` values:
 
