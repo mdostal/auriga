@@ -25,6 +25,7 @@ import {
   isSmokeScratch, smokeScratchReason, HUMAN_TODO_LABEL, isHumanTodo, isAgentParked, isStaleRouterPark, isStaleReviewPark, isStalePark, isSeedByLabel, isReviewDispatchSkipped,
 } from './review-eligibility.mjs';
 import { getEligibleAgentsByTreePath } from './tree-aware.mjs';
+import { parsePriorityConfig, effectivePriority, interleaveByShare, recordShare, shareBand } from './priority-order.mjs';
 import { PLANNING_AGENT, NOT_A_SEED_LABEL, labelNames, planningAgentFor, isExplicitSeed, claimingRunner } from './runner-registry.mjs';
 import {
   assignedIdleGiveUp, isDeclinedRun, isFounderClaimed, founderClaimMarkers, runOutputText,
@@ -526,8 +527,20 @@ export function selectAssignments(issues, cfg, inflight, opts = {}) {
   // ticket depends on goes ahead of one nothing depends on, whatever its project
   // or number (FFE-90/91/94 were picked before their foundation FFE-86). Then by
   // project scan order, then by issue number ascending.
+  // PANT-2967: priority first (effective, i.e. after aging), when
+  // PRIORITY_ORDER is enabled; the keys below then break ties inside a band.
+  // A cfg without PRIORITY_ORDER gets the defaults (on, 24h aging, no share).
   const foundations = dependedOnIds(issues);
+  const prioCfg = cfg.PRIORITY_ORDER ?? parsePriorityConfig();
+  const now = opts.now ?? Date.now();
+  const prio = new Map(prioCfg.enabled
+    ? candidates.map((i) => [i, effectivePriority(i, now, prioCfg.agingIntervalMs)])
+    : []);
   candidates.sort((a, b) => {
+    if (prioCfg.enabled) {
+      const d = prio.get(a) - prio.get(b);
+      if (d !== 0) return d;
+    }
     const fa = foundations.has(a.id) ? 0 : 1;
     const fb = foundations.has(b.id) ? 0 : 1;
     if (fa !== fb) return fa - fb;
@@ -536,6 +549,14 @@ export function selectAssignments(issues, cfg, inflight, opts = {}) {
     if (pa !== pb) return pa - pb;
     return (a.number || 0) - (b.number || 0);
   });
+  // PRIORITY_SHARE: weighted round-robin across bands so a p2 still gets a slot
+  // when the caps are tiny. opts.priorityShareCounts persists across cycles
+  // (the router keeps one per tenant); without it the share starts fresh.
+  const share = prioCfg.enabled ? prioCfg.share : null;
+  const shareCounts = opts.priorityShareCounts || {};
+  const ordered = share
+    ? interleaveByShare(candidates, share, shareCounts, (i) => prio.get(i))
+    : candidates;
 
   // t015 — orchestrator hand-up: decisions are returned as DATA (never
   // acted on here — core.mjs stays pure/no-I/O, same invariant t011's
@@ -588,7 +609,7 @@ export function selectAssignments(issues, cfg, inflight, opts = {}) {
     return true; // dispatched or noop — either way the issue is handled
   }
 
-  for (const issue of candidates) {
+  for (const issue of ordered) {
     if (chosen.length >= maxTotal) break;
 
     // Explicit project -> child-board routing wins over every agent route
@@ -662,6 +683,11 @@ export function selectAssignments(issues, cfg, inflight, opts = {}) {
       decisionReason: trace.reason,
       candidates: trace.candidates,
     });
+  }
+  if (share) {
+    const bandOf = (i) => shareBand(prio.get(i), share);
+    const byIdentifier = new Map(candidates.map((i) => [i.identifier, i]));
+    recordShare(shareCounts, share, new Set(candidates.map(bandOf)), chosen.map((c) => bandOf(byIdentifier.get(c.identifier))));
   }
   chosen.handUps = handUps;
   chosen.handDowns = handDowns;

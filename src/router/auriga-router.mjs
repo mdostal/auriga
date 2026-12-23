@@ -680,6 +680,8 @@ function unassignArchivedAgents(dc, agentIds, dryRun) {
 // opts.tenantId: the decision records' tenant_id (default AURIGA_TENANT_ID).
 // opts.skipLimiter: lib/decisions.mjs createSkipLimiter(), kept across cycles
 // so a guarded skip is recorded at most once per issue per window (PANT-816).
+// opts.priorityShareCounts: PRIORITY_SHARE counters ({ band: slots }), kept
+// across cycles like skipLimiter (PANT-2967); omitted = a fresh share.
 //
 // PANT-817: exactly one `cycle_summary` closes every cycle, including one
 // that throws part-way (emitted from `finally`, then the error propagates to
@@ -1667,6 +1669,8 @@ async function runCycle(opts, state) {
     parentBoardConfig,
     childBoards,
     priorAgentCycleAssigns,
+    priorityShareCounts: opts.priorityShareCounts,
+    now,
   });
 
   // PANT-772: seeds on a tenant with no planning agent. Heuristic-only seeds
@@ -1861,6 +1865,8 @@ async function main() {
   let totalAssigned = 0;
   // PANT-816: skip decisions are rate-limited across cycles, so the limiter outlives each cycle.
   const skipLimiter = createSkipLimiter();
+  // PANT-2967: the PRIORITY_SHARE counters outlive each cycle too.
+  const priorityShareCounts = {};
   // PANT-1445: provider limits seen on runs outlive each --once process.
   const observedLimitStore = createObservedLimitStore();
   // PANT-1397: runtime failure streaks outlive each --once process too.
@@ -1870,7 +1876,7 @@ async function main() {
   await runDaemonPasses(async (reason) => {
     try {
       const remaining = MAX_ASSIGN === Infinity ? Infinity : Math.max(0, MAX_ASSIGN - totalAssigned);
-      const result = await cycle({ cfg: liveCfg, agentLanesFallback, laneMapLogState, maxAssign: remaining, heartbeatFile: HEARTBEAT_FILE, skipLimiter, observedLimitStore, runtimeHealthStore, trigger: reason });
+      const result = await cycle({ cfg: liveCfg, agentLanesFallback, laneMapLogState, maxAssign: remaining, heartbeatFile: HEARTBEAT_FILE, skipLimiter, priorityShareCounts, observedLimitStore, runtimeHealthStore, trigger: reason });
       totalAssigned += result.assigned;
     } catch (e) {
       log('cycle_error', { error: e.message, stack: (e.stack || '').split('\n').slice(0, 3).join(' | ') });
@@ -1905,6 +1911,8 @@ async function mainMultiTenant() {
   const tenantAdapters = new Map();
   // PANT-816: one skip-decision limiter per tenant, kept across cycles.
   const skipLimiters = new Map();
+  // PANT-2967: one PRIORITY_SHARE counter set per tenant (the share applies inside a tenant's pass).
+  const priorityShareCounts = new Map();
   // PANT-1445: lanes are provider accounts, so tenants share observed limits.
   const observedLimitStore = createObservedLimitStore();
   // PANT-1397: runtimes are shared by every tenant's agents, so is their health.
@@ -1931,9 +1939,10 @@ async function mainMultiTenant() {
         try {
           const { backlog, spawn } = getTenantAdapters(tenantAdapters, tenantId, tenantCfg, buildAdaptersForTenant, { makeDecisions: tenantDecisionStore });
           if (!skipLimiters.has(tenantId)) skipLimiters.set(tenantId, createSkipLimiter());
+          if (!priorityShareCounts.has(tenantId)) priorityShareCounts.set(tenantId, {});
           const result = await cycle({
             backlog, spawn, cfg: tenantCfg, agentLanesFallback, laneMapLogState, log: tenantLog(tenantId), tenantId, dryRun: DRY, maxAssign: remaining,
-            heartbeatFile: HEARTBEAT_FILE, skipLimiter: skipLimiters.get(tenantId), observedLimitStore, runtimeHealthStore, trigger: reason,
+            heartbeatFile: HEARTBEAT_FILE, skipLimiter: skipLimiters.get(tenantId), priorityShareCounts: priorityShareCounts.get(tenantId), observedLimitStore, runtimeHealthStore, trigger: reason,
           });
           totalAssigned += result.assigned;
           log('tenant_cycle_done', { tenant_id: tenantId, todo: result.todo, picked: result.picked, assigned: result.assigned });
