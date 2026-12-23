@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { loadExternalConfig } from '../lib/config-loader.mjs';
+import { loadExternalConfig, warnDeprecatedConfigKeys } from '../lib/config-loader.mjs';
 
 function tmp(content) {
   const p = path.join(os.tmpdir(), `auriga-cfg-test-${Date.now()}-${Math.random().toString(36).slice(2)}.json`);
@@ -88,6 +88,32 @@ test('JSON null exits non-zero (must be object)', () => {
     const result = runLoader(p);
     assert.notEqual(result.status, 0, 'should exit non-zero');
     assert.ok(result.stderr.includes('JSON object'), `expected "JSON object" in stderr: ${result.stderr}`);
+  } finally {
+    fs.unlinkSync(p);
+  }
+});
+
+test('deprecated MODEL_PREFERENCES / MODEL_FALLBACK_CHAINS keys warn instead of failing (PANT-2964)', () => {
+  const lines = [];
+  const found = warnDeprecatedConfigKeys(
+    { MODEL_PREFERENCES: { default: 'claude-sonnet' }, MODEL_FALLBACK_CHAINS: {}, CAPS: {} },
+    (msg) => lines.push(msg),
+  );
+  assert.deepEqual(found, ['MODEL_PREFERENCES', 'MODEL_FALLBACK_CHAINS']);
+  assert.equal(lines.length, 2);
+  assert.ok(lines[0].includes('MODEL_PREFERENCES') && lines[0].includes('deprecated'), lines[0]);
+  assert.deepEqual(warnDeprecatedConfigKeys({ CAPS: {} }, (msg) => lines.push(msg)), []);
+  assert.equal(lines.length, 2);
+});
+
+test('config.mjs loads with a deprecated MODEL_PREFERENCES key and logs a warning (PANT-2964)', () => {
+  const p = tmp(JSON.stringify({ MODEL_PREFERENCES: { default: 'claude-sonnet' } }));
+  try {
+    const result = spawnSync(process.execPath, ['--input-type=module', '--eval',
+      `const cfg = await import(${JSON.stringify(new URL('../lib/config.mjs', import.meta.url).pathname)}); if ('MODEL_PREFERENCES' in cfg) process.exit(3);`
+    ], { env: { ...process.env, AURIGA_CONFIG: p }, encoding: 'utf8' });
+    assert.equal(result.status, 0, `should load cleanly: ${result.stderr}`);
+    assert.ok(result.stderr.includes('MODEL_PREFERENCES is deprecated'), `expected deprecation warning in stderr: ${result.stderr}`);
   } finally {
     fs.unlinkSync(p);
   }

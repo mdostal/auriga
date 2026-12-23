@@ -331,7 +331,7 @@ test('PANT-2326: a complex issue sends complexity=complex + work_class=build and
   await cycle({ backlog, spawn, cfg: optsCfg, log, sleep: NOOP_SLEEP, readLaneState: laneUp, now: NOW });
 
   assert.equal(calls.selectRoute.length, 1);
-  assert.deepEqual(calls.selectRoute[0].opts, { workClass: 'build', complexity: 'complex' });
+  assert.deepEqual(calls.selectRoute[0].opts, { workClass: 'build', complexity: 'complex', agent: 'auriga-dev', pass: 'build' });
   assert.deepEqual(calls.assign[0].args, [issue.identifier, agent, { model: FABLE }]);
   const [ov] = log.byEvent('model_override');
   assert.equal(ov.model, FABLE);
@@ -346,7 +346,7 @@ test('PANT-2326: an ordinary issue sends complexity=standard and dispatches Heim
 
   await cycle({ backlog, spawn, cfg: fixtureCfg, log, sleep: NOOP_SLEEP, readLaneState: laneUp, now: NOW });
 
-  assert.deepEqual(calls.selectRoute[0].opts, { workClass: 'build', complexity: 'standard' });
+  assert.deepEqual(calls.selectRoute[0].opts, { workClass: 'build', complexity: 'standard', agent: 'auriga-dev', pass: 'build' });
   assert.deepEqual(calls.assign[0].args, [issue.identifier, agent, { model: OPUS }]);
 });
 

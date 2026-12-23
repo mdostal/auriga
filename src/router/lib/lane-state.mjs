@@ -218,28 +218,39 @@ export function withObservedLaneLimits(cfg, limits) {
 
 
 // ---- Heimdall decision ids across --once cycles (PANT-1445) ------------------
-// selectRoute() at dispatch (cycle N) stores Heimdall's decision_id; the outcome
+// selectRoute() at dispatch (cycle N) stores Heimdall's decision; the outcome
 // is reported cycles later. The live router is a fresh `--once` process every
 // cycle, so an in-memory store lost every id and no outcome ever reached
 // Heimdall. This Map keeps them in a file next to the lane-state cache. Entries
 // older than maxAgeMs are dropped on load. A write failure is logged, never fatal.
-export function defaultDecisionsFile(env = process.env) {
-  if (env.AURIGA_DECISIONS_FILE) return env.AURIGA_DECISIONS_FILE;
-  return path.join(path.dirname(defaultLaneStateFile(env)), 'heimdall-decisions.json');
+// PANT-2966: keys are `identifier#pass` (route-outcomes.mjs) and values are
+// records ({ decision_id, chosen_lane, dispatched_lane, agent, pass, at }). A
+// file written before that (identifier -> { decision_id, at }) still loads; the
+// adapter reads such a key as a build decision.
+export function defaultDecisionsFile(env = process.env, tenantId = null) {
+  if (env.AURIGA_DECISIONS_FILE && !tenantId) return env.AURIGA_DECISIONS_FILE;
+  const dir = env.AURIGA_DECISIONS_FILE
+    ? path.dirname(env.AURIGA_DECISIONS_FILE)
+    : path.dirname(defaultLaneStateFile(env));
+  // One file per tenant (multi-tenant mode): tenants' identifiers can collide.
+  if (tenantId) return path.join(dir, `heimdall-decisions.${String(tenantId).replace(/[^A-Za-z0-9_-]/g, '_')}.json`);
+  return path.join(dir, 'heimdall-decisions.json');
 }
 
 export function createDecisionStore(file = defaultDecisionsFile(), { now = () => Date.now(), maxAgeMs = 14 * 24 * 3600 * 1000 } = {}) {
-  const at = new Map();
   class DecisionStore extends Map {
-    set(key, value) { super.set(key, value); at.set(key, now()); save(this); return this; }
-    delete(key) { const had = super.delete(key); at.delete(key); if (had) save(this); return had; }
+    set(key, value) {
+      const record = typeof value === 'string' ? { decision_id: value } : { ...value };
+      if (!Number.isFinite(record.at)) record.at = now();
+      super.set(key, record); save(this); return this;
+    }
+    delete(key) { const had = super.delete(key); if (had) save(this); return had; }
   }
   const store = new DecisionStore();
   const save = (m) => {
     try {
-      const entries = Object.fromEntries([...Map.prototype.entries.call(m)].map(([k, v]) => [k, { decision_id: v, at: at.get(k) ?? now() }]));
       const tmp = `${file}.${process.pid}.tmp`;
-      fs.writeFileSync(tmp, JSON.stringify(entries));
+      fs.writeFileSync(tmp, JSON.stringify(Object.fromEntries(Map.prototype.entries.call(m))));
       fs.renameSync(tmp, file);
     } catch (e) {
       process.stderr.write(`[auriga] could not keep Heimdall decision ids at ${file}: ${e.message}\n`);
@@ -249,8 +260,7 @@ export function createDecisionStore(file = defaultDecisionsFile(), { now = () =>
     const raw = JSON.parse(fs.readFileSync(file, 'utf8'));
     for (const [k, v] of Object.entries(raw || {})) {
       if (!v || typeof v.decision_id !== 'string' || !(now() - Number(v.at) < maxAgeMs)) continue;
-      Map.prototype.set.call(store, k, v.decision_id);
-      at.set(k, Number(v.at));
+      Map.prototype.set.call(store, k, { ...v, at: Number(v.at) });
     }
   } catch { /* no file yet, or unreadable: start empty */ }
   return store;

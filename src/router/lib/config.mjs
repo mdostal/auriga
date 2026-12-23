@@ -24,7 +24,7 @@ import {
   RUNTIME_CAP, PROJECT_LANE, PROJECT_ROUTE, DEFAULT_LANE, HIVE_LANE,
   RUNTIME_CAPABILITIES, REVIEW_LANE, FORMER_REVIEW_AGENT_IDS,
 } from './config-substrate.mjs';
-import { loadExternalConfig } from './config-loader.mjs';
+import { loadExternalConfig, warnDeprecatedConfigKeys } from './config-loader.mjs';
 import { parsePriorityConfig } from './priority-order.mjs';
 const _ext = loadExternalConfig();
 export const AGENT_LANES = _ext.AGENT_LANES ?? {};
@@ -34,23 +34,10 @@ export {
   RUNTIME_CAPABILITIES, REVIEW_LANE, FORMER_REVIEW_AGENT_IDS,
 };
 
-// Task type -> preferred model name (PAN-7938: model selection routing).
-export const MODEL_PREFERENCES = {
-  'code-generation': 'codex',
-  reasoning: 'claude-opus',
-  'long-context': 'gemini-2.0',
-  vision: 'claude-opus',
-  'fast-response': 'claude-sonnet',
-  default: 'claude-sonnet',
-};
-
-// Model name -> ordered fallback list when the preferred model's health check fails (PAN-7938).
-export const MODEL_FALLBACK_CHAINS = {
-  codex: ['claude-sonnet', 'gemini-2.0', 'claude-opus'],
-  'claude-opus': ['claude-sonnet', 'gemini-2.0', 'codex'],
-  'gemini-2.0': ['claude-sonnet', 'codex', 'claude-opus'],
-  'claude-sonnet': ['gemini-2.0', 'codex', 'claude-opus'],
-};
+// PANT-2964: MODEL_PREFERENCES / MODEL_FALLBACK_CHAINS (PAN-7938) were retired.
+// Work-type -> model tier choice belongs to Heimdall's routing policy
+// (heimdall#132); an AURIGA_CONFIG that still sets them gets a warning, not a failure.
+warnDeprecatedConfigKeys(_ext);
 
 // Known human names for the `waiting_on: <human>` priority-1 dispatch filter
 // (see isHumanTodo in lib/core.mjs). Matched case-insensitively, substring OK

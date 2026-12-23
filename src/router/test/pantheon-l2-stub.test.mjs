@@ -619,7 +619,7 @@ test('reportRouteOutcome() POSTs to /api/route/:decisionId/outcome after a succe
   const outcomeCalls = calls.filter((c) => c.url.includes('/api/route/dec-42/outcome'));
   assert.equal(outcomeCalls.length, 1);
   assert.equal(outcomeCalls[0].method, 'POST');
-  assert.deepEqual(outcomeCalls[0].body, { outcome: 'success' });
+  assert.deepEqual(outcomeCalls[0].body, { outcome: 'success', dispatched_lane: 'build', agent: null, pass: 'build', metadata: { dispatched_lane: 'build', agent: null, pass: 'build' } });
 });
 
 test('reportRouteOutcome() returns null without making a request when no prior selectRoute() was called', async (t) => {

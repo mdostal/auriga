@@ -94,6 +94,12 @@ dispatches hive-authored stories to lanes running
 — produces the stories Auriga routes), **Heimdall** (lane gateway / token routing), **Hellsing**
 (zombie/worker reaping), **Consus** (ideation → sign-off), and **Argus** (observability).
 
+Model and tier choice is Heimdall's, not Auriga's. Auriga picks the lane and agent; which model or
+tier runs a given work type comes from Heimdall's routing policy through the route verdict
+([heimdall#132](https://github.com/mdostal/heimdall/issues/132)). Auriga's own work-type → model
+table (`MODEL_PREFERENCES` / `MODEL_FALLBACK_CHAINS`, PAN-7938) was dead code and was removed in
+PANT-2964; an `AURIGA_CONFIG` that still sets those keys logs a deprecation warning and is otherwise ignored.
+
 ## Toggle / A-B / metrics
 
 Pantheon's platform-wide model is **swappable at every layer, measured at every step** — pick your

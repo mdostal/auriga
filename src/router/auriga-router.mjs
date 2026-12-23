@@ -34,7 +34,7 @@
 
 import fs from 'node:fs';
 import {
-  createDecisionStore, createObservedLimitStore, defaultLaneStateFile, laneStateAgeS, loadAgentLanesFile, observedLaneLimits, readLaneState,
+  createDecisionStore, createObservedLimitStore, defaultDecisionsFile, defaultLaneStateFile, laneStateAgeS, loadAgentLanesFile, observedLaneLimits, readLaneState,
   withAgentRoster, withLaneState, withObservedLaneLimits,
 } from './lib/lane-state.mjs';
 import { createRuntimeHealthStore, laneFailureHolds, recordRuns, runtimeHealthOptions, runtimeHolds, withLaneFailureHolds, withRuntimeHolds } from './lib/runtime-health.mjs';
@@ -44,6 +44,7 @@ import { ISSUE_STATUS, ISSUE_STATUS_ALT_SPELLINGS, isTerminalIssueStatus, isPlai
 import { createPantheonV2L2BacklogAdapter, createPantheonV2L2SpawnAdapter } from './lib/adapters/pantheon-v2-l2/index.mjs';
 import { assignmentMetadata } from './lib/fingerprint.mjs';
 import { dispatchEligible, isRateLimitError } from './lib/dispatch-guards.mjs';
+import { failedRunOutcomes } from './lib/route-outcomes.mjs';
 import { holdMetadata, issueComplexity, modelOverrideConfig, planDispatchFromRoute, routeWorkClass } from './lib/model-override.mjs';
 import { buildDecision, capsSnapshot, createSkipLimiter, laneReason } from './lib/decisions.mjs';
 import { readDiskBackoff } from './lib/disk-backoff.mjs';
@@ -231,14 +232,46 @@ function tenantAdapterFingerprint(tenantCfg) {
   ]);
 }
 
-function getTenantAdapters(cache, tenantId, tenantCfg, build = buildAdaptersForTenant) {
+// PANT-2966: makeDecisions(tenantId) builds a tenant's store the first time it
+// is seen; mainMultiTenant() passes the file-backed one so pending outcomes also
+// survive a process restart. Without it (tests, embedders) the store is in memory.
+function getTenantAdapters(cache, tenantId, tenantCfg, build = buildAdaptersForTenant, { makeDecisions = () => new Map() } = {}) {
   const fingerprint = tenantAdapterFingerprint(tenantCfg);
   const cached = cache.get(tenantId);
   if (cached && cached.fingerprint === fingerprint) return cached.adapters;
-  const decisions = cached ? cached.decisions : new Map();
+  const decisions = cached ? cached.decisions : makeDecisions(tenantId);
   const adapters = build(tenantId, tenantCfg, { decisions });
   cache.set(tenantId, { fingerprint, decisions, adapters });
   return adapters;
+}
+
+function tenantDecisionStore(tenantId) {
+  return createDecisionStore(defaultDecisionsFile(process.env, tenantId));
+}
+
+// PANT-2966: report a Heimdall route outcome for `identifier` (every pending
+// pass, or opts.pass's / opts.agent's only). Best-effort: a failure is logged,
+// never thrown. The adapter no-ops when no decision is pending.
+function reportOutcome({ spawn, log: logFn }, identifier, outcome, metadata, opts) {
+  if (typeof spawn.reportRouteOutcome !== 'function') return;
+  try { spawn.reportRouteOutcome(identifier, outcome, metadata, opts); }
+  catch (e) { logFn('route_outcome_error', { identifier, outcome, error: e.message }); }
+}
+
+// PANT-2966: a pending decision whose newest run (by the agent it went to) failed
+// is reported as a `failure` of that decision's pass. A provider-limit failure
+// was already reported (with its error, so Heimdall can read the reset) by the
+// observed-limit pass, which consumed the decision.
+function reportFailedRuns({ spawn, cfg: cfgImpl, log: logFn, now }, runLists) {
+  if (typeof spawn.pendingRouteOutcomes !== 'function') return;
+  let pending = [];
+  try { pending = spawn.pendingRouteOutcomes() || []; } catch (e) { logFn('route_outcome_error', { error: e.message }); return; }
+  for (const f of failedRunOutcomes(pending, runLists, cfgImpl, now)) {
+    logFn('route_outcome', { identifier: f.identifier, outcome: 'failure', pass: f.pass, agent: f.agent, run_id: f.runId });
+    reportOutcome({ spawn, log: logFn }, f.identifier, 'failure', {
+      error: f.error ? { message: String(f.error).slice(0, 500) } : null, run_id: f.runId, source: 'auriga-run-failed',
+    }, { pass: f.pass, agent: f.agent });
+  }
 }
 
 // s14: wraps the module-level log() with a fixed tenant_id, so per-tenant
@@ -296,6 +329,7 @@ function commitDispatch(dc, { identifier, agent, runtime, pass, action, issue, r
           const route = dc.spawn.selectRoute(identifier, kind, executedLane, {
             workClass: routeWorkClass(pass, agent, planningAgentFor(dc.cfg, routeIssue)),
             complexity: issueComplexity(routeIssue),
+            agent, pass: kind,
           });
           const suggestedLane = route?.chosen_lane || route?.lane_id;
           if (suggestedLane && suggestedLane !== executedLane && route?.verdict !== 'queue') {
@@ -325,6 +359,13 @@ function commitDispatch(dc, { identifier, agent, runtime, pass, action, issue, r
     }
   } catch (error) {
     if (runtime && isRateLimitError(error)) dc.blockedRuntimes.add(runtime);
+    // PANT-2966: an assign refused on a rate limit or credit error is the
+    // decision's outcome; the work never started.
+    if (action === 'assign' && isRateLimitError(error)) {
+      reportOutcome(dc, identifier, 'credit_exhausted', {
+        error: { message: String(error.message || '').slice(0, 500) }, source: 'auriga-dispatch-error',
+      }, { pass: pass === 'review' ? 'review' : 'build', agent });
+    }
     emit(error);
     return { ok: false, error };
   }
@@ -886,12 +927,11 @@ async function runCycle(opts, state) {
           lane: l.laneId, identifier: l.identifier, agent_id: l.agentId,
           until: new Date(l.untilMs).toISOString(), error: l.error,
         });
-        if (dryRun || typeof spawn.reportRouteOutcome !== 'function') continue;
-        try {
-          spawn.reportRouteOutcome(l.identifier, 'failure', {
-            error: { message: l.error }, executed_lane: l.laneId, source: 'auriga-observed-run-failure',
-          });
-        } catch (e) { logImpl('route_outcome_error', { identifier: l.identifier, error: e.message }); }
+        if (dryRun) continue;
+        const limitAgent = Object.entries(cfgImpl.AGENTS).find(([, a]) => a?.id && a.id === l.agentId)?.[0];
+        reportOutcome({ spawn, log: logImpl }, l.identifier, 'failure', {
+          error: { message: l.error }, executed_lane: l.laneId, source: 'auriga-observed-run-failure',
+        }, limitAgent ? { agent: limitAgent } : undefined);
       }
     }
   }
@@ -945,6 +985,7 @@ async function runCycle(opts, state) {
     } catch (e) { logImpl('runtime_health_error', { error: e.message }); }
   };
   applyRuntimeHealth([...Object.entries(runsByIssue), ...Object.entries(todoRunsByIssue)]);
+  if (!dryRun) reportFailedRuns({ spawn, cfg: cfgImpl, log: logImpl, now }, [...Object.entries(runsByIssue), ...Object.entries(todoRunsByIssue)]);
   const inflight = coreImpl.addCounts(runningInflight, queuedHeld);
   const runtimeInflight = coreImpl.computeRuntimeInflight(inflight, cfgImpl.AGENTS);
   // Observability only (NOT capacity): the raw assigned-todo backlog. If this climbs
@@ -1110,9 +1151,8 @@ async function runCycle(opts, state) {
       if (!dryRun) {
         try { backlog.setIssueStatus(vd.identifier, ISSUE_STATUS.DONE); }
         catch (e) { logImpl('advance_error', { identifier: vd.identifier, to: ISSUE_STATUS.DONE, error: e.message }); }
-        if (typeof spawn.reportRouteOutcome === 'function') {
-          try { spawn.reportRouteOutcome(vd.identifier, 'success'); } catch (e) { logImpl('route_outcome_error', { identifier: vd.identifier, error: e.message }); }
-        }
+        // Every pending pass (build and review) succeeded: the PR merged.
+        reportOutcome({ spawn, log: logImpl }, vd.identifier, 'success');
       }
     }
     for (const vd of verifiedDone) verifiedThisCycle.add(vd.identifier);
@@ -1363,6 +1403,7 @@ async function runCycle(opts, state) {
   const inReviewRuns = {};
   for (const i of inReview) inReviewRuns[i.identifier] = backlog.getIssueRuns(i.identifier);
   applyRuntimeHealth(Object.entries(inReviewRuns)); // PANT-1397: reviewers' runs count too
+  if (!dryRun) reportFailedRuns(dc, Object.entries(inReviewRuns));
 
   // inReview is already PROJECT_IDS-scoped at its own definition above (2026-09-13
   // fix — a firefly-events instance was confirmed live trying to dispatch review
@@ -1404,6 +1445,7 @@ async function runCycle(opts, state) {
         parkForHuman(dc, r.identifier, {
           blockedReason: 'review-give-up-max-attempts', comment: reviewGiveUpComment(cfgImpl, r.diagnosis), errorEvent: 'review_give_up_error',
         });
+        reportOutcome(dc, r.identifier, 'timeout', { source: 'auriga-review-give-up' }, { pass: 'review' });
       }
       continue;
     }
@@ -1493,6 +1535,7 @@ async function runCycle(opts, state) {
           parkForHuman(dc, z.identifier, {
             blockedReason: 'zombie-give-up-max-attempts', comment: zombieGiveUpComment(cfgImpl), errorEvent: 'zombie_give_up_error',
           });
+          reportOutcome(dc, z.identifier, 'timeout', { source: 'auriga-zombie-give-up', attempts: cfgImpl.CAPS.zombieMaxAttempts }, { pass: 'build' });
         }
         continue;
       }
@@ -1894,7 +1937,7 @@ async function mainMultiTenant() {
         if (totalAssigned >= MAX_ASSIGN) break;
         const remaining = MAX_ASSIGN === Infinity ? Infinity : Math.max(0, MAX_ASSIGN - totalAssigned);
         try {
-          const { backlog, spawn } = getTenantAdapters(tenantAdapters, tenantId, tenantCfg);
+          const { backlog, spawn } = getTenantAdapters(tenantAdapters, tenantId, tenantCfg, buildAdaptersForTenant, { makeDecisions: tenantDecisionStore });
           if (!skipLimiters.has(tenantId)) skipLimiters.set(tenantId, createSkipLimiter());
           if (!priorityShareCounts.has(tenantId)) priorityShareCounts.set(tenantId, {});
           const result = await cycle({
