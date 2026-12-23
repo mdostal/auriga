@@ -325,6 +325,10 @@ RUNTIME_CAP['claude-review'] = 1;</pre>
             <td>Lane used for review squad dispatches.</td>
           </tr>
           <tr>
+            <td class="name">REVIEW_ROUTING_OWNER</td>
+            <td>Who routes in_review tickets and changes-requested hand-backs on this board: <code>auriga</code> (default) or <code>autopilot</code>. With <code>autopilot</code>, Auriga dispatches no reviews and skips todo tickets carrying the <code>autopilot_routed</code> metadata marker; the pantheon-v2 autopilot sweep owns both. Per board, never inherited by tenant configs.</td>
+          </tr>
+          <tr>
             <td class="name">REVIEW_REPO_OWNER</td>
             <td>GitHub org/user to search for PRs linked to in_review issues.</td>
           </tr>

@@ -28,6 +28,14 @@ import { loadExternalConfig, warnDeprecatedConfigKeys } from './config-loader.mj
 import { parsePriorityConfig } from './priority-order.mjs';
 const _ext = loadExternalConfig();
 export const AGENT_LANES = _ext.AGENT_LANES ?? {};
+// PANT-3357: who routes in_review tickets and changes-requested hand-backs on
+// this board. 'auriga' (default): the review pass below. 'autopilot': the
+// pantheon-v2 autopilot sweep (tools/autopilot) does it, with its sticky
+// reviewer/builder waits and gate capacity, so the review pass dispatches
+// nothing and the build pass leaves alone every todo the sweep marked with
+// AUTOPILOT_ROUTED_KEY. Both routing the same board gave PANT-2847 two
+// reviewer runs a second apart and sent its hand-back past its sticky builder.
+export const REVIEW_ROUTING_OWNER = _ext.REVIEW_ROUTING_OWNER ?? 'auriga';
 export {
   AGENTS, PROJECT_NAMES, PROJECT_IDS,
   RUNTIME_CAP, PROJECT_LANE, PROJECT_ROUTE, DEFAULT_LANE, HIVE_LANE,
