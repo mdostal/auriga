@@ -53,6 +53,10 @@ export async function loadTenantConfigs({ pantheonApiBaseUrl, baseCfg, fetchImpl
         FORMER_REVIEW_AGENT_IDS: c.FORMER_REVIEW_AGENT_IDS ?? baseCfg.FORMER_REVIEW_AGENT_IDS,
         PROJECT_LANE: c.PROJECT_LANE ?? baseCfg.PROJECT_LANE,
         PROJECT_ROUTE: c.PROJECT_ROUTE ?? baseCfg.PROJECT_ROUTE,
+        // PANT-3357: per board, never inherited. The base config's board may hand its
+        // review routing to the autopilot sweep; a tenant board the sweep does not run
+        // on would then get no reviews at all.
+        REVIEW_ROUTING_OWNER: c.REVIEW_ROUTING_OWNER ?? 'auriga',
       },
     };
   });

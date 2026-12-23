@@ -482,6 +482,22 @@ export function assignmentDecision(issue, targetAgent, cfg, opts = {}) {
   return { action: 'assign', reason: 'changed-router-assignment', currentAgent };
 }
 
+// PANT-3357: the metadata key the autopilot sweep writes on every ticket it
+// sends to review or hands back (value: the board prefix). Only read when
+// cfg.REVIEW_ROUTING_OWNER is 'autopilot'.
+export const AUTOPILOT_ROUTED_KEY = 'autopilot_routed';
+
+export function reviewRoutedByAutopilot(cfg) {
+  return (cfg && cfg.REVIEW_ROUTING_OWNER) === 'autopilot';
+}
+
+// The sweep owns this ticket's review and hand-back routing.
+export function isAutopilotRouted(issue, cfg) {
+  if (!reviewRoutedByAutopilot(cfg)) return false;
+  const v = issue && issue.metadata && issue.metadata[AUTOPILOT_ROUTED_KEY];
+  return v !== undefined && v !== null && String(v).trim() !== '';
+}
+
 export function selectAssignments(issues, cfg, inflight, opts = {}) {
   const blockedRuntimes = opts.blockedRuntimes || new Set();
   const maxTotal = opts.maxTotal ?? cfg.CAPS.perCycleTotal;
@@ -518,6 +534,13 @@ export function selectAssignments(issues, cfg, inflight, opts = {}) {
       const reason = smokeScratchReason(i);
       if (reason) candidateSkips.push({ identifier: i.identifier, issueId: i.id, reason });
       return !reason;
+    })
+    .filter((i) => {
+      // PANT-3357: a hand-back the sweep holds for its sticky builder stays unassigned
+      // while it waits; routing it here bypassed that wait (PANT-2847 -> auriga-build-codex).
+      if (!isAutopilotRouted(i, cfg)) return true;
+      candidateSkips.push({ identifier: i.identifier, issueId: i.id, reason: 'autopilot-routed' });
+      return false;
     })
     .filter((i) => !isHumanTodo(i, cfg))
     .filter((i) => !isAgentParked(i))
@@ -951,6 +974,9 @@ export function selectReviewDispatch(inReviewIssues, runsByIssue, cfg, reviewInf
   const staleMs = (cfg.CAPS && cfg.CAPS.zombieStaleMs) ?? Infinity;
   const lane = cfg.REVIEW_LANE || [];
   if (!lane.length) return [];
+  // PANT-3357: the autopilot sweep routes this board's reviews; a second dispatcher
+  // reading the same snapshot put two reviewers on PANT-2847 one second apart.
+  if (reviewRoutedByAutopilot(cfg)) return [];
   const reviewAgentIds = new Set(lane.map((n) => cfg.AGENTS[n] && cfg.AGENTS[n].id).filter(Boolean));
   const idToName = {};
   for (const n of lane) { const a = cfg.AGENTS[n]; if (a) idToName[a.id] = n; }
