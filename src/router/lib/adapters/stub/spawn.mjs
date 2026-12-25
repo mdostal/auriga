@@ -60,6 +60,10 @@ export function createStubSpawnAdapter() {
       record('rerunIssue', { id });
     },
 
+    rescueRun(id, runId, opts = {}) {
+      record('rescueRun', { id, runId, branch: opts.branch ?? null });
+    },
+
     unassignIssue(id) {
       record('unassignIssue', { id });
     },
