@@ -1236,6 +1236,13 @@ async function runCycle(opts, state) {
   // existing PR, caps per cycle (cfgImpl.CAPS.perCycleCascade), and records each handled
   // identifier in `cascaded` so selectAssignments below does not double-dispatch it.
   const cascaded = new Set();
+  // PANT-3987: per-project in-flight counts (cycle-start snapshot) and this
+  // cycle's dispatches per project, shared by cascade and selectAssignments.
+  const projectInflight = coreImpl.computeProjectInflight ? coreImpl.computeProjectInflight(issues) : {};
+  const projectCycleAssigns = {};
+  const countProjectDispatch = (projectId) => {
+    if (projectId) projectCycleAssigns[projectId] = (projectCycleAssigns[projectId] || 0) + 1;
+  };
   // Accumulate per-runtime assignments across cascade AND zombie loops so the
   // per-runtime cap is enforced within each loop and across both sequentially.
   // selectAssignments derives its own runtimeInflight from inflight, so it is
@@ -1313,6 +1320,15 @@ async function runCycle(opts, state) {
     for (const c of cascades) {
       const issueObj = issues.find((i) => i.id === c.issueId) || { identifier: c.identifier };
       if (blockedByDisk(c.identifier, 'cascade')) continue;
+      // PANT-3987: a project at its in-flight limit gets no cascade dispatch either.
+      const wipSkip = coreImpl.projectWipReason
+        ? coreImpl.projectWipReason(c.projectId, cfgImpl, projectInflight, projectCycleAssigns)
+        : null;
+      if (wipSkip) {
+        logImpl('cascade_skip', { identifier: c.identifier, reason: wipSkip, projectId: c.projectId });
+        skipDecision(dc, { identifier: c.identifier, pass: 'cascade', reason: wipSkip });
+        continue;
+      }
       const pre = dispatchEligible(issueObj, 'cascade', guardCtx({ passCount: cascadeFired, passCap: cfgImpl.CAPS.perCycleCascade }));
       if (pre.stop) { skipDecision(dc, { identifier: c.identifier, pass: 'cascade', reason: pre.reason }); break; }
       if (!pre.ok) {
@@ -1391,7 +1407,7 @@ async function runCycle(opts, state) {
         : { reason: 'existing_assignee' };
       if (dryRun) {
         recordDecision(dc, { identifier: c.identifier, pass: 'cascade', action: agent ? 'assign' : 'rerun', agent: target, runtime: targetRt, ...decision });
-        cascadeFired++; cascaded.add(c.identifier); continue;
+        cascadeFired++; cascaded.add(c.identifier); countProjectDispatch(c.projectId); continue;
       }
       if (agent) {
         const res = commitDispatch(dc, { identifier: c.identifier, agent, runtime: targetRt, pass: 'cascade', action: 'assign', issue: issueObj, countDispatch: false, decision });
@@ -1404,6 +1420,7 @@ async function runCycle(opts, state) {
       // only the rerun, an actual dispatch (PANT-677).
       cascadeFired++;
       cascaded.add(c.identifier);
+      countProjectDispatch(c.projectId);
       const res = commitDispatch(dc, { identifier: c.identifier, agent: target, runtime: targetRt, pass: 'cascade', action: 'rerun', reserve: agent ? 'none' : 'slot', decision: agent ? null : decision });
       if (!res.ok) { logImpl('cascade_error', { identifier: c.identifier, error: res.error.message }); continue; }
       logImpl('cascade_enqueued', { identifier: c.identifier, agent: agent || issueObj.assignee_id });
@@ -1683,6 +1700,8 @@ async function runCycle(opts, state) {
     childBoards,
     priorAgentCycleAssigns,
     priorityShareCounts: opts.priorityShareCounts,
+    projectInflight,
+    priorProjectCycleAssigns: projectCycleAssigns,
     now,
   });
 

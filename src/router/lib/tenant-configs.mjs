@@ -6,7 +6,7 @@
 // Merge semantics mirror config-substrate.mjs's own existing
 // `_ext.<KEY> ?? default` pattern exactly -- a tenant's fetched config only
 // ever overrides the substrate keys it actually returns (PROJECT_IDS/AGENTS/
-// HIVE_LANE/DEFAULT_LANE/REVIEW_LANE); every other key (CAPS,
+// HIVE_LANE/DEFAULT_LANE/REVIEW_LANE/PROJECT_WIP_LIMIT); every other key (CAPS,
 // HUMAN_NAMES, REVIEW_SQUAD_RULES, ...) is real, shared
 // GLOBAL policy and is never tenant-specific -- taken from the base `cfg`
 // module unchanged, not duplicated per tenant.
@@ -53,6 +53,10 @@ export async function loadTenantConfigs({ pantheonApiBaseUrl, baseCfg, fetchImpl
         FORMER_REVIEW_AGENT_IDS: c.FORMER_REVIEW_AGENT_IDS ?? baseCfg.FORMER_REVIEW_AGENT_IDS,
         PROJECT_LANE: c.PROJECT_LANE ?? baseCfg.PROJECT_LANE,
         PROJECT_ROUTE: c.PROJECT_ROUTE ?? baseCfg.PROJECT_ROUTE,
+        // PANT-3987: per-project in-flight limit, keyed by this tenant's project
+        // ids (pantheon-v2 serves it from each mapped repo's `intake.wip_limit`).
+        // Absent -> the base map, whose entries only match the base board's ids.
+        PROJECT_WIP_LIMIT: c.PROJECT_WIP_LIMIT ?? baseCfg.PROJECT_WIP_LIMIT,
         // PANT-3357: per board, never inherited. The base config's board may hand its
         // review routing to the autopilot sweep; a tenant board the sweep does not run
         // on would then get no reviews at all.
