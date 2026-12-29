@@ -69,8 +69,10 @@ flowchart TB
    logs and sleeps.
 
 **Per-project in-flight cap** (`PROJECT_WIP_LIMIT`, `lib/project-wip.mjs`): a project with a
-limit gets no new dispatch (planned stories, seeds or cascades) while its in_progress +
-in_review count, plus this cycle's dispatches, is at the limit; skips log reason
+limit gets no new dispatch (planned stories, seeds or cascades) once it reaches its limit.
+Count in_progress, in_review and agent-assigned todo tickets, including queued work
+and new assignments in this cycle. Reassigning a ticket reuses its slot. Exclude
+parents waiting on open children, parked todos and member-assigned todos. Skips log reason
 `project_wip_limit`. No entry means unlimited (the default), `0` means nothing new. Set it with
 `wip_limit` per project in `src/router/projects.json`, in `AURIGA_CONFIG`, or per tenant in the
 `/api/tenants/auriga-configs` response (pantheon-v2 fills it from each repo's

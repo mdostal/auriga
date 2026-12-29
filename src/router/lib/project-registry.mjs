@@ -165,7 +165,7 @@ export function deriveProjectRoute(data) {
  * Project UUID -> per-project in-flight limit (PANT-3987), over every
  * registered project whose entry carries a `wip_limit` that is a finite
  * number >= 0. A project without one is absent here, i.e. unlimited (see
- * lib/project-wip.mjs). In flight = in_progress + in_review in that project.
+ * lib/project-wip.mjs). In flight = in_progress + in_review + agent-assigned todo in that project.
  * @param {{ projects?: object[] }} data
  * @returns {Record<string, number>}
  */
