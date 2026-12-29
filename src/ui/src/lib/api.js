@@ -27,10 +27,13 @@ export function useApi(url) {
   useEffect(() => {
     if (!url) return undefined
     if (nonce === 0 && preloaded(url)) {
+      // Intentional: navigating to a url the server inlined shows that data at once.
+      // oxlint-disable-next-line react/set-state-in-effect
       setState(preloaded(url))
       return undefined
     }
     let cancelled = false
+    // Intentional: a new url or reload() resets to the loading state before the fetch.
     setState({ data: null, error: null, notFound: false, loading: true })
     fetch(url)
       .then(async (res) => {
