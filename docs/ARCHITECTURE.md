@@ -63,9 +63,21 @@ flowchart TB
 5. **Filter + route** — remaining unassigned todos are filtered (smoke/scratch, `human-todo`,
    project scope; smoke/scratch needs an explicit marker — a `smoke`/`scratch` label or a
    `[smoke]`/`[scratch]`/`SMOKE:`/`SCRATCH:` title prefix — and each drop logs `candidate_skip`), classified (`isHiveStory`), capacity-gated (`RUNTIME_CAP`, per-agent
-   `maxInflight`, per-cycle batch caps), and assigned to a lane.
+   `maxInflight`, per-cycle batch caps, and the optional per-project in-flight cap
+   `PROJECT_WIP_LIMIT`), and assigned to a lane.
 6. **Assign + verify** — the router assigns/re-runs and verifies a run actually started, then
    logs and sleeps.
+
+**Per-project in-flight cap** (`PROJECT_WIP_LIMIT`, `lib/project-wip.mjs`): a project with a
+limit gets no new dispatch (planned stories, seeds or cascades) once it reaches its limit.
+Count in_progress, in_review and agent-assigned todo tickets, including queued work
+and new assignments in this cycle. Reassigning a ticket reuses its slot. Exclude
+parents waiting on open children, parked todos and member-assigned todos. Skips log reason
+`project_wip_limit`. No entry means unlimited (the default), `0` means nothing new. Set it with
+`wip_limit` per project in `src/router/projects.json`, in `AURIGA_CONFIG`, or per tenant in the
+`/api/tenants/auriga-configs` response (pantheon-v2 fills it from each repo's
+`intake.wip_limit`). The cap only removes candidates; the load guards and the disk hold run
+after it and still stop dispatch on their own.
 
 All decision logic in `core.mjs` is pure — it takes plain issue/run/PR shapes in and returns
 decisions out, with no network calls, which is what makes it unit-testable against mocked board

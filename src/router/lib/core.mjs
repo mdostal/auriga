@@ -25,6 +25,7 @@ import {
   isSmokeScratch, smokeScratchReason, HUMAN_TODO_LABEL, isHumanTodo, isAgentParked, isStaleRouterPark, isStaleReviewPark, isStalePark, isSeedByLabel, isReviewDispatchSkipped,
 } from './review-eligibility.mjs';
 import { getEligibleAgentsByTreePath } from './tree-aware.mjs';
+import { computeProjectInflight, projectWipReason } from './project-wip.mjs';
 import { parsePriorityConfig, effectivePriority, interleaveByShare, recordShare, shareBand } from './priority-order.mjs';
 import { PLANNING_AGENT, NOT_A_SEED_LABEL, labelNames, planningAgentFor, isExplicitSeed, claimingRunner } from './runner-registry.mjs';
 import {
@@ -48,6 +49,7 @@ export {
   openChildren, isReviewHeld, reviewHeadKey, reviewHoldTag, reviewHoldComment, prUrlsInText, mentionedPrRows,
 };
 export { isPrMerged };
+export { computeProjectInflight, projectWipReason };
 export {
   assignedIdleGiveUp, isDeclinedRun, isFounderClaimed, founderClaimMarkers, runOutputText,
   DECLINE_PARKED_AT_KEY, DECLINE_PARK_REASON, NO_PROGRESS_PARK_REASON,
@@ -508,6 +510,15 @@ export function selectAssignments(issues, cfg, inflight, opts = {}) {
 
   const runtimeInflight = computeRuntimeInflight(inflight, cfg.AGENTS);
   const projected = { perAgent: {}, perRuntime: {}, perAgentCycle: { ...opts.priorAgentCycleAssigns } };
+  // PANT-3987: per-project in-flight cap (lib/project-wip.mjs). perProject starts
+  // from this cycle's earlier dispatches (cascade) so the cap sees them too.
+  const countedIssueIds = opts.countedIssueIds ?? new Set();
+  const projectInflight = opts.projectInflight ?? computeProjectInflight(issues, countedIssueIds);
+  function countProjectDispatch(issue) {
+    if (countedIssueIds.has(issue.id)) return;
+    projected.perProject[issue.project_id] = (projected.perProject[issue.project_id] || 0) + 1;
+  }
+  projected.perProject = { ...opts.priorProjectCycleAssigns };
 
   // issueId -> lowercased status, over the WHOLE scanned board (not just candidates) so the
   // dependency gate can resolve a dep in any state (done/in_progress/todo/...).
@@ -613,6 +624,7 @@ export function selectAssignments(issues, cfg, inflight, opts = {}) {
     if (blockedRuntimes.has(runtime) || (projected.perAgentCycle[agent] || 0) >= maxPerAgent) return false;
     const decision = assignmentDecision(issue, agent, cfg, opts);
     if (decision.action !== 'noop') {
+      countProjectDispatch(issue);
       projected.perAgent[agent] = (projected.perAgent[agent] || 0) + 1;
       projected.perRuntime[runtime] = (projected.perRuntime[runtime] || 0) + 1;
       projected.perAgentCycle[agent] = (projected.perAgentCycle[agent] || 0) + 1;
@@ -644,6 +656,14 @@ export function selectAssignments(issues, cfg, inflight, opts = {}) {
     }
     if (target.kind === 'human') {
       handDownRejected.push({ identifier: issue.identifier, issueId: issue.id, childId: target.childId, reason: target.reason });
+      continue;
+    }
+
+    // PANT-3987: a project at its in-flight limit gets no new dispatch (seeds
+    // included). Logged as a candidate_skip so the hold is never silent.
+    const wipSkip = projectWipReason(issue.project_id, cfg, projectInflight, projected.perProject, countedIssueIds.has(issue.id));
+    if (wipSkip) {
+      candidateSkips.push({ identifier: issue.identifier, issueId: issue.id, reason: wipSkip });
       continue;
     }
 
@@ -690,6 +710,7 @@ export function selectAssignments(issues, cfg, inflight, opts = {}) {
     if (decision.action === 'noop') continue;
 
     // commit projection
+    countProjectDispatch(issue);
     projected.perAgent[agent] = (projected.perAgent[agent] || 0) + 1;
     projected.perRuntime[runtime] = (projected.perRuntime[runtime] || 0) + 1;
     projected.perAgentCycle[agent] = (projected.perAgentCycle[agent] || 0) + 1;

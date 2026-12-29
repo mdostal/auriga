@@ -219,6 +219,11 @@ export const PROJECT_LANE = _ext.PROJECT_LANE ?? registryConfig.PROJECT_LANE;
 // keep today's agent-lane routing via PROJECT_LANE/DEFAULT_LANE above.
 export const PROJECT_ROUTE = _ext.PROJECT_ROUTE ?? registryConfig.PROJECT_ROUTE;
 
+// Project UUID -> per-project in-flight limit (PANT-3987, lib/project-wip.mjs).
+// DERIVED from projects.json's per-project `wip_limit`. A project absent from
+// this map is unlimited (the default). AURIGA_CONFIG may set it whole.
+export const PROJECT_WIP_LIMIT = _ext.PROJECT_WIP_LIMIT ?? registryConfig.PROJECT_WIP_LIMIT ?? {};
+
 // Fallback lane for every other project: spread across the two Codex agents.
 // Applies ONLY to non-hive stories — see HIVE_LANE below for capability-aware override.
 export const DEFAULT_LANE = _ext.DEFAULT_LANE ?? ['auriga-dev', 'heimdall-dev-codex'];

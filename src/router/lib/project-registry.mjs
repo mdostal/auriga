@@ -50,7 +50,7 @@ const REGISTRY_PATH_ENV_VAR = 'AURIGA_PROJECTS_REGISTRY_PATH';
 // missing/malformed-file failure. Matches PROJECT_NAMES/PROJECT_IDS/
 // PROJECT_LANE's real shapes (dict, array, dict) so a caller (core.mjs) never
 // sees `undefined` where it expects one of these three.
-const EMPTY_CONFIG = Object.freeze({ PROJECT_NAMES: {}, PROJECT_IDS: [], PROJECT_LANE: {}, PROJECT_ROUTE: {} });
+const EMPTY_CONFIG = Object.freeze({ PROJECT_NAMES: {}, PROJECT_IDS: [], PROJECT_LANE: {}, PROJECT_ROUTE: {}, PROJECT_WIP_LIMIT: {} });
 
 /**
  * Reads and JSON-parses the registry file. Throws on any failure (file
@@ -162,6 +162,24 @@ export function deriveProjectRoute(data) {
 }
 
 /**
+ * Project UUID -> per-project in-flight limit (PANT-3987), over every
+ * registered project whose entry carries a `wip_limit` that is a finite
+ * number >= 0. A project without one is absent here, i.e. unlimited (see
+ * lib/project-wip.mjs). In flight = in_progress + in_review + agent-assigned todo in that project.
+ * @param {{ projects?: object[] }} data
+ * @returns {Record<string, number>}
+ */
+export function deriveProjectWipLimit(data) {
+  const limits = {};
+  for (const p of (data && data.projects) || []) {
+    if (!p || !p.id || p.wip_limit === null || p.wip_limit === undefined || p.wip_limit === '') continue;
+    const n = Number(p.wip_limit);
+    if (Number.isFinite(n) && n >= 0) limits[p.id] = Math.floor(n);
+  }
+  return limits;
+}
+
+/**
  * All derived shapes at once — the one function config-substrate.mjs
  * needs at import time, wrapping readRegistryFile()'s throw-on-failure with
  * this codebase's own graceful-degrade convention (see this file's header
@@ -170,7 +188,7 @@ export function deriveProjectRoute(data) {
  * PROJECT_LANE) instead of crashing the importing module.
  * @param {(path: string, encoding: string) => string} readFileSync
  * @param {string} [path]
- * @returns {{ PROJECT_NAMES: Record<string,string>, PROJECT_IDS: string[], PROJECT_LANE: Record<string,string[]>, PROJECT_ROUTE: Record<string,{kind: 'child', childId: string}> }}
+ * @returns {{ PROJECT_NAMES: Record<string,string>, PROJECT_IDS: string[], PROJECT_LANE: Record<string,string[]>, PROJECT_ROUTE: Record<string,{kind: 'child', childId: string}>, PROJECT_WIP_LIMIT: Record<string,number> }}
  */
 export function loadRegistryConfig(readFileSync, path = DEFAULT_REGISTRY_PATH) {
   try {
@@ -180,6 +198,7 @@ export function loadRegistryConfig(readFileSync, path = DEFAULT_REGISTRY_PATH) {
       PROJECT_IDS: deriveProjectIds(data),
       PROJECT_LANE: deriveProjectLane(data),
       PROJECT_ROUTE: deriveProjectRoute(data),
+      PROJECT_WIP_LIMIT: deriveProjectWipLimit(data),
     };
   } catch (e) {
     process.stderr.write(
@@ -188,7 +207,7 @@ export function loadRegistryConfig(readFileSync, path = DEFAULT_REGISTRY_PATH) {
       + 'are dispatch-eligible until this is fixed. Never fabricating routing data '
       + 'for a missing/malformed registry file.\n'
     );
-    return { PROJECT_NAMES: { ...EMPTY_CONFIG.PROJECT_NAMES }, PROJECT_IDS: [...EMPTY_CONFIG.PROJECT_IDS], PROJECT_LANE: { ...EMPTY_CONFIG.PROJECT_LANE }, PROJECT_ROUTE: { ...EMPTY_CONFIG.PROJECT_ROUTE } };
+    return { PROJECT_NAMES: { ...EMPTY_CONFIG.PROJECT_NAMES }, PROJECT_IDS: [...EMPTY_CONFIG.PROJECT_IDS], PROJECT_LANE: { ...EMPTY_CONFIG.PROJECT_LANE }, PROJECT_ROUTE: { ...EMPTY_CONFIG.PROJECT_ROUTE }, PROJECT_WIP_LIMIT: { ...EMPTY_CONFIG.PROJECT_WIP_LIMIT } };
   }
 }
 
@@ -199,7 +218,7 @@ export function loadRegistryConfig(readFileSync, path = DEFAULT_REGISTRY_PATH) {
 // want full isolation always inject their own readFileSync double too, and
 // never accidentally exercise the real filesystem.
 /**
- * @returns {{ PROJECT_NAMES: Record<string,string>, PROJECT_IDS: string[], PROJECT_LANE: Record<string,string[]>, PROJECT_ROUTE: Record<string,{kind: 'child', childId: string}> }}
+ * @returns {{ PROJECT_NAMES: Record<string,string>, PROJECT_IDS: string[], PROJECT_LANE: Record<string,string[]>, PROJECT_ROUTE: Record<string,{kind: 'child', childId: string}>, PROJECT_WIP_LIMIT: Record<string,number> }}
  */
 export function loadRealRegistryConfig() {
   const path = process.env[REGISTRY_PATH_ENV_VAR] || DEFAULT_REGISTRY_PATH;
