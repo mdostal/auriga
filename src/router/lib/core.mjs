@@ -512,7 +512,12 @@ export function selectAssignments(issues, cfg, inflight, opts = {}) {
   const projected = { perAgent: {}, perRuntime: {}, perAgentCycle: { ...opts.priorAgentCycleAssigns } };
   // PANT-3987: per-project in-flight cap (lib/project-wip.mjs). perProject starts
   // from this cycle's earlier dispatches (cascade) so the cap sees them too.
-  const projectInflight = opts.projectInflight ?? computeProjectInflight(issues);
+  const countedIssueIds = opts.countedIssueIds ?? new Set();
+  const projectInflight = opts.projectInflight ?? computeProjectInflight(issues, countedIssueIds);
+  function countProjectDispatch(issue) {
+    if (countedIssueIds.has(issue.id)) return;
+    projected.perProject[issue.project_id] = (projected.perProject[issue.project_id] || 0) + 1;
+  }
   projected.perProject = { ...opts.priorProjectCycleAssigns };
 
   // issueId -> lowercased status, over the WHOLE scanned board (not just candidates) so the
@@ -619,7 +624,7 @@ export function selectAssignments(issues, cfg, inflight, opts = {}) {
     if (blockedRuntimes.has(runtime) || (projected.perAgentCycle[agent] || 0) >= maxPerAgent) return false;
     const decision = assignmentDecision(issue, agent, cfg, opts);
     if (decision.action !== 'noop') {
-      projected.perProject[issue.project_id] = (projected.perProject[issue.project_id] || 0) + 1;
+      countProjectDispatch(issue);
       projected.perAgent[agent] = (projected.perAgent[agent] || 0) + 1;
       projected.perRuntime[runtime] = (projected.perRuntime[runtime] || 0) + 1;
       projected.perAgentCycle[agent] = (projected.perAgentCycle[agent] || 0) + 1;
@@ -656,7 +661,7 @@ export function selectAssignments(issues, cfg, inflight, opts = {}) {
 
     // PANT-3987: a project at its in-flight limit gets no new dispatch (seeds
     // included). Logged as a candidate_skip so the hold is never silent.
-    const wipSkip = projectWipReason(issue.project_id, cfg, projectInflight, projected.perProject);
+    const wipSkip = projectWipReason(issue.project_id, cfg, projectInflight, projected.perProject, countedIssueIds.has(issue.id));
     if (wipSkip) {
       candidateSkips.push({ identifier: issue.identifier, issueId: issue.id, reason: wipSkip });
       continue;
@@ -705,7 +710,7 @@ export function selectAssignments(issues, cfg, inflight, opts = {}) {
     if (decision.action === 'noop') continue;
 
     // commit projection
-    projected.perProject[issue.project_id] = (projected.perProject[issue.project_id] || 0) + 1;
+    countProjectDispatch(issue);
     projected.perAgent[agent] = (projected.perAgent[agent] || 0) + 1;
     projected.perRuntime[runtime] = (projected.perRuntime[runtime] || 0) + 1;
     projected.perAgentCycle[agent] = (projected.perAgentCycle[agent] || 0) + 1;
