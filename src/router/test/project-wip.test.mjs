@@ -187,7 +187,7 @@ function makeIssue(overrides = {}) {
     parent_issue_id: 'not-a-seed', metadata: {}, ...overrides,
   };
 }
-function createMockAdapters(boardIssues) {
+function createMockAdapters(boardIssues, runStatus = 'in_progress') {
   const calls = { assign: [] };
   const runs = {};
   const find = (identifier) => boardIssues.find((i) => i.identifier === identifier);
@@ -205,7 +205,7 @@ function createMockAdapters(boardIssues) {
       calls.assign.push({ identifier, agentName });
       const i = find(identifier);
       if (i) i.assignee_id = cfg.AGENTS[agentName]?.id;
-      runs[identifier] = [{ status: 'in_progress', created_at: new Date().toISOString(), dispatched_at: new Date().toISOString() }];
+      runs[identifier] = [{ status: runStatus, created_at: new Date().toISOString(), dispatched_at: new Date().toISOString() }];
     },
     rerunIssue: () => {},
     unassignIssue: (identifier) => { const i = find(identifier); if (i) i.assignee_id = null; },
@@ -243,4 +243,47 @@ test('cycle: the disk hold still wins over an uncapped project', async () => {
     readDiskBackoff: async () => ({ backoff: true, status: 503 }),
   });
   assert.equal(calls.assign.filter((a) => a.identifier === todo.identifier).length, 0);
+});
+
+test('cycle: a queued assignment still occupies its project slot on the next cycle', async () => {
+  const project_id = projectId('Pantheon Core');
+  const board = Array.from({ length: 3 }, () => makeIssue({ project_id }));
+  const { backlog, spawn, calls } = createMockAdapters(board, 'queued');
+  const options = {
+    backlog, spawn, cfg: { ...cfg, PROJECT_WIP_LIMIT: { [project_id]: 1 } },
+    log: createLogSink(), sleep: NOOP_SLEEP,
+    readDiskBackoff: async () => ({ backoff: false, status: 200 }),
+  };
+  await cycle(options);
+  assert.equal(calls.assign.length, 1);
+  const queued = board.find((i) => i.assignee_id);
+  assert.equal(queued.status, 'todo');
+  assert.equal(backlog.getIssueRuns(queued.identifier)[0].status, 'queued');
+  await cycle(options);
+  assert.equal(calls.assign.length, 1, 'no second assignment before the agent starts');
+});
+
+test('selectAssignments: moving a router-owned todo reuses exactly one slot', () => {
+  const moving = story('AURIGA', {
+    assignee_id: 'old', assignee_type: 'agent', priority: 'urgent',
+    metadata: { router_assignment_fingerprint: 'stale' },
+  });
+  const next = story('AURIGA');
+  const issues = [moving, next];
+  const picks = (limit) => select(issues, { ...CFG, PROJECT_WIP_LIMIT: { AURIGA: limit } })
+    .map((p) => p.identifier);
+  assert.deepEqual(picks(0), []);
+  assert.deepEqual(picks(1), [moving.identifier]);
+  assert.deepEqual(picks(2), [moving.identifier, next.identifier]);
+});
+
+test('project slots exclude human, parked and waiting parent todos', () => {
+  const assigned = { assignee_id: 'A', assignee_type: 'agent' };
+  const parent = story('AURIGA', assigned);
+  assert.deepEqual(computeProjectInflight([
+    parent, story('AURIGA', { parent_issue_id: parent.id }),
+    story('AURIGA', { ...assigned, assignee_type: 'member' }),
+    story('AURIGA', { ...assigned, status_name: 'backlog' }),
+    story('HEIMDALL', assigned),
+  ]), { HEIMDALL: 1 });
 });
