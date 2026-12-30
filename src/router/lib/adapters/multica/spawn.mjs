@@ -102,6 +102,16 @@ export function createMulticaSpawnAdapter(cfg = {}) {
     return run(['issue', 'rerun', identifier, '--output', 'json']);
   }
 
+  // WRITE method (PANT-1232): continue the run a provider limit interrupted.
+  // Multica resumes that run's session with a forked transcript and fails the
+  // new task (never starts fresh) when the session is gone. Propagates any CLI
+  // failure to the caller, like rerunIssue.
+  function rescueRun(identifier, runId, opts = {}) {
+    const args = ['issue', 'rerun-task', runId, '--issue', identifier, '--rescue'];
+    if (opts.branch) args.push('--rescue-branch', opts.branch);
+    return run([...args, '--output', 'json']);
+  }
+
   // WRITE method: propagates any CLI failure to the caller (no try/catch) —
   // matches lib/multica.mjs's unassignIssue exactly. Used by the blocked->todo
   // auto-unblock pass so a freshly-unblocked story re-enters build routing as
@@ -179,6 +189,7 @@ export function createMulticaSpawnAdapter(cfg = {}) {
     describeLanes,
     assignIssue,
     rerunIssue,
+    rescueRun,
     unassignIssue,
   });
 }

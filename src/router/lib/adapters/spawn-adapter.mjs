@@ -87,6 +87,11 @@
  * @property {(id: string) => void} rerunIssue
  *   Force-enqueue a run for an issue's CURRENT assignment.
  *
+ * @property {(id: string, runId: string, opts?: {branch?: string}) => void} [rescueRun]
+ *   Optional (PANT-1232). Continue a run a provider limit interrupted from
+ *   its own session; the backend fails it rather than starting fresh. Adapters
+ *   without it get a plain rerunIssue instead.
+ *
  * @property {(id: string) => void} unassignIssue
  *   Clear an issue's assignee (e.g. so a freshly-unblocked story re-enters
  *   the candidate pool as unassigned — see lib/core.mjs's detectUnblocks).
