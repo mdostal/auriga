@@ -46,12 +46,11 @@ export default function DependencyConstellation({ storyId, status, dependsOn }) 
   const centerX = totalWidth / 2
   const centerY = CENTER_Y
 
-  let cursor = (totalWidth - slotsWidth) / 2
-  const positions = slotWidths.map((w) => {
-    const x = cursor + w / 2
-    cursor += w
-    return x
-  })
+  // Slot centres: left padding + the widths of the slots before + half its own.
+  const leftPad = (totalWidth - slotsWidth) / 2
+  const positions = slotWidths.map(
+    (w, i) => leftPad + slotWidths.slice(0, i).reduce((a, b) => a + b, 0) + w / 2,
+  )
 
   const centerColor = STATUS_NODE_COLOR[status] || STATUS_NODE_COLOR.pending
   const depColor = 'var(--ink-2)'
