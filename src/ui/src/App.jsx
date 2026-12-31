@@ -63,12 +63,12 @@ function App() {
             <Mark size={38} />
             <span>
               <span className="block font-display text-[26px] leading-none tracking-tight text-ink-1">Auriga</span>
-              <span className="eyebrow mt-1 block !text-[10.5px] max-sm:hidden">Pantheon · Router &amp; Dispatch</span>
+              <span className="eyebrow mt-1 block !text-xs max-sm:hidden">Pantheon · Router &amp; Dispatch</span>
             </span>
           </Link>
           <div className="flex items-center gap-4">
-            <a className="text-link hidden text-sm sm:inline" href="https://mdostal.github.io/auriga/" target="_blank" rel="noopener noreferrer">Docs</a>
-            <a className="text-link hidden text-sm sm:inline" href="https://github.com/mdostal/auriga" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a className="text-link hidden text-sm sm:inline-flex sm:items-center sm:min-h-6" href="https://mdostal.github.io/auriga/" target="_blank" rel="noopener noreferrer">Docs</a>
+            <a className="text-link hidden text-sm sm:inline-flex sm:items-center sm:min-h-6" href="https://github.com/mdostal/auriga" target="_blank" rel="noopener noreferrer">GitHub</a>
             <ThemeToggle />
           </div>
         </div>
