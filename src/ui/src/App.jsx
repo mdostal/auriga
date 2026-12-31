@@ -92,8 +92,11 @@ function App() {
         <ConnectAgent />
         <p className="text-xs text-ink-2">
           Read-only dashboard over this repo&apos;s <code className="font-mono text-ink-1">.pHive/</code> state ·{' '}
-          <a className="text-link" href="https://mdostal.github.io/auriga/" target="_blank" rel="noopener noreferrer">Docs</a>{' · '}
-          <a className="text-link" href="https://github.com/mdostal/auriga" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <span className="inline-flex items-center gap-2">
+            <a className="text-link" href="https://mdostal.github.io/auriga/" target="_blank" rel="noopener noreferrer">Docs</a>
+            <span aria-hidden="true">·</span>
+            <a className="text-link" href="https://github.com/mdostal/auriga" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </span>
         </p>
       </footer>
     </div>
