@@ -27,6 +27,7 @@ import {
 import { getEligibleAgentsByTreePath } from './tree-aware.mjs';
 import { computeProjectInflight, projectWipReason } from './project-wip.mjs';
 import { parsePriorityConfig, effectivePriority, interleaveByShare, recordShare, shareBand } from './priority-order.mjs';
+import { classifyWork, parseWorkClassRules, parseRouteConfig } from './classify-work.mjs';
 import { PLANNING_AGENT, NOT_A_SEED_LABEL, labelNames, planningAgentFor, isExplicitSeed, claimingRunner } from './runner-registry.mjs';
 import {
   assignedIdleGiveUp, isDeclinedRun, isFounderClaimed, founderClaimMarkers, runOutputText,
@@ -49,6 +50,7 @@ export {
   openChildren, isReviewHeld, reviewHeadKey, reviewHoldTag, reviewHoldComment, prUrlsInText, mentionedPrRows,
 };
 export { isPrMerged };
+export { classifyWork, parseWorkClassRules, parseRouteConfig };
 export { computeProjectInflight, projectWipReason };
 export {
   assignedIdleGiveUp, isDeclinedRun, isFounderClaimed, founderClaimMarkers, runOutputText,
