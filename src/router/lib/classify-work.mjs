@@ -90,7 +90,7 @@ export function parseWorkClassRules(override) {
   if (override !== undefined && override !== null && (typeof override !== 'object' || Array.isArray(override))) {
     throw new Error('WORK_CLASS_RULES must be an object keyed by work class');
   }
-  const merged = { ...DEFAULT_WORK_CLASS_RULES, ...(override || {}) };
+  const merged = { ...DEFAULT_WORK_CLASS_RULES, ...override };
   const rules = {};
   for (const [name, rule] of Object.entries(merged)) {
     if (!CLASS_NAME.test(name)) throw new Error(`WORK_CLASS_RULES: bad class name ${JSON.stringify(name)}`);
