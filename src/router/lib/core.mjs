@@ -29,6 +29,7 @@ import { computeProjectInflight, projectWipReason } from './project-wip.mjs';
 import { parsePriorityConfig, effectivePriority, interleaveByShare, recordShare, shareBand } from './priority-order.mjs';
 import { classifyWork, parseWorkClassRules, parseRouteConfig } from './classify-work.mjs';
 import { laneForAgent, agentsForLane, candidateLanes } from './route-lanes.mjs';
+import { interpretVerdict, routeRequest, advisoryRouteForPlan } from './route-enforcement.mjs';
 import { PLANNING_AGENT, NOT_A_SEED_LABEL, labelNames, planningAgentFor, isExplicitSeed, claimingRunner } from './runner-registry.mjs';
 import {
   assignedIdleGiveUp, isDeclinedRun, isFounderClaimed, founderClaimMarkers, runOutputText,
@@ -53,6 +54,7 @@ export {
 export { isPrMerged };
 export { classifyWork, parseWorkClassRules, parseRouteConfig };
 export { laneForAgent, agentsForLane, candidateLanes };
+export { interpretVerdict, routeRequest, advisoryRouteForPlan };
 export { computeProjectInflight, projectWipReason };
 export {
   assignedIdleGiveUp, isDeclinedRun, isFounderClaimed, founderClaimMarkers, runOutputText,
@@ -553,6 +555,9 @@ export function selectAssignments(issues, cfg, inflight, opts = {}) {
   // router logs a candidate_skip with the reason instead of dropping silently.
   const candidateSkips = [];
   const unavailable = [];
+  // auriga#282: tickets enforced routing turned away (premium_queued,
+  // route_unavailable, route_lane_no_agent), each with the gate's answer.
+  const routeSkips = [];
   const candidates = issues
     .filter((i) => (i.status || '').toLowerCase() === ISSUE_STATUS.TODO)
     .filter(isPlainTodo) // PANT-931: a backlog/blocked column mapped onto todo is parked, not work
@@ -706,8 +711,8 @@ export function selectAssignments(issues, cfg, inflight, opts = {}) {
     }
 
     const trace = {};
-    const agent = chooseAgentForIssue(issue, cfg, inflight, runtimeInflight, projected, blockedRuntimes, maxPerAgent, trace);
-    if (!agent) {
+    const picked = chooseAgentForIssue(issue, cfg, inflight, runtimeInflight, projected, blockedRuntimes, maxPerAgent, trace);
+    if (!picked) {
       if (trace.candidates?.some((c) => laneUnavailable(cfg.AGENTS[c.agent]))) {
         unavailable.push({ identifier: issue.identifier, candidates: trace.candidates });
         continue;
@@ -723,6 +728,53 @@ export function selectAssignments(issues, cfg, inflight, opts = {}) {
       }
       continue;
     }
+    // auriga#282: ROUTE_ENFORCEMENT=enforced. The router injects routeGate,
+    // which classifies the ticket and asks Heimdall (through core-api) with
+    // the lanes of the agents that could take it; the verdict then decides.
+    // No routeGate (off/advisory) leaves today's pick untouched.
+    let agent = picked;
+    let decisionReason = trace.reason;
+    let candidatesOut = trace.candidates;
+    let gate = null;
+    if (typeof opts.routeGate === 'function') {
+      const eligible = (trace.candidates || [])
+        .filter((c) => c.selected || c.skip === 'lower_ranked')
+        .map((c) => c.agent);
+      gate = opts.routeGate(issue, eligible) || {};
+      const verdict = interpretVerdict(gate.route, {
+        pinned: Boolean(gate.classification?.pinned),
+        unavailablePinned: cfg.ROUTE_UNAVAILABLE_PINNED || 'fallback',
+      });
+      gate = { ...gate, verdict: verdict.verdict, action: verdict.action, lane: verdict.lane ?? null };
+      if (verdict.action === 'skip') {
+        // A queued ticket takes no slot: the next candidate gets this agent.
+        routeSkips.push({ identifier: issue.identifier, issueId: issue.id, reason: verdict.reason, candidates: trace.candidates, route: gate });
+        continue;
+      }
+      if (verdict.action === 'restrict') {
+        const pool = agentsForLane(verdict.lane, eligible, cfg);
+        if (!pool.length) {
+          routeSkips.push({ identifier: issue.identifier, issueId: issue.id, reason: 'route_lane_no_agent', candidates: trace.candidates, route: gate });
+          continue;
+        }
+        const ranked = rankLane(pool, cfg, inflight, runtimeInflight, projected, blockedRuntimes, maxPerAgent, issue);
+        if (!ranked.chosen) {
+          routeSkips.push({ identifier: issue.identifier, issueId: issue.id, reason: 'route_lane_no_agent', candidates: trace.candidates, route: gate });
+          continue;
+        }
+        agent = ranked.chosen;
+        if (verdict.reason) decisionReason = verdict.reason;
+        const inPool = new Set(pool);
+        candidatesOut = (trace.candidates || []).map((c) => {
+          const { selected: _s, skip: _k, ...rest } = c;
+          if (c.agent === agent) return { ...rest, selected: true };
+          if (inPool.has(c.agent)) return { ...rest, selected: false, skip: 'lower_ranked' };
+          if (c.selected || c.skip === 'lower_ranked') return { ...rest, selected: false, skip: 'not_route_lane' };
+          return c;
+        });
+      }
+    }
+
     const runtime = cfg.AGENTS[agent].runtime;
     const decision = assignmentDecision(issue, agent, cfg, opts);
     if (decision.action === 'noop') continue;
@@ -742,8 +794,9 @@ export function selectAssignments(issues, cfg, inflight, opts = {}) {
       runtime,
       assignmentFingerprint: assignmentFingerprint(issue, agent, cfg, opts),
       assignmentReason: decision.reason,
-      decisionReason: trace.reason,
-      candidates: trace.candidates,
+      decisionReason,
+      candidates: candidatesOut,
+      ...(gate ? { route: gate } : {}),
     });
   }
   if (share) {
@@ -757,6 +810,7 @@ export function selectAssignments(issues, cfg, inflight, opts = {}) {
   chosen.seedNoPlanning = seedNoPlanning;
   chosen.candidateSkips = candidateSkips;
   chosen.unavailable = unavailable;
+  chosen.routeSkips = routeSkips;
   return chosen;
 }
 
