@@ -27,12 +27,10 @@ import { candidateLanes } from './route-lanes.mjs';
 export function routeRequest(classification, candidates, cfg, { queuedSince, attempt } = {}) {
   const c = classification || {};
   const { candidate_lanes, unbound } = candidateLanes(candidates, cfg);
-  const request = {
-    workClass: c.work_class || undefined,
-    priority: c.priority || undefined,
-    tierPin: c.tier_pin || undefined,
-    candidateLanes: candidate_lanes,
-  };
+  const request = { candidateLanes: candidate_lanes };
+  if (c.work_class) request.workClass = c.work_class;
+  if (c.priority) request.priority = c.priority;
+  if (c.tier_pin) request.tierPin = c.tier_pin;
   if (queuedSince) request.queuedSince = queuedSince;
   if (Number.isInteger(attempt) && attempt >= 0) request.attempt = attempt;
   return { request, unbound };
