@@ -1,0 +1,57 @@
+crawl set auriga-page-pant4655-signed-out-set-20261231T015744Z: desktop 1440x900, mobile 390x844
+snapshot auriga-page-pant4655-signed-out-desktop-20261231T015746Z
+robots http://127.0.0.1:43871: robots.txt answered 404: allow all
+  + state 4da166e25a7b5388 d0 / (39 controls)
+explore 4da166e25a7b5388 d0 / (1 states, 1 queued, 5s, wall 5s, paused 0s)
+  + state 5a9b56a5a59ee79a d1 /docs (25 controls)
+  ~ http://127.0.0.1:43871/install.sh is not an HTML document (application/x-sh): not loaded
+  ~ click link "Read install.sh first" -> http://127.0.0.1:43871/install.sh: not an HTML document (application/x-sh); not recorded, the session goes on
+explore 5a9b56a5a59ee79a d1 /docs (2 states, 1 queued, 16s, wall 16s, paused 0s)
+  depth cap 1: not expanding
+  sent: 50 requests let out of the browser, 0 not GET/HEAD/OPTIONS (by method, host and path; ids as :id, no query):
+    GET 127.0.0.1:43871/docs/assets/auriga-tokens.css 7
+    GET 127.0.0.1:43871/docs/assets/motion-kit.css 7
+    GET 127.0.0.1:43871/docs/assets/motion-kit.js 7
+    GET 127.0.0.1:43871/docs/assets/motion.js 7
+    GET 127.0.0.1:43871/docs/assets/theme.js 7
+    GET 127.0.0.1:43871/ 5
+    GET 127.0.0.1:43871/docs/assets/site.css 5
+    GET 127.0.0.1:43871/docs/ 2
+    GET 127.0.0.1:43871/docs/style.css 2
+    GET 127.0.0.1:43871/install.sh 1
+  refused: 0 this session (requests, sockets, frames; by why, method, host and path):
+suggest: 0 suggestions (0 new this session); suggester 0.2 ms: rules 0.2 ms, betweenness 0 passes 0.0 ms
+  captures: 2 states: 0 without an image, 0 with a viewport-height image only; 0 page timeouts; paused 0 s this session
+done: budget-exhausted (caps hit: 0 new states skipped, 15 actions capped); 2 states, 15 edges -> <workdir>/evidence/auriga/runs/auriga-page-pant4655-signed-out-desktop-20261231T015746Z
+graph: <workdir>/evidence/auriga/runs/auriga-page-pant4655-signed-out-desktop-20261231T015746Z/graph.json, <workdir>/evidence/auriga/runs/auriga-page-pant4655-signed-out-desktop-20261231T015746Z/graph.sqlite (budget-exhausted)
+snapshot auriga-page-pant4655-signed-out-mobile-20261231T015803Z
+robots http://127.0.0.1:43871: robots.txt answered 404: allow all
+  + state 4da166e25a7b5388 d0 / (39 controls)
+explore 4da166e25a7b5388 d0 / (1 states, 1 queued, 2s, wall 2s, paused 0s)
+  + state 6491fb62bf62ae18 d1 /docs (25 controls)
+  ! no screenshot for 1e4a14eda58dcabd: a masked element or its document changed during the capture
+  + state 1e4a14eda58dcabd d1 / (39 controls)
+  ~ http://127.0.0.1:43871/install.sh is not an HTML document (application/x-sh): not loaded
+  ~ click link "Read install.sh first" -> http://127.0.0.1:43871/install.sh: not an HTML document (application/x-sh); not recorded, the session goes on
+explore 6491fb62bf62ae18 d1 /docs (3 states, 2 queued, 15s, wall 15s, paused 0s)
+  depth cap 1: not expanding
+explore 1e4a14eda58dcabd d1 / (3 states, 1 queued, 16s, wall 16s, paused 0s)
+  depth cap 1: not expanding
+  sent: 64 requests let out of the browser, 0 not GET/HEAD/OPTIONS (by method, host and path; ids as :id, no query):
+    GET 127.0.0.1:43871/docs/assets/auriga-tokens.css 9
+    GET 127.0.0.1:43871/docs/assets/motion-kit.css 9
+    GET 127.0.0.1:43871/docs/assets/motion-kit.js 9
+    GET 127.0.0.1:43871/docs/assets/motion.js 9
+    GET 127.0.0.1:43871/docs/assets/theme.js 9
+    GET 127.0.0.1:43871/ 7
+    GET 127.0.0.1:43871/docs/assets/site.css 7
+    GET 127.0.0.1:43871/docs/ 2
+    GET 127.0.0.1:43871/docs/style.css 2
+    GET 127.0.0.1:43871/install.sh 1
+  refused: 0 this session (requests, sockets, frames; by why, method, host and path):
+suggest: 0 suggestions (0 new this session); suggester 0.3 ms: rules 0.3 ms, betweenness 0 passes 0.0 ms
+  captures: 3 states: 1 without an image, 0 with a viewport-height image only; 0 page timeouts; paused 0 s this session
+done: budget-exhausted (caps hit: 0 new states skipped, 15 actions capped); 3 states, 22 edges -> <workdir>/evidence/auriga/runs/auriga-page-pant4655-signed-out-mobile-20261231T015803Z
+graph: <workdir>/evidence/auriga/runs/auriga-page-pant4655-signed-out-mobile-20261231T015803Z/graph.json, <workdir>/evidence/auriga/runs/auriga-page-pant4655-signed-out-mobile-20261231T015803Z/graph.sqlite (budget-exhausted)
+crawl set auriga-page-pant4655-signed-out-set-20261231T015744Z: complete (desktop budget-exhausted, mobile budget-exhausted) -> <workdir>/evidence/auriga/runs/sets/auriga-page-pant4655-signed-out-set-20261231T015744Z/set.json
+set: auriga-page-pant4655-signed-out-set-20261231T015744Z (complete)

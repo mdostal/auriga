@@ -1,0 +1,14 @@
+theme light: 4 states
+robots http://127.0.0.1:43874: robots.txt answered 200 (no group applies)
+  light 964ed265c63169d8 /: ok 0 failing, 0 to review
+  light fd9ead4245c9b989 /epics: ok 0 failing, 0 to review
+  light d6e0b9bd6a2cb4d7 /activity: ok 0 failing, 0 to review
+  light ceef2086e109354c /: skipped (no entry URL: a click reached this state, and clicks are never replayed)
+theme dark: 4 states
+robots http://127.0.0.1:43874: robots.txt answered 200 (no group applies)
+  dark 964ed265c63169d8 /: ok 0 failing, 0 to review
+  dark fd9ead4245c9b989 /epics: ok 0 failing, 0 to review
+  dark d6e0b9bd6a2cb4d7 /activity: ok 0 failing, 0 to review
+  dark ceef2086e109354c /: skipped (no entry URL: a click reached this state, and clicks are never replayed)
+contrast: <workdir>/evidence/auriga-app/runs/auriga-app-pant4655-signed-out-mobile-20261231T020227Z/contrast.json (complete; states skipped: 1 no-entry-url; requests blocked: 12)
+contrast: light: 0 failing elements on 3 of 4 states (1 not audited); dark: 0 failing elements on 3 of 4 states (1 not audited)
