@@ -333,6 +333,8 @@ function commitDispatch(dc, { identifier, agent, runtime, pass, action, issue, r
             workClass: routeWorkClass(pass, agent, planningAgentFor(dc.cfg, routeIssue)),
             complexity: issueComplexity(routeIssue),
             agent, pass: kind,
+            // PANT-4768: the runtime picks and reports this agent's lane per run.
+            ...(dc.cfg.AGENTS[agent]?.perRunLane ? { perRunLane: true } : {}),
           });
           routeAsk.route = route;
           const suggestedLane = route?.chosen_lane || route?.lane_id;
