@@ -196,3 +196,14 @@ test('PANT-2966: a decisions file written before identifier+pass keys still repo
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test('PANT-4768: no decision is kept for an agent whose lane is picked per run; the runtime reports that lane', () => {
+  calls.length = 0;
+  handler = perPassHandler;
+  const { spawn } = getTenantAdapters(new Map(), 't1', TENANT_CFG);
+  const route = spawn.selectRoute('PAN-1', 'build', 'build-lane', { agent: 'dev-agent', pass: 'build', perRunLane: true });
+  assert.equal(route.decision_id, 'dec-build');
+  assert.deepEqual(spawn.pendingRouteOutcomes(), []);
+  spawn.reportRouteOutcome('PAN-1', 'failure', { error: { message: 'exit 1' } }, { pass: 'build' });
+  assert.equal(outcomesTo('dec-build').length, 0);
+});

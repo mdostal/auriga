@@ -104,6 +104,10 @@ export function laneStateAgeS(snapshot) {
 // values are exact Heimdall lane IDs. Unknown agents/lanes retain their existing
 // eligibility, never guessed by name. A snapshot with `error` and no lanes (no
 // successful read ever) gates nothing.
+//
+// PANT-4768: an agent whose lane has fallbacks (cfg.LANE_FALLBACKS) is out only
+// when its lane and every fallback Heimdall lists are out: the runtime charges
+// each run to the first usable one. A fallback Heimdall doesn't list can't serve.
 export function withLaneState(cfg, snapshot, now = Date.now()) {
   const lanes = new Map((snapshot.lanes || []).map((lane) => [lane.lane_id, lane]));
   const stale = Boolean(snapshot.error);
@@ -111,12 +115,17 @@ export function withLaneState(cfg, snapshot, now = Date.now()) {
   const agents = Object.fromEntries(Object.entries(cfg.AGENTS).map(([name, agent]) => {
     const laneId = cfg.AGENT_LANES?.[name] ?? (agent?.id ? cfg.AGENT_LANES?.[agent.id] : undefined);
     const lane = lanes.get(laneId);
-    const unavailable = Boolean(lane) && !laneEnabled(lane) && !(stale && resetPassed(lane, now));
+    const out = (l) => !laneEnabled(l) && !(stale && resetPassed(l, now));
+    const fallbacks = (cfg.LANE_FALLBACKS && laneId && cfg.LANE_FALLBACKS[laneId]) || [];
+    const chain = [lane, ...fallbacks.map((id) => lanes.get(id))].filter(Boolean);
+    const unavailable = Boolean(lane) && chain.every(out);
+    const say = (l) => l.reason || l.status || 'disabled';
     const why = unavailable
-      ? `heimdall:${laneId}:${lane.reason || lane.status || 'disabled'}${stale ? ` (last known state, ${ageS ?? '?'}s old; heimdall unreachable)` : ''}`
+      ? `heimdall:${laneId}:${say(lane)}${chain.slice(1).map((l) => `; ${l.lane_id}:${say(l)}`).join('')}${stale ? ` (last known state, ${ageS ?? '?'}s old; heimdall unreachable)` : ''}`
       : null;
     return [name, { ...agent, available: agent.available !== false && !agent.archived && !agent.archived_at && !unavailable,
       laneId: laneId ?? null,
+      perRunLane: fallbacks.length > 0,
       availabilityReason: why ?? agent.availabilityReason }];
   }));
   return { ...cfg, AGENTS: agents, laneState: snapshot };
@@ -136,6 +145,12 @@ export function withLaneState(cfg, snapshot, now = Date.now()) {
 // does not cap the account and is left to the per-ticket quota hold.
 const MODEL_SCOPED_LIMIT_RE = /\b(opus|sonnet|haiku|fable)\b[^.\n]{0,40}\blimit\b/i;
 
+//
+// PANT-4768: an agent whose lane is picked per run proves nothing about its own
+// lane: the failed run may have been charged to any lane of the chain. The runtime
+// reports that lane to Heimdall itself, so such runs, and limits kept for such a
+// lane from before it had fallbacks, are ignored here.
+
 // runLists: iterable of [identifier, runs[]]. prior: limits kept from earlier
 // cycles (the ticket whose run hit the limit is usually re-routed, after which
 // its runs are no longer fetched); one stays until its reset passes or a run that
@@ -143,8 +158,9 @@ const MODEL_SCOPED_LIMIT_RE = /\b(opus|sonnet|haiku|fable)\b[^.\n]{0,40}\blimit\
 // Returns Map laneId -> { laneId, untilMs, failedMs, identifier, agentId, error }.
 export function observedLaneLimits(runLists, cfg, now = Date.now(), cooldownMs = 15 * 60 * 1000, prior = []) {
   const laneByAgentId = new Map();
+  const perRun = (laneId) => Boolean(cfg.LANE_FALLBACKS?.[laneId]?.length);
   for (const agent of Object.values(cfg.AGENTS || {})) {
-    if (agent?.id && agent.laneId) laneByAgentId.set(agent.id, agent.laneId);
+    if (agent?.id && agent.laneId && !perRun(agent.laneId)) laneByAgentId.set(agent.id, agent.laneId);
   }
   const latest = new Map();
   for (const [identifier, runs] of runLists) {
@@ -159,7 +175,7 @@ export function observedLaneLimits(runLists, cfg, now = Date.now(), cooldownMs =
   }
   const limits = new Map();
   for (const p of prior || []) {
-    if (!p || typeof p.laneId !== 'string' || !(p.untilMs > now)) continue;
+    if (!p || typeof p.laneId !== 'string' || !(p.untilMs > now) || perRun(p.laneId)) continue;
     const seen = latest.get(p.laneId);
     if (seen && seen.ms > p.failedMs) continue; // superseded; re-judged below
     limits.set(p.laneId, p);

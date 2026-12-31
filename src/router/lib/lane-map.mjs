@@ -24,8 +24,21 @@ export function flattenAgentAssignments(agents) {
   return map;
 }
 
+// PANT-4768: `fallbackLanes` ({ laneId: [laneId...] }) in the report names the
+// lanes a run may be charged to when its agent's lane is out. The runtime picks
+// the credential per run, so such an agent is out only when the whole chain is.
+export function validFallbackLanes(value) {
+  const out = {};
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return out;
+  for (const [laneId, lanes] of Object.entries(value)) {
+    const ids = Array.isArray(lanes) ? lanes.filter((l) => typeof l === 'string' && l && l !== laneId) : [];
+    if (ids.length) out[laneId] = ids;
+  }
+  return out;
+}
+
 // A bounded read each cycle, same pattern as lib/disk-backoff.mjs. Returns
-// { agents, generatedAt, mode, error, source }: source 'live' when a full
+// { agents, fallbackLanes, generatedAt, mode, error, source }: source 'live' when a full
 // report was read, 'fallback' otherwise (unreachable, HTTP error, sync off,
 // pending first tick, malformed body). Fallback never throws: the caller keeps
 // routing from the shipped JSON map + operator config.
@@ -43,13 +56,14 @@ export async function readDerivedLaneMap({
     }
     return {
       agents: flattenAgentAssignments(body.agents),
+      fallbackLanes: validFallbackLanes(body.fallbackLanes),
       generatedAt: body.generatedAt,
       mode: typeof body.mode === 'string' ? body.mode : null,
       error: null,
       source: 'live',
     };
   } catch (error) {
-    return { agents: {}, generatedAt: null, mode: null, error: error.message, source: 'fallback' };
+    return { agents: {}, fallbackLanes: {}, generatedAt: null, mode: null, error: error.message, source: 'fallback' };
   }
 }
 
@@ -64,5 +78,10 @@ export async function readDerivedLaneMap({
 export function withDerivedAgentLanes(baseCfg, snapshot, fallback = {}) {
   if (!snapshot || snapshot.source !== 'live') return baseCfg;
   const pins = Object.fromEntries(Object.entries(baseCfg.AGENT_LANES || {}).filter(([key]) => !(key in fallback)));
-  return { ...baseCfg, AGENT_LANES: { ...fallback, ...snapshot.agents, ...pins }, derivedLaneMap: snapshot };
+  return {
+    ...baseCfg,
+    AGENT_LANES: { ...fallback, ...snapshot.agents, ...pins },
+    LANE_FALLBACKS: { ...snapshot.fallbackLanes, ...baseCfg.LANE_FALLBACKS },
+    derivedLaneMap: snapshot,
+  };
 }

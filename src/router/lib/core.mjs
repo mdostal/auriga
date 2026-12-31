@@ -9,7 +9,7 @@ import {
   isRouterManagedAssignment,
   recordedAssignmentAgent,
 } from './fingerprint.mjs';
-import { classifyRun, hasActiveRun, isQueuedNotStarted, latestRun, countedRuns, quotaHoldUntilMs, diagnoseFailedRuns } from './run-classification.mjs';
+import { classifyRun, hasActiveRun, isQueuedNotStarted, latestRun, countedRuns, quotaHoldUntilMs, diagnoseFailedRuns, runTsMs } from './run-classification.mjs';
 import { storyKey, slugKey, descStoryDeps, descStoryId, descIdentifierDeps, dependencyParkIds } from './story-identity.mjs';
 import {
   hasTargetRepo, prReferencesIssue, prMatchesStory, prIdentityMatchesStory,
@@ -81,6 +81,20 @@ export { isSmokeScratch, smokeScratchReason, isHumanTodo, isAgentParked, isSeedB
 // to the next agent in the lane list the same way.
 export function laneUnavailable(agent) {
   return agent?.available === false && /^(heimdall|auriga|multica):/.test(agent.availabilityReason || '');
+}
+
+// PANT-4768: quotaHoldUntilMs, except that a run whose lane was picked for that
+// run (agent.perRunLane) holds its ticket for the cooldown at most: the stated
+// reset is one credential's, and the next run may be charged to another lane.
+// When no lane is left, laneUnavailable(agent) says so.
+function runQuotaHold(runs, now, cfg, cooldownMs) {
+  const until = quotaHoldUntilMs(runs, now, cooldownMs);
+  if (!until) return 0;
+  const last = latestRun(runs);
+  const agent = Object.values(cfg.AGENTS || {}).find((a) => a?.id && a.id === last.agent_id);
+  if (!agent?.perRunLane) return until;
+  const capped = Math.min(until, runTsMs(last) + cooldownMs);
+  return capped > now ? capped : 0;
 }
 
 export function humanTodoReason(issue) {
@@ -882,7 +896,7 @@ export function detectZombies(inProgressIssues, runsByIssue, cfg, now = Date.now
     }
     // PANT-1025: a provider quota failure is transient — wait out the reset
     // instead of re-firing every cycle, and never count it as an attempt.
-    if (quotaHoldUntilMs(runs, now, cfg.CAPS.redispatchCooldownMs)) continue;
+    if (runQuotaHold(runs, now, cfg, cfg.CAPS.redispatchCooldownMs)) continue;
     // PANT-1445: runs on a lane that is out right now are not attempts at the ticket.
     const buildRuns = countedRuns(runs, now).filter((r) => !reviewAgentIds.has(r.agent_id) &&
       !laneUnavailable(Object.values(cfg.AGENTS).find((a) => a && a.id === r.agent_id)));
@@ -1097,7 +1111,7 @@ export function selectReviewDispatch(inReviewIssues, runsByIssue, cfg, reviewInf
       if (!stale) continue; // finished recently — give the agent time to act
       // PANT-1025: the last run hit a provider limit — wait out the reset rather
       // than re-dispatching into an exhausted account every cycle.
-      if (quotaHoldUntilMs(runs, now, quotaCooldownMs)) continue;
+      if (runQuotaHold(runs, now, cfg, quotaCooldownMs)) continue;
       // PANT-1445: the reviewer's lane is out — move the ticket to a reviewer on
       // a lane that is up (chooseReviewAgent skips unavailable agents), or wait.
       // Never a rerun into the dead lane, never a give-up.
@@ -1167,7 +1181,7 @@ export function selectReviewDispatch(inReviewIssues, runsByIssue, cfg, reviewInf
         giveUps.push(giveUpReview(i, `former-review:${i.assignee_id}`, runs));
         continue;
       }
-      if (quotaHoldUntilMs(runs, now, quotaCooldownMs)) continue; // PANT-1025
+      if (runQuotaHold(runs, now, cfg, quotaCooldownMs)) continue; // PANT-1025
     }
 
     // PANT-3272: whoever holds the ticket (a reviewer outside REVIEW_LANE such as
@@ -1796,7 +1810,7 @@ export function detectAssignedIdle(todoIssues, runsByIssue, cfg, knownAgentIds =
     // ticket is idle again at once and re-qualified every stale boundary
     // (live: 71 session-limit failures in 2h). Wait out the reset, as
     // detectZombies and the review paths already do.
-    if (quotaHoldUntilMs(runs, now, cfg.CAPS.redispatchCooldownMs)) continue;
+    if (runQuotaHold(runs, now, cfg, cfg.CAPS.redispatchCooldownMs)) continue;
 
     const lr = latestRun(runs);
     const classified = lr ? classifyRun(lr, now) : null;

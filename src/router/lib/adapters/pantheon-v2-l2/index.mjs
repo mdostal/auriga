@@ -484,7 +484,9 @@ export function createPantheonV2L2SpawnAdapter(cfg = {}) {
   // The decision is kept only when Heimdall chose the lane that runs the work:
   // until heimdall#139 ships, Heimdall credits an outcome to its chosen lane
   // whatever ran it.
-  function selectRoute(identifier, taskType, executedLane, { workClass, complexity, agent, pass } = {}) {
+  // PANT-4768: nor is it kept for an agent whose lane is picked per run. The
+  // runtime asked Heimdall itself and reports the lane that really paid.
+  function selectRoute(identifier, taskType, executedLane, { workClass, complexity, agent, pass, perRunLane = false } = {}) {
     const p = routePass(pass || taskType);
     const key = decisionKey(identifier, p);
     _decisions.delete(key);
@@ -495,7 +497,7 @@ export function createPantheonV2L2SpawnAdapter(cfg = {}) {
       if (complexity) body.complexity = complexity;
       const res = run('POST', '/api/route/select', body);
       const chosenLane = res && (res.chosen_lane || res.lane_id);
-      if (res && res.decision_id && executedLane && chosenLane === executedLane) {
+      if (res && res.decision_id && !perRunLane && executedLane && chosenLane === executedLane) {
         _decisions.set(key, {
           decision_id: res.decision_id, chosen_lane: chosenLane, dispatched_lane: executedLane,
           agent: agent || null, pass: p, at: now(),
