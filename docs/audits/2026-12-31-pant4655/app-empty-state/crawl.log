@@ -1,0 +1,111 @@
+crawl set auriga-app-pant4655-signed-out-set-20261231T020210Z: desktop 1440x900, mobile 390x844
+snapshot auriga-app-pant4655-signed-out-desktop-20261231T020210Z
+robots http://127.0.0.1:43874: robots.txt answered 200 (no group applies)
+  + state 964ed265c63169d8 d0 / (11 controls)
+  suggest 77785ac54b6d7e90 Connect an agent — let Claude Code or Codex query this board over MCP
+explore 964ed265c63169d8 d0 / (1 states, 1 queued, 2s, wall 2s, paused 0s)
+  + state fd9ead4245c9b989 d1 /epics (11 controls)
+  suggest 055a7c82886c9f77 Connect an agent — let Claude Code or Codex query this board over MCP
+  + state d6e0b9bd6a2cb4d7 d1 /activity (11 controls)
+  suggest d5393beb0d82dff6 Connect an agent — let Claude Code or Codex query this board over MCP
+  + state ceef2086e109354c d1 / (11 controls)
+explore fd9ead4245c9b989 d1 /epics (4 states, 3 queued, 11s, wall 11s, paused 0s)
+  depth cap 1: not expanding
+explore d6e0b9bd6a2cb4d7 d1 /activity (4 states, 2 queued, 12s, wall 12s, paused 0s)
+  depth cap 1: not expanding
+explore ceef2086e109354c d1 / (4 states, 1 queued, 14s, wall 14s, paused 0s)
+  depth cap 1: not expanding
+  sent: 304 requests let out of the browser, 0 not GET/HEAD/OPTIONS (by method, host and path; ids as :id, no query):
+    GET 127.0.0.1:43874/api/epics 12
+    GET 127.0.0.1:43874/:id 8
+    GET 127.0.0.1:43874/:id/:id/deps/clsx.js 8
+    GET 127.0.0.1:43874/:id/:id/deps/react_jsx-dev-runtime.js 8
+    GET 127.0.0.1:43874/:id/:id/deps/react-dom_client.js 8
+    GET 127.0.0.1:43874/:id/:id/deps/react-dom.js 8
+    GET 127.0.0.1:43874/:id/:id/deps/react.js 8
+    GET 127.0.0.1:43874/:id/:id/deps/rolldown-runtime-BvCyGRYZ.js 8
+    GET 127.0.0.1:43874/:id/:id/deps/tailwind-merge.js 8
+    GET 127.0.0.1:43874/:id/client 8
+    GET 127.0.0.1:43874/:id/vite/dist/client/env.mjs 8
+    GET 127.0.0.1:43874/src/App.jsx 8
+    GET 127.0.0.1:43874/src/components/ConnectAgent.jsx 8
+    GET 127.0.0.1:43874/src/components/DependencyConstellation.jsx 8
+    GET 127.0.0.1:43874/src/components/Link.jsx 8
+    GET 127.0.0.1:43874/src/components/Mark.jsx 8
+    GET 127.0.0.1:43874/src/components/PageHeader.jsx 8
+    GET 127.0.0.1:43874/src/components/ProgressBar.jsx 8
+    GET 127.0.0.1:43874/src/components/StateMessage.jsx 8
+    GET 127.0.0.1:43874/src/components/StatusBadge.jsx 8
+    GET 127.0.0.1:43874/src/components/ThemeToggle.jsx 8
+    GET 127.0.0.1:43874/src/components/ui/card.jsx 8
+    GET 127.0.0.1:43874/src/components/ui/table.jsx 8
+    GET 127.0.0.1:43874/src/index.css 8
+    GET 127.0.0.1:43874/src/lib/api.js 8
+    GET 127.0.0.1:43874/src/lib/motion-kit.css 8
+    GET 127.0.0.1:43874/src/lib/motion-kit.js 8
+    GET 127.0.0.1:43874/src/lib/router.js 8
+    GET 127.0.0.1:43874/src/lib/status.js 8
+    GET 127.0.0.1:43874/src/lib/theme.js 8
+    … 10 more keys (60)
+  refused: 16 this session (requests, sockets, frames; by why, method, host and path):
+    ws closed (not the crawler's page): WS 127.0.0.1:43874/ 16
+suggest: 3 suggestions (3 new this session); suggester 3.0 ms: rules 3.0 ms, betweenness 0 passes 0.0 ms
+  captures: 4 states: 0 without an image, 0 with a viewport-height image only; 0 page timeouts; paused 0 s this session
+done: complete; 4 states, 20 edges -> <workdir>/evidence/auriga-app/runs/auriga-app-pant4655-signed-out-desktop-20261231T020210Z
+graph: <workdir>/evidence/auriga-app/runs/auriga-app-pant4655-signed-out-desktop-20261231T020210Z/graph.json, <workdir>/evidence/auriga-app/runs/auriga-app-pant4655-signed-out-desktop-20261231T020210Z/graph.sqlite (complete)
+snapshot auriga-app-pant4655-signed-out-mobile-20261231T020227Z
+robots http://127.0.0.1:43874: robots.txt answered 200 (no group applies)
+  + state 964ed265c63169d8 d0 / (11 controls)
+  suggest 77785ac54b6d7e90 Connect an agent — let Claude Code or Codex query this board over MCP
+explore 964ed265c63169d8 d0 / (1 states, 1 queued, 2s, wall 2s, paused 0s)
+  + state fd9ead4245c9b989 d1 /epics (11 controls)
+  suggest 055a7c82886c9f77 Connect an agent — let Claude Code or Codex query this board over MCP
+  + state d6e0b9bd6a2cb4d7 d1 /activity (11 controls)
+  suggest d5393beb0d82dff6 Connect an agent — let Claude Code or Codex query this board over MCP
+  + state ceef2086e109354c d1 / (11 controls)
+explore fd9ead4245c9b989 d1 /epics (4 states, 3 queued, 11s, wall 11s, paused 0s)
+  depth cap 1: not expanding
+explore d6e0b9bd6a2cb4d7 d1 /activity (4 states, 2 queued, 12s, wall 12s, paused 0s)
+  depth cap 1: not expanding
+explore ceef2086e109354c d1 / (4 states, 1 queued, 14s, wall 14s, paused 0s)
+  depth cap 1: not expanding
+  sent: 304 requests let out of the browser, 0 not GET/HEAD/OPTIONS (by method, host and path; ids as :id, no query):
+    GET 127.0.0.1:43874/api/epics 12
+    GET 127.0.0.1:43874/:id 8
+    GET 127.0.0.1:43874/:id/:id/deps/clsx.js 8
+    GET 127.0.0.1:43874/:id/:id/deps/react_jsx-dev-runtime.js 8
+    GET 127.0.0.1:43874/:id/:id/deps/react-dom_client.js 8
+    GET 127.0.0.1:43874/:id/:id/deps/react-dom.js 8
+    GET 127.0.0.1:43874/:id/:id/deps/react.js 8
+    GET 127.0.0.1:43874/:id/:id/deps/rolldown-runtime-BvCyGRYZ.js 8
+    GET 127.0.0.1:43874/:id/:id/deps/tailwind-merge.js 8
+    GET 127.0.0.1:43874/:id/client 8
+    GET 127.0.0.1:43874/:id/vite/dist/client/env.mjs 8
+    GET 127.0.0.1:43874/src/App.jsx 8
+    GET 127.0.0.1:43874/src/components/ConnectAgent.jsx 8
+    GET 127.0.0.1:43874/src/components/DependencyConstellation.jsx 8
+    GET 127.0.0.1:43874/src/components/Link.jsx 8
+    GET 127.0.0.1:43874/src/components/Mark.jsx 8
+    GET 127.0.0.1:43874/src/components/PageHeader.jsx 8
+    GET 127.0.0.1:43874/src/components/ProgressBar.jsx 8
+    GET 127.0.0.1:43874/src/components/StateMessage.jsx 8
+    GET 127.0.0.1:43874/src/components/StatusBadge.jsx 8
+    GET 127.0.0.1:43874/src/components/ThemeToggle.jsx 8
+    GET 127.0.0.1:43874/src/components/ui/card.jsx 8
+    GET 127.0.0.1:43874/src/components/ui/table.jsx 8
+    GET 127.0.0.1:43874/src/index.css 8
+    GET 127.0.0.1:43874/src/lib/api.js 8
+    GET 127.0.0.1:43874/src/lib/motion-kit.css 8
+    GET 127.0.0.1:43874/src/lib/motion-kit.js 8
+    GET 127.0.0.1:43874/src/lib/router.js 8
+    GET 127.0.0.1:43874/src/lib/status.js 8
+    GET 127.0.0.1:43874/src/lib/theme.js 8
+    … 10 more keys (60)
+  refused: 16 this session (requests, sockets, frames; by why, method, host and path):
+    ws closed (not the crawler's page): WS 127.0.0.1:43874/ 16
+suggest: 3 suggestions (3 new this session); suggester 2.0 ms: rules 2.0 ms, betweenness 0 passes 0.0 ms
+  captures: 4 states: 0 without an image, 0 with a viewport-height image only; 0 page timeouts; paused 0 s this session
+done: complete; 4 states, 12 edges -> <workdir>/evidence/auriga-app/runs/auriga-app-pant4655-signed-out-mobile-20261231T020227Z
+graph: <workdir>/evidence/auriga-app/runs/auriga-app-pant4655-signed-out-mobile-20261231T020227Z/graph.json, <workdir>/evidence/auriga-app/runs/auriga-app-pant4655-signed-out-mobile-20261231T020227Z/graph.sqlite (complete)
+crawl set auriga-app-pant4655-signed-out-set-20261231T020210Z: complete (desktop complete, mobile complete) -> <workdir>/evidence/auriga-app/runs/sets/auriga-app-pant4655-signed-out-set-20261231T020210Z/set.json
+set: auriga-app-pant4655-signed-out-set-20261231T020210Z (complete)

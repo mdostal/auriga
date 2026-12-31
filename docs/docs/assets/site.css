@@ -110,7 +110,7 @@ td code{font-size:12px;color:var(--ink-2)}
 .verdict{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .feed{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .feed li{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line-hair);background:var(--bg-plate-raised);border-radius:var(--radius-small);padding:10px 14px;font-size:14px}
-.feed .tag{font:600 11.5px var(--font-mono);text-transform:uppercase;letter-spacing:.08em;padding:2px 8px;border-radius:3px;margin-top:2px}
+.feed .tag{font:600 12px var(--font-mono);text-transform:uppercase;letter-spacing:.08em;padding:2px 8px;border-radius:3px;margin-top:2px}
 .feed small{display:block;color:var(--ink-3);font-size:12px;margin-top:2px}
 .note{margin-top:16px;font-size:13.5px;color:var(--ink-2)}
 
@@ -130,7 +130,7 @@ td code{font-size:12px;color:var(--ink-2)}
 .diagram .portrait{display:none}
 .dg-box{fill:var(--bg-plate-raised);stroke:var(--line-hair);stroke-width:1.2}
 .dg-key{fill:var(--bg-void-2);stroke:var(--capella-line)}
-.dg-t{fill:var(--ink-1);font:600 13px var(--font-ui)}.dg-s{fill:var(--ink-2);font:12px var(--font-ui)}.dg-e{fill:var(--ink-3);font:600 11.5px var(--font-ui);letter-spacing:.12em;text-transform:uppercase}
+.dg-t{fill:var(--ink-1);font:600 13px var(--font-ui)}.dg-s{fill:var(--ink-2);font:12px var(--font-ui)}.dg-e{fill:var(--ink-3);font:600 12px var(--font-ui);letter-spacing:.12em;text-transform:uppercase}
 .dg-line{stroke:var(--capella-line);stroke-width:1.5;fill:none}
 .dg-flow{stroke:var(--capella);stroke-width:2;fill:none;stroke-dasharray:4 9;animation:flow 1.4s linear infinite}
 @keyframes flow{to{stroke-dashoffset:-26}}
@@ -156,7 +156,7 @@ td code{font-size:12px;color:var(--ink-2)}
 .tool{border:1px solid var(--line-hair);background:var(--bg-plate-raised);border-radius:var(--radius-small);padding:12px 14px}
 .tool code{color:var(--capella);font-size:13px}
 .tool p{margin:4px 0 0;font-size:14px;color:var(--ink-2)}
-.ro{font:600 11.5px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--star-done);background:var(--star-done-soft);padding:2px 7px;border-radius:3px;margin-left:8px}
+.ro{font:600 12px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--star-done);background:var(--star-done-soft);padding:2px 7px;border-radius:3px;margin-left:8px}
 
 /* ---------- footer ---------- */
 footer{border-top:1px solid var(--line-hair);padding:40px 0 56px;margin-top:40px}
@@ -209,3 +209,12 @@ footer .about{font-size:14px;color:var(--ink-2);max-width:34ch}
 html[data-motion=reduce] *,html[data-motion=reduce] *::before,html[data-motion=reduce] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 html[data-motion=reduce] .glyph .edge{stroke-dashoffset:0}
 html[data-motion=reduce] .rv.rv-wait{transform:none}
+
+
+@media (max-width: 640px) {
+  .brand, .btn, .copy, [role="tab"], footer li a, .skip, nav a {
+    min-height: 44px; min-width: 44px;
+  }
+  .brand, footer li a { align-items: center; }
+  p a { display: inline-flex; align-items: center; min-height: 44px; }
+}

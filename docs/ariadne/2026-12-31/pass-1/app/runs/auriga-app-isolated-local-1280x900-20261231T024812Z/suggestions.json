@@ -1,0 +1,32 @@
+{
+  "suggestionsVersion": 1,
+  "snapshotId": "auriga-app-isolated-local-1280x900-20261231T024812Z",
+  "crawlSet": "auriga-app-isolated-local-set-20261231T024809Z",
+  "suggestions": [
+    {
+      "id": "77785ac54b6d7e90",
+      "routePrefix": "/",
+      "name": "Connect an agent — let Claude Code or Codex query this board over MCP",
+      "from": {
+        "route": "/"
+      },
+      "to": {
+        "control": {
+          "role": "button",
+          "name": "Connect an agent — let Claude Code or Codex query this board over MCP"
+        }
+      },
+      "evidence": [
+        {
+          "rule": "verb",
+          "stateId": "964ed265c63169d8",
+          "detail": "button \"Connect an agent — let Claude Code or Codex query this board over MCP\" (verb \"connect\")"
+        }
+      ],
+      "featureId": "/|",
+      "score": 3,
+      "firstSeenAt": "2026-12-31T02:48:13.958Z",
+      "snapshotId": "auriga-app-isolated-local-1280x900-20261231T024812Z"
+    }
+  ]
+}

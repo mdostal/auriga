@@ -1,0 +1,552 @@
+{
+  "snapshot": {
+    "id": "auriga-app-isolated-local-390x844-20261231T031116Z",
+    "schemaVersion": 2,
+    "target": "auriga-app",
+    "startUrl": "http://127.0.0.1:43911/",
+    "appVersion": null,
+    "role": "isolated-local",
+    "usedStorageState": false,
+    "viewport": {
+      "name": "390x844",
+      "width": 390,
+      "height": 844,
+      "class": "custom"
+    },
+    "crawlSet": "auriga-app-isolated-local-set-20261231T031116Z",
+    "mode": "bounded",
+    "theme": "default",
+    "configHash": "041c21e6eddba9f5423ea24ab6136c353974c22ce18e9219a5590fa8ff0c2fa6",
+    "measureConfigHash": null,
+    "exemplar": null,
+    "robots": {
+      "fetched": true,
+      "status": 200,
+      "optOut": false,
+      "optOutReason": null,
+      "crawlDelaySec": null,
+      "disallowedHits": 0
+    },
+    "startedAt": "2026-12-31T03:11:16.259Z",
+    "finishedAt": "2026-12-31T03:11:19.304Z",
+    "status": "complete",
+    "stopReason": null,
+    "ariadneVersion": "0.3.1",
+    "budget": {
+      "maxStates": 1,
+      "maxDepth": 0,
+      "timeLimitSec": 60,
+      "perRouteCap": 8,
+      "maxActionsPerState": 60,
+      "maxSelectOptions": 3,
+      "replayChainLimit": 10,
+      "hardMaxStates": 5000
+    },
+    "stats": {
+      "actionsPerformed": 0,
+      "actionsFailed": 0,
+      "replays": 0,
+      "unreachableStates": 0,
+      "blockedRequests": 6,
+      "nearDuplicateMerges": 0,
+      "budgetSkips": 0,
+      "elapsedSec": 3,
+      "screenshotSec": 0.1561,
+      "auditSec": 0.073081,
+      "styleSec": 0.0015,
+      "checkpointSec": 0.001776
+    }
+  },
+  "states": [
+    {
+      "id": "964ed265c63169d8",
+      "url": "http://127.0.0.1:43911/",
+      "route": "/",
+      "title": "Epics · Auriga",
+      "headings": [
+        "Epics"
+      ],
+      "dialogs": [],
+      "selectedTabs": [],
+      "depth": 0,
+      "entryUrl": "http://127.0.0.1:43911/",
+      "parent": null,
+      "via": null,
+      "textLength": 550,
+      "wordCount": 89,
+      "sectionCount": 5,
+      "pageHeight": 844,
+      "controls": [
+        {
+          "key": "link|Skip to content|0",
+          "role": "link",
+          "name": "Skip to content",
+          "tag": "a",
+          "selector": {
+            "role": "link",
+            "name": "Skip to content",
+            "nth": 0,
+            "testId": null,
+            "css": "#root > div > a"
+          },
+          "box": {
+            "x": 16,
+            "y": -64,
+            "width": 121,
+            "height": 44
+          },
+          "visibility": "visible",
+          "disabled": false,
+          "inDialog": false,
+          "href": "http://127.0.0.1:43911/#main",
+          "risk": null,
+          "riskReason": null,
+          "required": null,
+          "groupId": null,
+          "landmark": null,
+          "navLandmark": null
+        },
+        {
+          "key": "link|Auriga — home|0",
+          "role": "link",
+          "name": "Auriga — home",
+          "tag": "a",
+          "selector": {
+            "role": "link",
+            "name": "Auriga — home",
+            "nth": 0,
+            "testId": null,
+            "css": "#root > div > header > div > a"
+          },
+          "box": {
+            "x": 16,
+            "y": 32,
+            "width": 123,
+            "height": 44
+          },
+          "visibility": "visible",
+          "disabled": false,
+          "inDialog": false,
+          "href": "http://127.0.0.1:43911/epics",
+          "risk": null,
+          "riskReason": null,
+          "required": null,
+          "groupId": null,
+          "landmark": 0,
+          "navLandmark": null
+        },
+        {
+          "key": "link|Docs|0",
+          "role": "link",
+          "name": "Docs",
+          "tag": "a",
+          "selector": {
+            "role": "link",
+            "name": "Docs",
+            "nth": 0,
+            "testId": null,
+            "css": "#root > div > header > div > div > a:nth-of-type(1)"
+          },
+          "box": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0
+          },
+          "visibility": "hidden",
+          "disabled": false,
+          "inDialog": false,
+          "href": "https://mdostal.github.io/auriga/",
+          "risk": "outbound",
+          "riskReason": "link leaves the app (https://mdostal.github.io)",
+          "required": null,
+          "groupId": null,
+          "landmark": 0,
+          "navLandmark": null
+        },
+        {
+          "key": "link|GitHub|0",
+          "role": "link",
+          "name": "GitHub",
+          "tag": "a",
+          "selector": {
+            "role": "link",
+            "name": "GitHub",
+            "nth": 0,
+            "testId": null,
+            "css": "#root > div > header > div > div > a:nth-of-type(2)"
+          },
+          "box": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0
+          },
+          "visibility": "hidden",
+          "disabled": false,
+          "inDialog": false,
+          "href": "https://github.com/mdostal/auriga",
+          "risk": "outbound",
+          "riskReason": "link leaves the app (https://github.com)",
+          "required": null,
+          "groupId": null,
+          "landmark": 0,
+          "navLandmark": null
+        },
+        {
+          "key": "button|Day chart|0",
+          "role": "button",
+          "name": "Day chart",
+          "tag": "button",
+          "selector": {
+            "role": "button",
+            "name": "Day chart",
+            "nth": 0,
+            "testId": null,
+            "css": "#root > div > header > div > div > button"
+          },
+          "box": {
+            "x": 330,
+            "y": 32,
+            "width": 44,
+            "height": 44
+          },
+          "visibility": "visible",
+          "disabled": false,
+          "inDialog": false,
+          "href": null,
+          "risk": null,
+          "riskReason": null,
+          "required": null,
+          "groupId": null,
+          "landmark": 0,
+          "navLandmark": null
+        },
+        {
+          "key": "link|Epics|0",
+          "role": "link",
+          "name": "Epics",
+          "tag": "a",
+          "selector": {
+            "role": "link",
+            "name": "Epics",
+            "nth": 0,
+            "testId": null,
+            "css": "#root > div > div > nav > a:nth-of-type(1)"
+          },
+          "box": {
+            "x": 16,
+            "y": 100,
+            "width": 55,
+            "height": 44
+          },
+          "visibility": "visible",
+          "disabled": false,
+          "inDialog": false,
+          "href": "http://127.0.0.1:43911/epics",
+          "risk": null,
+          "riskReason": null,
+          "required": null,
+          "groupId": null,
+          "landmark": 1,
+          "navLandmark": 1
+        },
+        {
+          "key": "link|Activity|0",
+          "role": "link",
+          "name": "Activity",
+          "tag": "a",
+          "selector": {
+            "role": "link",
+            "name": "Activity",
+            "nth": 0,
+            "testId": null,
+            "css": "#root > div > div > nav > a:nth-of-type(2)"
+          },
+          "box": {
+            "x": 75,
+            "y": 100,
+            "width": 70,
+            "height": 44
+          },
+          "visibility": "visible",
+          "disabled": false,
+          "inDialog": false,
+          "href": "http://127.0.0.1:43911/activity",
+          "risk": null,
+          "riskReason": null,
+          "required": null,
+          "groupId": null,
+          "landmark": 1,
+          "navLandmark": 1
+        },
+        {
+          "key": "button|Connect an agent — let Claude Code or Codex query this board over MCP|0",
+          "role": "button",
+          "name": "Connect an agent — let Claude Code or Codex query this board over MCP",
+          "tag": "summary",
+          "selector": {
+            "role": "button",
+            "name": "Connect an agent — let Claude Code or Codex query this board over MCP",
+            "nth": 0,
+            "testId": null,
+            "css": "#root > div > footer > details > summary"
+          },
+          "box": {
+            "x": 17,
+            "y": 663,
+            "width": 356,
+            "height": 64
+          },
+          "visibility": "visible",
+          "disabled": false,
+          "inDialog": false,
+          "href": null,
+          "risk": null,
+          "riskReason": null,
+          "required": null,
+          "groupId": null,
+          "landmark": 3,
+          "navLandmark": null
+        },
+        {
+          "key": "button|Copy|0",
+          "role": "button",
+          "name": "Copy",
+          "tag": "button",
+          "selector": {
+            "role": "button",
+            "name": "Copy",
+            "nth": 0,
+            "testId": null,
+            "css": "#root > div > footer > details > div > div > button"
+          },
+          "box": {
+            "x": 302,
+            "y": 744,
+            "width": 55,
+            "height": 37
+          },
+          "visibility": "hidden",
+          "disabled": false,
+          "inDialog": false,
+          "href": null,
+          "risk": null,
+          "riskReason": null,
+          "required": null,
+          "groupId": null,
+          "landmark": 3,
+          "navLandmark": null
+        },
+        {
+          "key": "link|Docs|1",
+          "role": "link",
+          "name": "Docs",
+          "tag": "a",
+          "selector": {
+            "role": "link",
+            "name": "Docs",
+            "nth": 1,
+            "testId": null,
+            "css": "#root > div > footer > p > span > a:nth-of-type(1)"
+          },
+          "box": {
+            "x": 16,
+            "y": 760,
+            "width": 44,
+            "height": 44
+          },
+          "visibility": "visible",
+          "disabled": false,
+          "inDialog": false,
+          "href": "https://mdostal.github.io/auriga/",
+          "risk": "outbound",
+          "riskReason": "link leaves the app (https://mdostal.github.io)",
+          "required": null,
+          "groupId": null,
+          "landmark": 3,
+          "navLandmark": null
+        },
+        {
+          "key": "link|GitHub|1",
+          "role": "link",
+          "name": "GitHub",
+          "tag": "a",
+          "selector": {
+            "role": "link",
+            "name": "GitHub",
+            "nth": 1,
+            "testId": null,
+            "css": "#root > div > footer > p > span > a:nth-of-type(2)"
+          },
+          "box": {
+            "x": 79,
+            "y": 760,
+            "width": 44,
+            "height": 44
+          },
+          "visibility": "visible",
+          "disabled": false,
+          "inDialog": false,
+          "href": "https://github.com/mdostal/auriga",
+          "risk": "outbound",
+          "riskReason": "link leaves the app (https://github.com)",
+          "required": null,
+          "groupId": null,
+          "landmark": 3,
+          "navLandmark": null
+        }
+      ],
+      "discoveredAt": "2026-12-31T03:11:17.884Z",
+      "explored": true,
+      "actionsCapped": 0,
+      "depthCapped": true,
+      "screenshot": {
+        "path": "screens/964ed265c63169d8.webp",
+        "kind": "full-page",
+        "format": "webp",
+        "width": 390,
+        "height": 844,
+        "scrollX": 0,
+        "scrollY": 0
+      },
+      "landmarks": [
+        {
+          "role": "banner",
+          "name": null,
+          "box": {
+            "x": 16,
+            "y": 32,
+            "width": 358,
+            "height": 68
+          }
+        },
+        {
+          "role": "navigation",
+          "name": "Primary",
+          "box": {
+            "x": 16,
+            "y": 100,
+            "width": 358,
+            "height": 44
+          }
+        },
+        {
+          "role": "main",
+          "name": null,
+          "box": {
+            "x": 16,
+            "y": 176,
+            "width": 358,
+            "height": 446
+          }
+        },
+        {
+          "role": "contentinfo",
+          "name": null,
+          "box": {
+            "x": 16,
+            "y": 662,
+            "width": 358,
+            "height": 142
+          }
+        }
+      ],
+      "stepMarkers": {
+        "ariaCurrentStep": false,
+        "text": null,
+        "current": null,
+        "total": null,
+        "progressbar": false,
+        "stepList": false
+      },
+      "styles": {
+        "sampled": 61,
+        "fontSizes": {
+          "14px": 10,
+          "26px": 1,
+          "12px": 9,
+          "24px": 1,
+          "16px": 1,
+          "12.5px": 1,
+          "13px": 1
+        },
+        "fontFamilies": {
+          "Optima, Futura, \"Century Gothic\", \"URW Gothic\", \"Avenir Next\", -apple-system, \"Segoe UI\", sans-serif": 14,
+          "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, \"URW Palladio L\", Georgia, serif": 3,
+          "\"SF Mono\", \"JetBrains Mono\", Menlo, Consolas, \"Liberation Mono\", monospace": 7
+        },
+        "textColors": {
+          "rgb(255, 255, 255)": 1,
+          "rgb(18, 22, 43)": 12,
+          "rgb(125, 82, 0)": 3,
+          "rgb(54, 61, 99)": 7,
+          "rgb(82, 90, 130)": 1
+        },
+        "spacing": {
+          "32px": 2,
+          "16px": 16,
+          "40px": 2,
+          "8px": 10,
+          "14.4px": 2,
+          "24px": 9,
+          "12px": 19,
+          "6px": 4,
+          "-16px": 2,
+          "4px": 5,
+          "-1px": 2,
+          "20px": 2
+        }
+      },
+      "contrastSamples": [],
+      "audits": {
+        "engines": {
+          "axe": {
+            "engine": "axe",
+            "version": "4.14.1",
+            "sec": 0.073081,
+            "violations": [],
+            "rawPath": null,
+            "error": null
+          },
+          "ibm": null
+        },
+        "contrast": {
+          "wcag2Failures": 0,
+          "apcaFailures": 0,
+          "failing": []
+        }
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "964ed265c63169d8",
+      "to": null,
+      "action": {
+        "type": "click",
+        "controlKey": "link|Docs|1",
+        "value": "https://mdostal.github.io/auriga/"
+      },
+      "label": "click link \"Docs\"",
+      "activated": false,
+      "risk": "outbound",
+      "targetUrl": "https://mdostal.github.io/auriga/",
+      "note": "link leaves the app (https://mdostal.github.io)"
+    },
+    {
+      "from": "964ed265c63169d8",
+      "to": null,
+      "action": {
+        "type": "click",
+        "controlKey": "link|GitHub|1",
+        "value": "https://github.com/mdostal/auriga"
+      },
+      "label": "click link \"GitHub\"",
+      "activated": false,
+      "risk": "outbound",
+      "targetUrl": "https://github.com/mdostal/auriga",
+      "note": "link leaves the app (https://github.com)"
+    }
+  ]
+}

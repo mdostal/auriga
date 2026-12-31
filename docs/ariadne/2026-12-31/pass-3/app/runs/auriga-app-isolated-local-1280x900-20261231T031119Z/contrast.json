@@ -1,0 +1,402 @@
+{
+  "contrastVersion": 2,
+  "snapshotId": "auriga-app-isolated-local-1280x900-20261231T031119Z",
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "rules": [
+    "color-contrast"
+  ],
+  "startedAt": "2026-12-31T03:11:24.049Z",
+  "finishedAt": "2026-12-31T03:11:27.826Z",
+  "skipped": {
+    "no-entry-url": 0,
+    "off-origin": 0,
+    "excluded-route": 0,
+    "robots": 0,
+    "blocked": 0
+  },
+  "blockedRequests": 4,
+  "states": {
+    "964ed265c63169d8": {
+      "light": {
+        "status": "ok",
+        "skip": null,
+        "match": "exact",
+        "failures": 0,
+        "needsReview": 0,
+        "nodes": [],
+        "error": null,
+        "checkedAt": "2026-12-31T03:11:24.049Z",
+        "uiLaws": {
+          "viewport": {
+            "width": 1280,
+            "height": 900
+          },
+          "colours": [
+            {
+              "hex": "#f6f7fb",
+              "share": 0.9811,
+              "chroma": 0.005
+            },
+            {
+              "hex": "#aab2d0",
+              "share": 0.008,
+              "chroma": 0.044
+            }
+          ],
+          "actions": [
+            {
+              "name": "Auriga — home",
+              "tag": "a",
+              "box": {
+                "x": 192,
+                "y": 32,
+                "width": 296,
+                "height": 46
+              },
+              "fill": "#f4f5fa",
+              "fillShare": 0.86,
+              "surround": "#f4f5fa",
+              "ratio": 1,
+              "apca": 0
+            },
+            {
+              "name": "Docs",
+              "tag": "a",
+              "box": {
+                "x": 877,
+                "y": 43,
+                "width": 31,
+                "height": 24
+              },
+              "fill": "#f4f5fa",
+              "fillShare": 0.7,
+              "surround": "#f4f5fa",
+              "ratio": 1,
+              "apca": 0
+            },
+            {
+              "name": "GitHub",
+              "tag": "a",
+              "box": {
+                "x": 925,
+                "y": 43,
+                "width": 45,
+                "height": 24
+              },
+              "fill": "#f4f5fa",
+              "fillShare": 0.68,
+              "surround": "#f4f5fa",
+              "ratio": 1,
+              "apca": 0
+            },
+            {
+              "name": "Day chart",
+              "tag": "button",
+              "box": {
+                "x": 986,
+                "y": 38,
+                "width": 102,
+                "height": 34
+              },
+              "fill": "#f4f5fa",
+              "fillShare": 0.88,
+              "surround": "#f4f5fa",
+              "ratio": 1,
+              "apca": 0
+            },
+            {
+              "name": "Epics",
+              "tag": "a",
+              "box": {
+                "x": 192,
+                "y": 102,
+                "width": 55,
+                "height": 39
+              },
+              "fill": "#f4f5fa",
+              "fillShare": 0.88,
+              "surround": "#f4f5fa",
+              "ratio": 1,
+              "apca": 0
+            },
+            {
+              "name": "Activity",
+              "tag": "a",
+              "box": {
+                "x": 251,
+                "y": 102,
+                "width": 70,
+                "height": 39
+              },
+              "fill": "#f4f5fa",
+              "fillShare": 0.9,
+              "surround": "#f4f5fa",
+              "ratio": 1,
+              "apca": 0
+            },
+            {
+              "name": "Connect an agent — let Claude Code or Codex query this board over MCP",
+              "tag": "summary",
+              "box": {
+                "x": 193,
+                "y": 775,
+                "width": 894,
+                "height": 44
+              },
+              "fill": "#ffffff",
+              "fillShare": 0.94,
+              "surround": "#f4f5fa",
+              "ratio": 1.09,
+              "apca": 0
+            },
+            {
+              "name": "",
+              "tag": "button",
+              "box": {
+                "x": 1016,
+                "y": 836,
+                "width": 55,
+                "height": 37
+              },
+              "fill": "#f4f5fa",
+              "fillShare": 1,
+              "surround": "#f4f5fa",
+              "ratio": 1,
+              "apca": 0
+            },
+            {
+              "name": "Docs",
+              "tag": "a",
+              "box": {
+                "x": 474,
+                "y": 836,
+                "width": 27,
+                "height": 24
+              },
+              "fill": "#f4f5fa",
+              "fillShare": 0.72,
+              "surround": "#f4f5fa",
+              "ratio": 1,
+              "apca": 0
+            },
+            {
+              "name": "GitHub",
+              "tag": "a",
+              "box": {
+                "x": 520,
+                "y": 836,
+                "width": 39,
+                "height": 24
+              },
+              "fill": "#f4f5fa",
+              "fillShare": 0.7,
+              "surround": "#f4f5fa",
+              "ratio": 1,
+              "apca": 0
+            }
+          ],
+          "actionsSeen": 10
+        },
+        "uiLawsError": null
+      },
+      "dark": {
+        "status": "ok",
+        "skip": null,
+        "match": "exact",
+        "failures": 0,
+        "needsReview": 0,
+        "nodes": [],
+        "error": null,
+        "checkedAt": "2026-12-31T03:11:26.143Z",
+        "uiLaws": {
+          "viewport": {
+            "width": 1280,
+            "height": 900
+          },
+          "colours": [
+            {
+              "hex": "#0a0d18",
+              "share": 0.9799,
+              "chroma": 0.024
+            },
+            {
+              "hex": "#39426d",
+              "share": 0.0071,
+              "chroma": 0.074
+            }
+          ],
+          "actions": [
+            {
+              "name": "Auriga — home",
+              "tag": "a",
+              "box": {
+                "x": 192,
+                "y": 32,
+                "width": 296,
+                "height": 46
+              },
+              "fill": "#0a0d18",
+              "fillShare": 0.86,
+              "surround": "#0a0d18",
+              "ratio": 1,
+              "apca": 0
+            },
+            {
+              "name": "Docs",
+              "tag": "a",
+              "box": {
+                "x": 877,
+                "y": 43,
+                "width": 31,
+                "height": 24
+              },
+              "fill": "#0a0d18",
+              "fillShare": 0.68,
+              "surround": "#0a0d18",
+              "ratio": 1,
+              "apca": 0
+            },
+            {
+              "name": "GitHub",
+              "tag": "a",
+              "box": {
+                "x": 925,
+                "y": 43,
+                "width": 45,
+                "height": 24
+              },
+              "fill": "#0a0d18",
+              "fillShare": 0.67,
+              "surround": "#0a0d18",
+              "ratio": 1,
+              "apca": 0
+            },
+            {
+              "name": "Day chart",
+              "tag": "button",
+              "box": {
+                "x": 986,
+                "y": 38,
+                "width": 102,
+                "height": 34
+              },
+              "fill": "#0a0d18",
+              "fillShare": 0.89,
+              "surround": "#0a0d18",
+              "ratio": 1,
+              "apca": 0
+            },
+            {
+              "name": "Epics",
+              "tag": "a",
+              "box": {
+                "x": 192,
+                "y": 102,
+                "width": 55,
+                "height": 39
+              },
+              "fill": "#0a0d18",
+              "fillShare": 0.87,
+              "surround": "#0a0d18",
+              "ratio": 1,
+              "apca": 0
+            },
+            {
+              "name": "Activity",
+              "tag": "a",
+              "box": {
+                "x": 251,
+                "y": 102,
+                "width": 70,
+                "height": 39
+              },
+              "fill": "#0a0d18",
+              "fillShare": 0.9,
+              "surround": "#0a0d18",
+              "ratio": 1,
+              "apca": 0
+            },
+            {
+              "name": "Connect an agent — let Claude Code or Codex query this board over MCP",
+              "tag": "summary",
+              "box": {
+                "x": 193,
+                "y": 775,
+                "width": 894,
+                "height": 44
+              },
+              "fill": "#10152a",
+              "fillShare": 0.94,
+              "surround": "#0a0d18",
+              "ratio": 1.07,
+              "apca": 0
+            },
+            {
+              "name": "",
+              "tag": "button",
+              "box": {
+                "x": 1016,
+                "y": 836,
+                "width": 55,
+                "height": 37
+              },
+              "fill": "#0a0d18",
+              "fillShare": 1,
+              "surround": "#0a0d18",
+              "ratio": 1,
+              "apca": 0
+            },
+            {
+              "name": "Docs",
+              "tag": "a",
+              "box": {
+                "x": 474,
+                "y": 836,
+                "width": 27,
+                "height": 24
+              },
+              "fill": "#0a0d18",
+              "fillShare": 0.71,
+              "surround": "#0a0d18",
+              "ratio": 1,
+              "apca": 0
+            },
+            {
+              "name": "GitHub",
+              "tag": "a",
+              "box": {
+                "x": 520,
+                "y": 836,
+                "width": 39,
+                "height": 24
+              },
+              "fill": "#0a0d18",
+              "fillShare": 0.7,
+              "surround": "#0a0d18",
+              "ratio": 1,
+              "apca": 0
+            }
+          ],
+          "actionsSeen": 10
+        },
+        "uiLawsError": null
+      }
+    }
+  },
+  "coverage": {
+    "states": 1,
+    "themes": {
+      "light": {
+        "audited": 1,
+        "failures": 0
+      },
+      "dark": {
+        "audited": 1,
+        "failures": 0
+      }
+    }
+  }
+}

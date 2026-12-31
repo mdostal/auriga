@@ -1,0 +1,39 @@
+{
+  "featuresVersion": 1,
+  "snapshotId": "auriga-app-isolated-local-390x844-20261231T030426Z",
+  "graphHash": "53968dde853b93dce0ee5f3c693687070dae8fd4b797befdcabda2f107370891",
+  "derivedAt": "2026-12-31T03:04:29.652Z",
+  "features": [
+    {
+      "id": "/epics|epics",
+      "name": "Epics",
+      "routePrefix": "/epics",
+      "navLabel": "Epics",
+      "states": [],
+      "flows": [],
+      "coverage": {
+        "complete": 0,
+        "partial": 0,
+        "unexplored": 0,
+        "ratio": 0
+      }
+    },
+    {
+      "id": "/activity|activity",
+      "name": "Activity",
+      "routePrefix": "/activity",
+      "navLabel": "Activity",
+      "states": [],
+      "flows": [],
+      "coverage": {
+        "complete": 0,
+        "partial": 0,
+        "unexplored": 0,
+        "ratio": 0
+      }
+    }
+  ],
+  "unassigned": [
+    "964ed265c63169d8"
+  ]
+}

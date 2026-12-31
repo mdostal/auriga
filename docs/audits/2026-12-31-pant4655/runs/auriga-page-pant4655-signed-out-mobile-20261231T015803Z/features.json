@@ -1,0 +1,42 @@
+{
+  "featuresVersion": 1,
+  "snapshotId": "auriga-page-pant4655-signed-out-mobile-20261231T015803Z",
+  "graphHash": "7714ba53cd7b6d1970c99602e7b219a6ec6f15a8bbd36f0fdf4537193df307d1",
+  "derivedAt": "2026-12-31T01:58:22.091Z",
+  "features": [
+    {
+      "id": "/|preview",
+      "name": "Preview",
+      "routePrefix": "/",
+      "navLabel": "Preview",
+      "states": [
+        "4da166e25a7b5388",
+        "1e4a14eda58dcabd"
+      ],
+      "flows": [],
+      "coverage": {
+        "complete": 0,
+        "partial": 2,
+        "unexplored": 0,
+        "ratio": 0
+      }
+    },
+    {
+      "id": "/docs|docs",
+      "name": "Docs",
+      "routePrefix": "/docs",
+      "navLabel": "Docs",
+      "states": [
+        "6491fb62bf62ae18"
+      ],
+      "flows": [],
+      "coverage": {
+        "complete": 0,
+        "partial": 1,
+        "unexplored": 0,
+        "ratio": 0
+      }
+    }
+  ],
+  "unassigned": []
+}

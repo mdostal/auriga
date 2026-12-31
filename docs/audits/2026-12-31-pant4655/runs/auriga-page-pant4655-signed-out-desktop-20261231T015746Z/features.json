@@ -1,0 +1,41 @@
+{
+  "featuresVersion": 1,
+  "snapshotId": "auriga-page-pant4655-signed-out-desktop-20261231T015746Z",
+  "graphHash": "b2fa51c8aa91c873abf1b7e53f4df0231b3c7451c12cbed6e53fc1070189c132",
+  "derivedAt": "2026-12-31T01:58:02.998Z",
+  "features": [
+    {
+      "id": "/|preview",
+      "name": "Preview",
+      "routePrefix": "/",
+      "navLabel": "Preview",
+      "states": [
+        "4da166e25a7b5388"
+      ],
+      "flows": [],
+      "coverage": {
+        "complete": 0,
+        "partial": 1,
+        "unexplored": 0,
+        "ratio": 0
+      }
+    },
+    {
+      "id": "/docs|docs",
+      "name": "Docs",
+      "routePrefix": "/docs",
+      "navLabel": "Docs",
+      "states": [
+        "5a9b56a5a59ee79a"
+      ],
+      "flows": [],
+      "coverage": {
+        "complete": 0,
+        "partial": 1,
+        "unexplored": 0,
+        "ratio": 0
+      }
+    }
+  ],
+  "unassigned": []
+}

@@ -1,0 +1,44 @@
+{
+  "featuresVersion": 1,
+  "snapshotId": "auriga-app-pant4655-signed-out-mobile-20261231T020227Z",
+  "graphHash": "eb670606307180e40efe9d385e70fbe48f305675b24fd7f224e68090b73fce4e",
+  "derivedAt": "2026-12-31T02:02:44.343Z",
+  "features": [
+    {
+      "id": "/epics|epics",
+      "name": "Epics",
+      "routePrefix": "/epics",
+      "navLabel": "Epics",
+      "states": [
+        "fd9ead4245c9b989"
+      ],
+      "flows": [],
+      "coverage": {
+        "complete": 0,
+        "partial": 1,
+        "unexplored": 0,
+        "ratio": 0
+      }
+    },
+    {
+      "id": "/activity|activity",
+      "name": "Activity",
+      "routePrefix": "/activity",
+      "navLabel": "Activity",
+      "states": [
+        "d6e0b9bd6a2cb4d7"
+      ],
+      "flows": [],
+      "coverage": {
+        "complete": 0,
+        "partial": 1,
+        "unexplored": 0,
+        "ratio": 0
+      }
+    }
+  ],
+  "unassigned": [
+    "964ed265c63169d8",
+    "ceef2086e109354c"
+  ]
+}

@@ -1,0 +1,906 @@
+{
+  "kind": "supplementary-interaction-probes",
+  "notAnAriadneScore": true,
+  "rows": [
+    {
+      "width": 390,
+      "colorScheme": "light",
+      "reducedMotion": "no-preference",
+      "action": "Select second demo tab",
+      "samples": [
+        {
+          "afterWaitMs": 0,
+          "animations": [
+            {
+              "name": "color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "draw",
+              "state": "running",
+              "duration": 1600
+            },
+            {
+              "name": "twinkle",
+              "state": "running",
+              "duration": 3600
+            },
+            {
+              "name": "twinkle",
+              "state": "running",
+              "duration": 3600
+            },
+            {
+              "name": "twinkle",
+              "state": "running",
+              "duration": 3600
+            },
+            {
+              "name": "twinkle",
+              "state": "running",
+              "duration": 3600
+            },
+            {
+              "name": "rise",
+              "state": "running",
+              "duration": 220
+            },
+            {
+              "name": "flow",
+              "state": "running",
+              "duration": 1400
+            },
+            {
+              "name": "flow",
+              "state": "running",
+              "duration": 1400
+            }
+          ]
+        },
+        {
+          "afterWaitMs": 80,
+          "animations": [
+            {
+              "name": "color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "transform",
+              "state": "running",
+              "duration": 420
+            },
+            {
+              "name": "transform",
+              "state": "running",
+              "duration": 420
+            },
+            {
+              "name": "color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "draw",
+              "state": "running",
+              "duration": 1600
+            },
+            {
+              "name": "twinkle",
+              "state": "running",
+              "duration": 3600
+            },
+            {
+              "name": "twinkle",
+              "state": "running",
+              "duration": 3600
+            },
+            {
+              "name": "twinkle",
+              "state": "running",
+              "duration": 3600
+            },
+            {
+              "name": "twinkle",
+              "state": "running",
+              "duration": 3600
+            },
+            {
+              "name": "rise",
+              "state": "running",
+              "duration": 220
+            },
+            {
+              "name": "flow",
+              "state": "running",
+              "duration": 1400
+            },
+            {
+              "name": "flow",
+              "state": "running",
+              "duration": 1400
+            }
+          ]
+        },
+        {
+          "afterWaitMs": 350,
+          "animations": [
+            {
+              "name": "transform",
+              "state": "running",
+              "duration": 420
+            },
+            {
+              "name": "transform",
+              "state": "running",
+              "duration": 420
+            },
+            {
+              "name": "draw",
+              "state": "running",
+              "duration": 1600
+            },
+            {
+              "name": "twinkle",
+              "state": "running",
+              "duration": 3600
+            },
+            {
+              "name": "twinkle",
+              "state": "running",
+              "duration": 3600
+            },
+            {
+              "name": "twinkle",
+              "state": "running",
+              "duration": 3600
+            },
+            {
+              "name": "twinkle",
+              "state": "running",
+              "duration": 3600
+            },
+            {
+              "name": "flow",
+              "state": "running",
+              "duration": 1400
+            },
+            {
+              "name": "flow",
+              "state": "running",
+              "duration": 1400
+            }
+          ]
+        }
+      ],
+      "state": {
+        "url": "http://127.0.0.1:43901/",
+        "title": "Auriga — the router god of Pantheon",
+        "scrollWidth": 390,
+        "viewport": 390,
+        "headings": [
+          "Every ticket, to the right lane.",
+          "A board you can read at a glance",
+          "Routing you can reason about",
+          "One cycle, start to finish",
+          "Running in about a minute"
+        ],
+        "dialogs": [],
+        "focus": "<button role=\"tab\" id=\"t-story\" aria-selected=\"true\" aria-controls=\"p-story\" tabindex=\"0\" type=\"button\">Story</button>"
+      },
+      "errors": []
+    },
+    {
+      "width": 390,
+      "colorScheme": "light",
+      "reducedMotion": "reduce",
+      "action": "Select second demo tab",
+      "samples": [
+        {
+          "afterWaitMs": 0,
+          "animations": []
+        },
+        {
+          "afterWaitMs": 80,
+          "animations": []
+        },
+        {
+          "afterWaitMs": 350,
+          "animations": []
+        }
+      ],
+      "state": {
+        "url": "http://127.0.0.1:43901/",
+        "title": "Auriga — the router god of Pantheon",
+        "scrollWidth": 390,
+        "viewport": 390,
+        "headings": [
+          "Every ticket, to the right lane.",
+          "A board you can read at a glance",
+          "Routing you can reason about",
+          "One cycle, start to finish",
+          "Running in about a minute"
+        ],
+        "dialogs": [],
+        "focus": "<button role=\"tab\" id=\"t-story\" aria-selected=\"true\" aria-controls=\"p-story\" tabindex=\"0\" type=\"button\">Story</button>"
+      },
+      "errors": []
+    },
+    {
+      "width": 390,
+      "colorScheme": "dark",
+      "reducedMotion": "no-preference",
+      "action": "Select second demo tab",
+      "samples": [
+        {
+          "afterWaitMs": 0,
+          "animations": [
+            {
+              "name": "color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "draw",
+              "state": "running",
+              "duration": 1600
+            },
+            {
+              "name": "twinkle",
+              "state": "running",
+              "duration": 3600
+            },
+            {
+              "name": "twinkle",
+              "state": "running",
+              "duration": 3600
+            },
+            {
+              "name": "twinkle",
+              "state": "running",
+              "duration": 3600
+            },
+            {
+              "name": "twinkle",
+              "state": "running",
+              "duration": 3600
+            },
+            {
+              "name": "rise",
+              "state": "running",
+              "duration": 220
+            },
+            {
+              "name": "flow",
+              "state": "running",
+              "duration": 1400
+            },
+            {
+              "name": "flow",
+              "state": "running",
+              "duration": 1400
+            }
+          ]
+        },
+        {
+          "afterWaitMs": 80,
+          "animations": [
+            {
+              "name": "color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "draw",
+              "state": "running",
+              "duration": 1600
+            },
+            {
+              "name": "twinkle",
+              "state": "running",
+              "duration": 3600
+            },
+            {
+              "name": "twinkle",
+              "state": "running",
+              "duration": 3600
+            },
+            {
+              "name": "twinkle",
+              "state": "running",
+              "duration": 3600
+            },
+            {
+              "name": "twinkle",
+              "state": "running",
+              "duration": 3600
+            },
+            {
+              "name": "rise",
+              "state": "running",
+              "duration": 220
+            },
+            {
+              "name": "flow",
+              "state": "running",
+              "duration": 1400
+            },
+            {
+              "name": "flow",
+              "state": "running",
+              "duration": 1400
+            }
+          ]
+        },
+        {
+          "afterWaitMs": 350,
+          "animations": [
+            {
+              "name": "color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "transform",
+              "state": "running",
+              "duration": 420
+            },
+            {
+              "name": "transform",
+              "state": "running",
+              "duration": 420
+            },
+            {
+              "name": "draw",
+              "state": "running",
+              "duration": 1600
+            },
+            {
+              "name": "twinkle",
+              "state": "running",
+              "duration": 3600
+            },
+            {
+              "name": "twinkle",
+              "state": "running",
+              "duration": 3600
+            },
+            {
+              "name": "twinkle",
+              "state": "running",
+              "duration": 3600
+            },
+            {
+              "name": "twinkle",
+              "state": "running",
+              "duration": 3600
+            },
+            {
+              "name": "rise",
+              "state": "running",
+              "duration": 220
+            },
+            {
+              "name": "flow",
+              "state": "running",
+              "duration": 1400
+            },
+            {
+              "name": "flow",
+              "state": "running",
+              "duration": 1400
+            }
+          ]
+        }
+      ],
+      "state": {
+        "url": "http://127.0.0.1:43901/",
+        "title": "Auriga — the router god of Pantheon",
+        "scrollWidth": 390,
+        "viewport": 390,
+        "headings": [
+          "Every ticket, to the right lane.",
+          "A board you can read at a glance",
+          "Routing you can reason about",
+          "One cycle, start to finish",
+          "Running in about a minute"
+        ],
+        "dialogs": [],
+        "focus": "<button role=\"tab\" id=\"t-story\" aria-selected=\"true\" aria-controls=\"p-story\" tabindex=\"0\" type=\"button\">Story</button>"
+      },
+      "errors": []
+    },
+    {
+      "width": 390,
+      "colorScheme": "dark",
+      "reducedMotion": "reduce",
+      "action": "Select second demo tab",
+      "samples": [
+        {
+          "afterWaitMs": 0,
+          "animations": []
+        },
+        {
+          "afterWaitMs": 80,
+          "animations": []
+        },
+        {
+          "afterWaitMs": 350,
+          "animations": []
+        }
+      ],
+      "state": {
+        "url": "http://127.0.0.1:43901/",
+        "title": "Auriga — the router god of Pantheon",
+        "scrollWidth": 390,
+        "viewport": 390,
+        "headings": [
+          "Every ticket, to the right lane.",
+          "A board you can read at a glance",
+          "Routing you can reason about",
+          "One cycle, start to finish",
+          "Running in about a minute"
+        ],
+        "dialogs": [],
+        "focus": "<button role=\"tab\" id=\"t-story\" aria-selected=\"true\" aria-controls=\"p-story\" tabindex=\"0\" type=\"button\">Story</button>"
+      },
+      "errors": []
+    },
+    {
+      "width": 1280,
+      "colorScheme": "light",
+      "reducedMotion": "no-preference",
+      "action": "Select second demo tab",
+      "samples": [
+        {
+          "afterWaitMs": 0,
+          "animations": [
+            {
+              "name": "color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "draw",
+              "state": "running",
+              "duration": 1600
+            },
+            {
+              "name": "twinkle",
+              "state": "running",
+              "duration": 3600
+            },
+            {
+              "name": "twinkle",
+              "state": "running",
+              "duration": 3600
+            },
+            {
+              "name": "twinkle",
+              "state": "running",
+              "duration": 3600
+            },
+            {
+              "name": "twinkle",
+              "state": "running",
+              "duration": 3600
+            },
+            {
+              "name": "rise",
+              "state": "running",
+              "duration": 220
+            },
+            {
+              "name": "flow",
+              "state": "running",
+              "duration": 1400
+            }
+          ]
+        },
+        {
+          "afterWaitMs": 80,
+          "animations": [
+            {
+              "name": "color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "draw",
+              "state": "running",
+              "duration": 1600
+            },
+            {
+              "name": "twinkle",
+              "state": "running",
+              "duration": 3600
+            },
+            {
+              "name": "twinkle",
+              "state": "running",
+              "duration": 3600
+            },
+            {
+              "name": "twinkle",
+              "state": "running",
+              "duration": 3600
+            },
+            {
+              "name": "twinkle",
+              "state": "running",
+              "duration": 3600
+            },
+            {
+              "name": "rise",
+              "state": "running",
+              "duration": 220
+            },
+            {
+              "name": "flow",
+              "state": "running",
+              "duration": 1400
+            }
+          ]
+        },
+        {
+          "afterWaitMs": 350,
+          "animations": [
+            {
+              "name": "color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "transform",
+              "state": "running",
+              "duration": 420
+            },
+            {
+              "name": "transform",
+              "state": "running",
+              "duration": 420
+            },
+            {
+              "name": "draw",
+              "state": "running",
+              "duration": 1600
+            },
+            {
+              "name": "twinkle",
+              "state": "running",
+              "duration": 3600
+            },
+            {
+              "name": "twinkle",
+              "state": "running",
+              "duration": 3600
+            },
+            {
+              "name": "twinkle",
+              "state": "running",
+              "duration": 3600
+            },
+            {
+              "name": "twinkle",
+              "state": "running",
+              "duration": 3600
+            },
+            {
+              "name": "rise",
+              "state": "running",
+              "duration": 220
+            },
+            {
+              "name": "flow",
+              "state": "running",
+              "duration": 1400
+            }
+          ]
+        }
+      ],
+      "state": {
+        "url": "http://127.0.0.1:43901/",
+        "title": "Auriga — the router god of Pantheon",
+        "scrollWidth": 1280,
+        "viewport": 1280,
+        "headings": [
+          "Every ticket, to the right lane.",
+          "A board you can read at a glance",
+          "Routing you can reason about",
+          "One cycle, start to finish",
+          "Running in about a minute"
+        ],
+        "dialogs": [],
+        "focus": "<button role=\"tab\" id=\"t-story\" aria-selected=\"true\" aria-controls=\"p-story\" tabindex=\"0\" type=\"button\">Story</button>"
+      },
+      "errors": []
+    },
+    {
+      "width": 1280,
+      "colorScheme": "light",
+      "reducedMotion": "reduce",
+      "action": "Select second demo tab",
+      "samples": [
+        {
+          "afterWaitMs": 0,
+          "animations": []
+        },
+        {
+          "afterWaitMs": 80,
+          "animations": []
+        },
+        {
+          "afterWaitMs": 350,
+          "animations": []
+        }
+      ],
+      "state": {
+        "url": "http://127.0.0.1:43901/",
+        "title": "Auriga — the router god of Pantheon",
+        "scrollWidth": 1280,
+        "viewport": 1280,
+        "headings": [
+          "Every ticket, to the right lane.",
+          "A board you can read at a glance",
+          "Routing you can reason about",
+          "One cycle, start to finish",
+          "Running in about a minute"
+        ],
+        "dialogs": [],
+        "focus": "<button role=\"tab\" id=\"t-story\" aria-selected=\"true\" aria-controls=\"p-story\" tabindex=\"0\" type=\"button\">Story</button>"
+      },
+      "errors": []
+    },
+    {
+      "width": 1280,
+      "colorScheme": "dark",
+      "reducedMotion": "no-preference",
+      "action": "Select second demo tab",
+      "samples": [
+        {
+          "afterWaitMs": 0,
+          "animations": [
+            {
+              "name": "color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "draw",
+              "state": "running",
+              "duration": 1600
+            },
+            {
+              "name": "twinkle",
+              "state": "running",
+              "duration": 3600
+            },
+            {
+              "name": "twinkle",
+              "state": "running",
+              "duration": 3600
+            },
+            {
+              "name": "twinkle",
+              "state": "running",
+              "duration": 3600
+            },
+            {
+              "name": "twinkle",
+              "state": "running",
+              "duration": 3600
+            },
+            {
+              "name": "rise",
+              "state": "running",
+              "duration": 220
+            },
+            {
+              "name": "flow",
+              "state": "running",
+              "duration": 1400
+            }
+          ]
+        },
+        {
+          "afterWaitMs": 80,
+          "animations": [
+            {
+              "name": "color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "transform",
+              "state": "running",
+              "duration": 420
+            },
+            {
+              "name": "transform",
+              "state": "running",
+              "duration": 420
+            },
+            {
+              "name": "color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "draw",
+              "state": "running",
+              "duration": 1600
+            },
+            {
+              "name": "twinkle",
+              "state": "running",
+              "duration": 3600
+            },
+            {
+              "name": "twinkle",
+              "state": "running",
+              "duration": 3600
+            },
+            {
+              "name": "twinkle",
+              "state": "running",
+              "duration": 3600
+            },
+            {
+              "name": "twinkle",
+              "state": "running",
+              "duration": 3600
+            },
+            {
+              "name": "rise",
+              "state": "running",
+              "duration": 220
+            },
+            {
+              "name": "flow",
+              "state": "running",
+              "duration": 1400
+            }
+          ]
+        },
+        {
+          "afterWaitMs": 350,
+          "animations": [
+            {
+              "name": "transform",
+              "state": "running",
+              "duration": 420
+            },
+            {
+              "name": "transform",
+              "state": "running",
+              "duration": 420
+            },
+            {
+              "name": "draw",
+              "state": "running",
+              "duration": 1600
+            },
+            {
+              "name": "twinkle",
+              "state": "running",
+              "duration": 3600
+            },
+            {
+              "name": "twinkle",
+              "state": "running",
+              "duration": 3600
+            },
+            {
+              "name": "twinkle",
+              "state": "running",
+              "duration": 3600
+            },
+            {
+              "name": "twinkle",
+              "state": "running",
+              "duration": 3600
+            },
+            {
+              "name": "flow",
+              "state": "running",
+              "duration": 1400
+            }
+          ]
+        }
+      ],
+      "state": {
+        "url": "http://127.0.0.1:43901/",
+        "title": "Auriga — the router god of Pantheon",
+        "scrollWidth": 1280,
+        "viewport": 1280,
+        "headings": [
+          "Every ticket, to the right lane.",
+          "A board you can read at a glance",
+          "Routing you can reason about",
+          "One cycle, start to finish",
+          "Running in about a minute"
+        ],
+        "dialogs": [],
+        "focus": "<button role=\"tab\" id=\"t-story\" aria-selected=\"true\" aria-controls=\"p-story\" tabindex=\"0\" type=\"button\">Story</button>"
+      },
+      "errors": []
+    },
+    {
+      "width": 1280,
+      "colorScheme": "dark",
+      "reducedMotion": "reduce",
+      "action": "Select second demo tab",
+      "samples": [
+        {
+          "afterWaitMs": 0,
+          "animations": []
+        },
+        {
+          "afterWaitMs": 80,
+          "animations": []
+        },
+        {
+          "afterWaitMs": 350,
+          "animations": []
+        }
+      ],
+      "state": {
+        "url": "http://127.0.0.1:43901/",
+        "title": "Auriga — the router god of Pantheon",
+        "scrollWidth": 1280,
+        "viewport": 1280,
+        "headings": [
+          "Every ticket, to the right lane.",
+          "A board you can read at a glance",
+          "Routing you can reason about",
+          "One cycle, start to finish",
+          "Running in about a minute"
+        ],
+        "dialogs": [],
+        "focus": "<button role=\"tab\" id=\"t-story\" aria-selected=\"true\" aria-controls=\"p-story\" tabindex=\"0\" type=\"button\">Story</button>"
+      },
+      "errors": []
+    }
+  ]
+}
