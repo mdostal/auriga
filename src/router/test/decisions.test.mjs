@@ -172,7 +172,9 @@ const REQUIRED_FIELDS = [
   'schema', 'ts', 'tenant_id', 'instance_id', 'identifier', 'pass', 'action', 'agent', 'runtime', 'lane',
   'reason', 'candidates', 'caps', 'dry_run', 'error',
   // schema 2 (PANT-2965)
-  'work_class', 'priority', 'classification_source',
+  'work_class', 'priority', 'classification_source', 'tier_pin',
+  // auriga#281/#282
+  'route_enforcement', 'unbound_agents',
   'route_decision_id', 'route_verdict', 'chosen_lane', 'tier_served', 'route_agreement',
 ];
 const ROUTE_KEYS = ['route_decision_id', 'route_verdict', 'chosen_lane', 'tier_served', 'route_agreement'];
@@ -448,8 +450,10 @@ test('routeFields: not asked is all null; a verdict-less answer is a route', () 
 
 test('classificationFields: classifyWork()\'s shape, nulls when absent', () => {
   assert.deepEqual(classificationFields({ work_class: 'security', priority: 'p0', source: 'label' }),
-    { work_class: 'security', priority: 'p0', classification_source: 'label' });
-  assert.deepEqual(classificationFields(null), { work_class: null, priority: null, classification_source: null });
+    { work_class: 'security', priority: 'p0', classification_source: 'label', tier_pin: null });
+  assert.deepEqual(classificationFields({ work_class: 'architecture', priority: 'p1', source: 'label', tier_pin: 'premium' }),
+    { work_class: 'architecture', priority: 'p1', classification_source: 'label', tier_pin: 'premium' });
+  assert.deepEqual(classificationFields(null), { work_class: null, priority: null, classification_source: null, tier_pin: null });
 });
 
 // ---- dry run ----------------------------------------------------------------
