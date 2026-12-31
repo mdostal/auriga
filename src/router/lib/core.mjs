@@ -28,6 +28,7 @@ import { getEligibleAgentsByTreePath } from './tree-aware.mjs';
 import { computeProjectInflight, projectWipReason } from './project-wip.mjs';
 import { parsePriorityConfig, effectivePriority, interleaveByShare, recordShare, shareBand } from './priority-order.mjs';
 import { classifyWork, parseWorkClassRules, parseRouteConfig } from './classify-work.mjs';
+import { laneForAgent, agentsForLane, candidateLanes } from './route-lanes.mjs';
 import { PLANNING_AGENT, NOT_A_SEED_LABEL, labelNames, planningAgentFor, isExplicitSeed, claimingRunner } from './runner-registry.mjs';
 import {
   assignedIdleGiveUp, isDeclinedRun, isFounderClaimed, founderClaimMarkers, runOutputText,
@@ -51,6 +52,7 @@ export {
 };
 export { isPrMerged };
 export { classifyWork, parseWorkClassRules, parseRouteConfig };
+export { laneForAgent, agentsForLane, candidateLanes };
 export { computeProjectInflight, projectWipReason };
 export {
   assignedIdleGiveUp, isDeclinedRun, isFounderClaimed, founderClaimMarkers, runOutputText,

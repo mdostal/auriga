@@ -113,7 +113,9 @@ export function withLaneState(cfg, snapshot, now = Date.now()) {
   const stale = Boolean(snapshot.error);
   const ageS = laneStateAgeS(snapshot);
   const agents = Object.fromEntries(Object.entries(cfg.AGENTS).map(([name, agent]) => {
-    const laneId = cfg.AGENT_LANES?.[name] ?? (agent?.id ? cfg.AGENT_LANES?.[agent.id] : undefined);
+    // PANT-4626: an explicit AGENTS[name].heimdall_lane wins (lib/route-lanes.mjs laneForAgent).
+    const explicitLane = typeof agent?.heimdall_lane === 'string' && agent.heimdall_lane.trim() ? agent.heimdall_lane.trim() : undefined;
+    const laneId = explicitLane ?? cfg.AGENT_LANES?.[name] ?? (agent?.id ? cfg.AGENT_LANES?.[agent.id] : undefined);
     const lane = lanes.get(laneId);
     const out = (l) => !laneEnabled(l) && !(stale && resetPassed(l, now));
     const fallbacks = (cfg.LANE_FALLBACKS && laneId && cfg.LANE_FALLBACKS[laneId]) || [];
