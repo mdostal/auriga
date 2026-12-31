@@ -486,7 +486,15 @@ export function createPantheonV2L2SpawnAdapter(cfg = {}) {
   // whatever ran it.
   // PANT-4768: nor is it kept for an agent whose lane is picked per run. The
   // runtime asked Heimdall itself and reports the lane that really paid.
-  function selectRoute(identifier, taskType, executedLane, { workClass, complexity, agent, pass, perRunLane = false } = {}) {
+  // auriga#282: the v2 route contract (heimdall#136). `priority` ('p0'..'p3'),
+  // `tierPin`, `candidateLanes` (non-empty array), `queuedSince` (ISO) and
+  // `attempt` are each sent only when supplied; core-api passes them through to
+  // Heimdall's /route. Sending any of priority/tier_pin/candidate_lanes switches
+  // Heimdall to its class policy (queue/downgrade verdicts, class_policy block).
+  function selectRoute(identifier, taskType, executedLane, {
+    workClass, complexity, agent, pass, perRunLane = false,
+    priority, tierPin, candidateLanes, queuedSince, attempt,
+  } = {}) {
     const p = routePass(pass || taskType);
     const key = decisionKey(identifier, p);
     _decisions.delete(key);
@@ -495,19 +503,34 @@ export function createPantheonV2L2SpawnAdapter(cfg = {}) {
       const body = { task_id: identifier, task_type: taskType };
       if (workClass) body.work_class = workClass;
       if (complexity) body.complexity = complexity;
+      if (priority) body.priority = priority;
+      if (tierPin) body.tier_pin = tierPin;
+      if (Array.isArray(candidateLanes) && candidateLanes.length) body.candidate_lanes = [...candidateLanes];
+      if (queuedSince) body.queued_since = queuedSince;
+      if (Number.isInteger(attempt) && attempt >= 0) body.attempt = attempt;
       const res = run('POST', '/api/route/select', body);
-      const chosenLane = res && (res.chosen_lane || res.lane_id);
-      if (res && res.decision_id && !perRunLane && executedLane && chosenLane === executedLane) {
-        _decisions.set(key, {
-          decision_id: res.decision_id, chosen_lane: chosenLane, dispatched_lane: executedLane,
-          agent: agent || null, pass: p, at: now(),
-        });
-      }
+      bindRoute(identifier, p, res, executedLane, { agent, perRunLane });
       return res;
     } catch (e) {
       process.stderr.write(`pantheon-v2-l2: selectRoute(${identifier}) failed: ${e.message}\n`);
       return null;
     }
+  }
+
+  // Keeps `route` (a selectRoute() answer) as the decision for identifier#pass
+  // when Heimdall chose the lane that runs the work (see selectRoute above).
+  // auriga#282: enforced routing asks before the agent is picked (executedLane
+  // unknown, so nothing is kept) and binds the answer here once it is.
+  // Returns whether it kept the decision.
+  function bindRoute(identifier, pass, route, executedLane, { agent, perRunLane = false } = {}) {
+    const p = routePass(pass);
+    const chosenLane = route && (route.chosen_lane || route.lane_id);
+    if (!route || !route.decision_id || perRunLane || !executedLane || chosenLane !== executedLane) return false;
+    _decisions.set(decisionKey(identifier, p), {
+      decision_id: route.decision_id, chosen_lane: chosenLane, dispatched_lane: executedLane,
+      agent: agent || null, pass: p, at: now(),
+    });
+    return true;
   }
 
   // This identifier's stored decisions as [key, record], optionally only one
@@ -571,6 +594,7 @@ export function createPantheonV2L2SpawnAdapter(cfg = {}) {
     rerunIssue,
     unassignIssue,
     selectRoute,
+    bindRoute,
     reportRouteOutcome,
     pendingRouteOutcomes,
     writesReady: makeWritesReady(adapterTokenSource(cfg)),

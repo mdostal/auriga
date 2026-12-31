@@ -24,12 +24,16 @@ export const DECISION_REASONS = Object.freeze([
   'hive_story', 'tree_attachment', 'project_lane', 'default_lane', 'methodology_lane', 'seed_planning',
   'registry_runner', 'existing_assignee', ...REVIEW_TIERS.map((t) => `review_tier_${t}`),
   'no_local_route', 'project_route_child',
+  // dispatch on a Heimdall downgrade verdict (enforced routing, auriga#282)
+  'premium_downgrade',
   // skip: dispatchEligible() guards
   'max_assign', 'pass_cap', 'waiting_on_blockers', 'agent_parked', 'seed', 'runtime_blocked',
   'assignee_runtime_blocked', 'per_cycle_per_agent_cap',
   // skip: pass-local
   'no_capacity', 'no_capable_lane', 'no_available_lane', 'give_up_max_attempts', 'unknown_child', 'child_unreachable',
   'disk_backoff',
+  // skip: Heimdall's verdict (enforced routing, auriga#282)
+  'premium_queued', 'route_unavailable', 'route_lane_no_agent',
 ]);
 
 const REASON_SET = new Set(DECISION_REASONS);
@@ -111,7 +115,7 @@ function str(v) {
 }
 
 // The classification fields. `classification` is classifyWork()'s shape
-// ({ work_class, priority, source }, auriga#279) or null when nothing
+// ({ work_class, priority, source, tier_pin }, auriga#279) or null when nothing
 // classified the ticket.
 export function classificationFields(classification) {
   const c = classification && typeof classification === 'object' ? classification : {};
@@ -119,6 +123,18 @@ export function classificationFields(classification) {
     work_class: str(c.work_class),
     priority: str(c.priority),
     classification_source: str(c.source ?? c.classification_source),
+    tier_pin: str(c.tier_pin),
+  };
+}
+
+// The routing-mode fields (auriga#281/#282). `routeEnforcement` is the
+// ROUTE_ENFORCEMENT mode the decision was made under (null when the caller
+// didn't say). `unboundAgents` are the lane candidates with no heimdall_lane,
+// left out of the `candidate_lanes` Heimdall was sent.
+export function routingFields({ routeEnforcement = null, unboundAgents = null } = {}) {
+  return {
+    route_enforcement: str(routeEnforcement),
+    unbound_agents: Array.isArray(unboundAgents) ? unboundAgents.filter((n) => typeof n === 'string') : [],
   };
 }
 
@@ -155,7 +171,7 @@ export function routeFields({ asked = false, route = null, executedLane = null, 
     route_decision_id: str(route.decision_id),
     route_verdict: verdict,
     chosen_lane: chosenLane,
-    tier_served: ran ? str(route.tier_served) || str(route.tier) : null,
+    tier_served: ran ? str(route.tier_served) || str(route.class_policy?.tier_served) || str(route.tier) : null,
     route_agreement: agreement,
   };
 }
@@ -166,7 +182,7 @@ export function buildDecision({
   now = Date.now(), tenantId = null, instanceId = null,
   identifier, pass, action, agent = null, runtime = null, lane = null,
   reason, candidates = [], caps = null, dryRun = false, error = null,
-  classification = null, route = null,
+  classification = null, route = null, routeEnforcement = null, unboundAgents = null,
 }) {
   return {
     schema: DECISION_SCHEMA_VERSION,
@@ -185,6 +201,7 @@ export function buildDecision({
     dry_run: Boolean(dryRun),
     error: error ? String(error.message ?? error) : null,
     ...classificationFields(classification),
+    ...routingFields({ routeEnforcement, unboundAgents }),
     ...(route ? { ...NO_ROUTE_FIELDS, ...route } : NO_ROUTE_FIELDS),
   };
 }

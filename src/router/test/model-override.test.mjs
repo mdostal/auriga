@@ -323,7 +323,8 @@ test('MODEL_OVERRIDE.enabled=false: the verdict is ignored and dispatch is uncha
 
 test('PANT-2326: a complex issue sends complexity=complex + work_class=build and dispatches Heimdall\'s Fable with no model_swap', async () => {
   const { agent, project, fixtureCfg } = fixture();
-  const optsCfg = { ...fixtureCfg, AGENTS: { ...fixtureCfg.AGENTS, [agent]: { ...fixtureCfg.AGENTS[agent], model: OPUS } } };
+  // ROUTE_ENFORCEMENT=off keeps the pre-auriga#282 request exactly.
+  const optsCfg = { ...fixtureCfg, ROUTE_ENFORCEMENT: 'off', AGENTS: { ...fixtureCfg.AGENTS, [agent]: { ...fixtureCfg.AGENTS[agent], model: OPUS } } };
   const issue = { ...makeIssue(project), metadata: { complexity: 'complex' } };
   const { backlog, spawn, calls } = mockAdapters([issue], optsCfg.AGENTS, [selectionVerdict(FABLE, 'build', 'complex')]);
   const log = createLogSink();
@@ -346,7 +347,12 @@ test('PANT-2326: an ordinary issue sends complexity=standard and dispatches Heim
 
   await cycle({ backlog, spawn, cfg: fixtureCfg, log, sleep: NOOP_SLEEP, readLaneState: laneUp, now: NOW });
 
-  assert.deepEqual(calls.selectRoute[0].opts, { workClass: 'build', complexity: 'standard', agent: 'auriga-dev', pass: 'build' });
+  // Advisory (the default) adds the v2 fields: the classification's priority
+  // and the candidate agents' lanes (auriga#282).
+  assert.deepEqual(calls.selectRoute[0].opts, {
+    workClass: 'build', priority: 'p2', candidateLanes: ['claude@fixture'],
+    complexity: 'standard', agent: 'auriga-dev', pass: 'build',
+  });
   assert.deepEqual(calls.assign[0].args, [issue.identifier, agent, { model: OPUS }]);
 });
 

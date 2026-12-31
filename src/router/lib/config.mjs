@@ -26,6 +26,7 @@ import {
 } from './config-substrate.mjs';
 import { loadExternalConfig, warnDeprecatedConfigKeys } from './config-loader.mjs';
 import { parsePriorityConfig } from './priority-order.mjs';
+import { parseRouteConfig } from './classify-work.mjs';
 const _ext = loadExternalConfig();
 export const AGENT_LANES = _ext.AGENT_LANES ?? {};
 // PANT-3357: who routes in_review tickets and changes-requested hand-backs on
@@ -111,6 +112,37 @@ export const PRIORITY_ORDER = (() => {
     process.exit(1);
   }
 })();
+
+// PANT-4626 (auriga#279/#282): work classification and how far Auriga obeys
+// Heimdall's route verdict. AURIGA_CONFIG keys:
+//   WORK_CLASS_RULES          per-class {labels, keywords, priority, pinned};
+//                             a key replaces that class's default rule (see
+//                             lib/classify-work.mjs DEFAULT_WORK_CLASS_RULES).
+//   ROUTE_ENFORCEMENT         off | advisory (default) | enforced. Env
+//                             AURIGA_ROUTE_ENFORCEMENT wins.
+//                               off       today's behavior, v1 route request.
+//                               advisory  today's pick; the route request
+//                                         carries the v2 fields and the
+//                                         decision record logs agreement.
+//                               enforced  ask Heimdall before picking; route/
+//                                         downgrade restrict the pick to that
+//                                         lane's agents, queue skips the
+//                                         ticket (premium_queued).
+//   ROUTE_UNAVAILABLE_PINNED  skip | fallback (default): enforced mode, pinned
+//                             work, Heimdall says no_route or can't be asked.
+//                             Env AURIGA_ROUTE_UNAVAILABLE_PINNED wins.
+// A bad value fails closed (exit 1), like PRIORITY_ORDER.
+const _routeCfg = (() => {
+  try {
+    return parseRouteConfig(_ext, process.env);
+  } catch (e) {
+    process.stderr.write(`[auriga] AURIGA_CONFIG: ${e.message}\n`);
+    process.exit(1);
+  }
+})();
+export const WORK_CLASS_RULES = _routeCfg.WORK_CLASS_RULES;
+export const ROUTE_ENFORCEMENT = _routeCfg.ROUTE_ENFORCEMENT;
+export const ROUTE_UNAVAILABLE_PINNED = _routeCfg.ROUTE_UNAVAILABLE_PINNED;
 
 // PANT-2102: the router's declared timers (the rule is that nothing polls; a
 // timer that stays is listed, with its interval and its off switch, like

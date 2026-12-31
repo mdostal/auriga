@@ -157,8 +157,11 @@ enums live in `lib/decisions.mjs`.
   "dry_run": false,
   "error": null,
   "work_class": "build",
-  "priority": null,
-  "classification_source": "pass",
+  "priority": "p2",
+  "classification_source": "default",
+  "tier_pin": null,
+  "route_enforcement": "advisory",
+  "unbound_agents": [],
   "route_decision_id": "rd-01J...",
   "route_verdict": "route",
   "chosen_lane": "claude-auriga-opus",
@@ -180,26 +183,30 @@ Every field is always present. A field is `null` when it doesn't apply, never mi
 | `agent` / `runtime` | Who it went to. `null` for hand-offs and for skips made before an agent was picked. |
 | `lane` | The issue's project lane name. |
 | `reason` | Why, from the enum below. |
-| `candidates` | Every lane agent considered: the chosen one has `selected: true`, and each rejected one has a `skip` reason (`agent_offline`, `agent_at_capacity`, `runtime_at_capacity`, `runtime_blocked`, `per_cycle_per_agent_cap`, `unknown_agent`, or `lower_ranked` for an agent that was eligible but lost the load/lane-order tiebreak). Passes that rerun the current assignee list just that agent. |
+| `candidates` | Every lane agent considered: the chosen one has `selected: true`, and each rejected one has a `skip` reason (`agent_offline`, `agent_at_capacity`, `runtime_at_capacity`, `runtime_blocked`, `per_cycle_per_agent_cap`, `unknown_agent`, `lower_ranked` for an agent that was eligible but lost the load/lane-order tiebreak, or `not_route_lane` for an eligible agent enforced routing ruled out because it is not bound to Heimdall's `chosen_lane`). Passes that rerun the current assignee list just that agent. |
 | `caps` | Headroom at decision time, before this dispatch was counted. `agent_inflight` + `agent_queued` / `agent_max_inflight`, `agent_cycle_assigns` / `per_cycle_per_agent`, `runtime_inflight` + `runtime_queued` / `runtime_cap`, and `assigned` / `max_assign` (the cycle-wide cap). `*_inflight` counts running issues plus this cycle's dispatches. `*_queued` counts assigned `todo` issues with a live run the runtime hasn't started yet (PANT-1158): they hold a slot until the runtime is done with them. An assigned `todo` with no run (the dispatch dead-zone) holds none. A `null` cap means uncapped. |
 | `dry_run` | `true` on a `--dry-run` cycle. A dry run emits the same decisions the live cycle would, at the point it would dispatch. |
 | `error` | The adapter error message when the dispatch or hand-off failed, else `null`. |
-| `work_class` | What kind of work the ticket is. Until ticket classification (auriga#279) lands this is the class Heimdall is already sent: `review` on the review pass, `planning` when the planning agent takes it, else `build`. |
-| `priority` | The ticket's priority (`p0`–`p3`) once classification supplies one; `null` today. |
-| `classification_source` | Where `work_class`/`priority` came from. `pass` = derived from the pass and agent (today's only source); classification adds its own (e.g. `label`). |
+| `work_class` | What kind of work the ticket is, from `classifyWork()` (auriga#279, see [Work classification and route enforcement](#work-classification-and-route-enforcement-auriga279-281-282)): `release` \| `security` \| `architecture` \| `incident` \| `review` \| `build` \| `test` \| `docs`. The review pass is `review`; a seed going to the planning agent is `architecture`. |
+| `priority` | The ticket's priority, `p0`–`p3`: a `priority:pN`/`pN` label, else the board priority, else the class default, else `p2`. |
+| `classification_source` | Where `work_class` came from: `pass` (review pass), `seed`, `label`, `keyword` (title), or `default` (no match, so `build`). |
+| `tier_pin` | `premium` when the ticket carries `model:opus`, `model:fable` or `tier:premium`, else `null`. |
+| `route_enforcement` | The `ROUTE_ENFORCEMENT` mode the decision was made under: `off` \| `advisory` \| `enforced`. |
+| `unbound_agents` | Candidate agents with no Heimdall lane, left out of the request's `candidate_lanes` (auriga#281). `[]` when every candidate is bound or Heimdall wasn't asked with candidates. |
 | `route_decision_id` | Heimdall's `decision_id` for this dispatch (the id outcomes are reported against), else `null`. |
-| `route_verdict` | Heimdall's verdict: `route` \| `queue` \| `downgrade` \| `no_route`, or `error` when Auriga asked and got no answer (facade down, a throw). An answer without `verdict` counts as `route`. `null` when Auriga didn't ask: skips, reruns, hand-offs, and adapters with no `selectRoute`. Today Heimdall is asked only on an `assign`, after the agent is picked. |
+| `route_verdict` | Heimdall's verdict: `route` \| `queue` \| `downgrade` \| `no_route`, or `error` when Auriga asked and got no answer (facade down, a throw). An answer without `verdict` counts as `route`. `null` when Auriga didn't ask: skips, reruns, hand-offs, and adapters with no `selectRoute`. In `off`/`advisory` Heimdall is asked on an `assign`, after the agent is picked; in `enforced` on the build pass it is asked before the pick, and its verdict is recorded on skips too. |
 | `chosen_lane` | The lane Heimdall's verdict is for (`chosen_lane`, else `lane_id`). Compare with `executed_lane`, the lane of the agent that got the work. |
-| `tier_served` | The tier the work ran on, from the verdict's `tier_served` (else `tier`). Only set when it ran on a `route` or `downgrade`; `null` for a held queue, `no_route`, `error`, or when Heimdall names no tier. |
-| `route_agreement` | Advisory mode: did Auriga's own pick match Heimdall's? `route`/`downgrade`: `chosen_lane === executed_lane` (`null` if either is unknown). `queue`: `true` when Auriga held the task, `false` when it dispatched anyway (a queue with no reset time). `null` for `no_route`, `error` and not asked. The agreement rate over `route_agreement != null` records is the advisory-to-enforced readiness signal (heimdall#132). |
+| `tier_served` | The tier the work ran on, from the verdict's `tier_served` (else `class_policy.tier_served`, else `tier`). Only set when it ran on a `route` or `downgrade`; `null` for a held queue, `no_route`, `error`, or when Heimdall names no tier. |
+| `route_agreement` | Advisory mode: did Auriga's own pick match Heimdall's? `route`/`downgrade`: `chosen_lane === executed_lane` (`null` if either is unknown). `queue`: `true` when Auriga held the task (a hold, or an enforced `premium_queued` skip), `false` when it dispatched anyway (a queue with no reset time, or any class-policy queue in advisory). `null` for `no_route`, `error` and not asked. The agreement rate over `route_agreement != null` records is the advisory-to-enforced readiness signal (heimdall#132). |
 
 `reason` values:
 
 | Group | Values |
 |---|---|
-| Dispatch | `project_lane`, `default_lane` (project has no lane of its own), `methodology_lane` (no project lane, and the story declares a methodology/skill not every `DEFAULT_LANE` agent can run — see `RUNTIME_CAPABILITIES`), `hive_story` (hive lane), `tree_attachment` (`TREE_AGENT_ATTACHMENTS`), `seed_planning` (seed routed to the planning agent, from pantheon-v2's runner registry when it names one), `registry_runner` (a ticket a non-seed runner in pantheon-v2's runner registry claims by label, e.g. `change` -> `change-applier`; see `lib/runner-registry.mjs`), `existing_assignee` (a rerun on the current assignee), `review_tier_full` / `review_tier_light` / `review_tier_backend` / `review_tier_standard` (review, by squad tier), `no_local_route` (hand-up), `project_route_child` (hand-down). |
+| Dispatch | `project_lane`, `default_lane` (project has no lane of its own), `methodology_lane` (no project lane, and the story declares a methodology/skill not every `DEFAULT_LANE` agent can run — see `RUNTIME_CAPABILITIES`), `hive_story` (hive lane), `tree_attachment` (`TREE_AGENT_ATTACHMENTS`), `seed_planning` (seed routed to the planning agent, from pantheon-v2's runner registry when it names one), `registry_runner` (a ticket a non-seed runner in pantheon-v2's runner registry claims by label, e.g. `change` -> `change-applier`; see `lib/runner-registry.mjs`), `existing_assignee` (a rerun on the current assignee), `review_tier_full` / `review_tier_light` / `review_tier_backend` / `review_tier_standard` (review, by squad tier), `premium_downgrade` (enforced routing: Heimdall downgraded the work to a lower-tier lane and the pick was made among that lane's agents), `no_local_route` (hand-up), `project_route_child` (hand-down). |
 | Guard skips (`dispatchEligible()`) | `max_assign`, `pass_cap`, `agent_parked`, `seed`, `runtime_blocked`, `assignee_runtime_blocked`, `per_cycle_per_agent_cap`. |
 | Other skips | `no_capacity` (no lane agent free), `no_capable_lane` (no `DEFAULT_LANE`/`HIVE_LANE` agent can run the story's declared methodology/skills), `give_up_max_attempts` (zombie/review retry cap reached, parked for a human: status `blocked`, `blocked_reason`, and the explanation in metadata `blocked_note`, never a comment, PANT-1461), `agent-task-active` on an assign error (the agent already has a fresh queued/running task on the issue, so Multica would enqueue a second one; logged as `dispatch_skip_active_task`, PANT-1461), `unknown_child` / `child_unreachable` (hand-down config rejected), `disk_backoff` (core-api `GET /api/disk` returned 503 with `disk.backoff`; new assigns, cascade, zombie recovery and assigned-idle reruns are skipped, reviews and unassigns are not, PANT-1235). |
+| Route skips (`ROUTE_ENFORCEMENT=enforced`) | `premium_queued` (Heimdall queued the work; it takes no slot, so the next ticket gets it), `route_unavailable` (no route or no answer on pinned work with `ROUTE_UNAVAILABLE_PINNED=skip`), `route_lane_no_agent` (Heimdall chose a lane no eligible agent is bound to, or none of them has room). |
 
 `skip` records are rate-limited to one per issue per
 `CAPS.decisionSkipWindowCycles` cycles (default 10), so an issue a guard
@@ -210,6 +217,68 @@ of the same decision and doesn't emit a second record.
 
 The older `route` event is kept alongside `decision` for build picks, because
 `cycle_summary`'s `passes.routed` count reads it (`passForEvent()`).
+
+### Work classification and route enforcement (auriga#279, #281, #282)
+
+**Classification.** `classifyWork(issue, cfg)` (`lib/classify-work.mjs`) is
+pure and reads only the ticket the backlog adapter returned. The review pass
+is `review` and a seed is `architecture`. Otherwise the first class, in
+`incident, security, release, architecture, review, test, docs, build` order,
+whose labels match (a rule label, `class:<name>` or `work:<name>`), then the
+first whose keywords appear in the title, else `build`. Priority: a
+`priority:pN`/`pN` label (the most urgent wins), else the board priority
+(`urgent`/`high`/`medium`/`low` map to p0..p3), else the class default (`incident`
+p0, `security` and `release` p1), else `p2`. `model:opus`, `model:fable` and
+`tier:premium` labels pin the tier to `premium`; pinned work is a pinned
+class (`incident`, `security`, `release` by default) or a premium pin.
+
+Override the rules with `WORK_CLASS_RULES` in `AURIGA_CONFIG`. Each class
+given replaces that class's whole default rule (omitted keys mean no labels, no
+keywords, no default priority, not pinned); classes not given keep their
+defaults, and new classes are matched after the default ones:
+
+```json
+{ "WORK_CLASS_RULES": { "incident": { "labels": ["incident", "sev1"], "keywords": ["outage"], "priority": "p0", "pinned": true } } }
+```
+
+A malformed rule (a bad class name, an unknown key, a priority outside
+`p0`..`p3`, labels/keywords not a string list, a non-boolean `pinned`, or no
+`build` class) fails closed: the router exits at startup.
+
+**Lanes.** An `AGENTS` entry may carry `heimdall_lane` (auriga#281); without
+it the agent's lane comes from `AGENT_LANES` / the derived lane map as above.
+`laneForAgent()` and `agentsForLane()` (`lib/route-lanes.mjs`) read that one
+binding. An agent with no lane is left out of `candidate_lanes` and listed in
+the decision's `unbound_agents`. Lane discovery goes through core-api only.
+
+**Enforcement.** `ROUTE_ENFORCEMENT` (`AURIGA_CONFIG`, or env
+`AURIGA_ROUTE_ENFORCEMENT`, which wins) sets what Heimdall's verdict does:
+
+| Mode | Request to `POST /api/route/select` | Effect |
+|---|---|---|
+| `off` | Today's: `work_class` (`review`/`planning`/`build`), `complexity`, agent, pass. | None beyond today's model override and queue hold. |
+| `advisory` (default) | v2: adds `work_class` from `classifyWork()`, `priority`, `tier_pin`, `candidate_lanes`, `queued_since`, `attempt`. | Auriga's pick never changes; `route_agreement` records whether Heimdall agreed. A class-policy `queue` (one carrying `class_policy`) is logged as `route_advisory_queue` and **not** turned into a hold. |
+| `enforced` | v2, asked on the build pass **before** the agent is picked, with the lanes of every eligible agent. | `route`/`downgrade`: pick only among eligible agents bound to `chosen_lane` (`premium_downgrade` on a downgrade). `queue`: skip with `premium_queued`; the slot goes to the next ticket. `no_route` or no answer: today's pick, unless the work is pinned and `ROUTE_UNAVAILABLE_PINNED=skip` (then `route_unavailable`). |
+
+`ROUTE_UNAVAILABLE_PINNED` is `fallback` (default) or `skip` (env
+`AURIGA_ROUTE_UNAVAILABLE_PINNED` wins). An unknown value of either key fails
+closed at startup.
+
+A `premium_queued` skip records issue metadata `auriga_route_queued_since`
+(first time queued) and `auriga_route_attempt` (times asked), sent back as
+`queued_since` / `attempt` so Heimdall can age the work; both are cleared
+(`""`) when the ticket is assigned. In enforced mode the gate covers the build
+pass only: seeds (routed to the planning agent), cascade, zombie and review
+passes are asked after the pick as in advisory, and a `--dry-run` cycle never
+asks before the pick (asking would record Heimdall decisions nothing runs).
+The verdict an enforced pick used is bound to the run (`bindRoute`) when its
+lane is the executed one.
+
+Rollout: run `advisory` for at least a day, read the agreement rate from the
+decision records (`route_agreement` over records where it is non-null), then
+switch to `enforced`. Premium work needs Multica agents bound to premium
+(Opus/Fable) Heimdall lanes; prefer a dedicated agent per role and tier over
+swapping `--model` on one agent.
 
 ### Heartbeat + container healthcheck
 

@@ -172,7 +172,9 @@ const REQUIRED_FIELDS = [
   'schema', 'ts', 'tenant_id', 'instance_id', 'identifier', 'pass', 'action', 'agent', 'runtime', 'lane',
   'reason', 'candidates', 'caps', 'dry_run', 'error',
   // schema 2 (PANT-2965)
-  'work_class', 'priority', 'classification_source',
+  'work_class', 'priority', 'classification_source', 'tier_pin',
+  // auriga#281/#282
+  'route_enforcement', 'unbound_agents',
   'route_decision_id', 'route_verdict', 'chosen_lane', 'tier_served', 'route_agreement',
 ];
 const ROUTE_KEYS = ['route_decision_id', 'route_verdict', 'chosen_lane', 'tier_served', 'route_agreement'];
@@ -362,9 +364,13 @@ test('schema 2: an assign records the route verdict, tier served and agreement',
     Object.fromEntries(ROUTE_KEYS.map((k) => [k, d[k]])),
     { route_decision_id: 'dec-1', route_verdict: 'route', chosen_lane: 'lane-build-a', tier_served: 'premium', route_agreement: true },
   );
+  // auriga#279: classifyWork() on the ticket; no class label, keyword or
+  // board priority, so build at the p2 default.
   assert.equal(d.work_class, 'build');
-  assert.equal(d.priority, null);
-  assert.equal(d.classification_source, 'pass');
+  assert.equal(d.priority, 'p2');
+  assert.equal(d.classification_source, 'default');
+  assert.equal(d.tier_pin, null);
+  assert.equal(d.route_enforcement, 'advisory');
 });
 
 test('schema 2: advisory disagreement — Heimdall chose another lane, Auriga kept its pick', async () => {
@@ -422,17 +428,19 @@ test('schema 2: a skip record carries the classification and null route fields',
   assertWellFormed(d);
   assert.equal(d.action, 'skip');
   assert.equal(d.work_class, 'build');
-  assert.equal(d.classification_source, 'pass');
+  assert.equal(d.classification_source, 'default');
   for (const k of ROUTE_KEYS) assert.equal(d[k], null, k);
 });
 
-test('schema 2: work_class follows the pass and agent (review, planning)', async () => {
+test('schema 2: work_class follows the pass and agent (review pass -> review, seed -> architecture)', async () => {
   const review = SCENARIOS['review-dispatch'].make();
   const [r] = decisionsFor(await runCycle(review), review.subject);
   assert.equal(r.work_class, 'review');
+  assert.equal(r.classification_source, 'pass');
   const seed = SCENARIOS['build-seed'].make();
   const [p] = decisionsFor(await runCycle(seed), seed.subject);
-  assert.equal(p.work_class, 'planning');
+  assert.equal(p.work_class, 'architecture');
+  assert.equal(p.classification_source, 'seed');
 });
 
 test('routeFields: not asked is all null; a verdict-less answer is a route', () => {
@@ -448,8 +456,10 @@ test('routeFields: not asked is all null; a verdict-less answer is a route', () 
 
 test('classificationFields: classifyWork()\'s shape, nulls when absent', () => {
   assert.deepEqual(classificationFields({ work_class: 'security', priority: 'p0', source: 'label' }),
-    { work_class: 'security', priority: 'p0', classification_source: 'label' });
-  assert.deepEqual(classificationFields(null), { work_class: null, priority: null, classification_source: null });
+    { work_class: 'security', priority: 'p0', classification_source: 'label', tier_pin: null });
+  assert.deepEqual(classificationFields({ work_class: 'architecture', priority: 'p1', source: 'label', tier_pin: 'premium' }),
+    { work_class: 'architecture', priority: 'p1', classification_source: 'label', tier_pin: 'premium' });
+  assert.deepEqual(classificationFields(null), { work_class: null, priority: null, classification_source: null, tier_pin: null });
 });
 
 // ---- dry run ----------------------------------------------------------------
