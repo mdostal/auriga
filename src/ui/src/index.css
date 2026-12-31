@@ -258,6 +258,8 @@
 }
 
 
+footer a { display: inline-flex; align-items: center; min-height: 24px; }
+
 @media (max-width: 639px) {
   header :is(a, button), nav[aria-label="Primary"] a, footer a, .skip-link {
     min-height: 44px; min-width: 44px;
