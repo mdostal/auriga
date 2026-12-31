@@ -1,0 +1,201 @@
+{
+  "schema": 1,
+  "kind": "ariadne-quality-findings",
+  "rules_version": "1.1.0",
+  "run": "auriga-app-isolated-local-390x844-20261231T024809Z",
+  "target": "auriga-app",
+  "member": {
+    "name": "390x844",
+    "width": 390,
+    "height": 844
+  },
+  "signed_in": false,
+  "facts": "stored+live",
+  "findings": [
+    {
+      "id": "q-30475bb8ec53",
+      "state": "964ed265c63169d8",
+      "path": "/",
+      "check": "target-size",
+      "class": "decisive",
+      "severity": "minor",
+      "boxes": [
+        {
+          "x": 334,
+          "y": 32,
+          "width": 40,
+          "height": 44
+        }
+      ],
+      "tiles": [
+        0
+      ],
+      "controls": [
+        "button|Day chart|0"
+      ],
+      "evidence": "button \"Day chart\" 40x44 px, under the 44 px touch target"
+    },
+    {
+      "id": "q-da8965e7ab85",
+      "state": "964ed265c63169d8",
+      "path": "/",
+      "check": "target-size",
+      "class": "decisive",
+      "severity": "minor",
+      "boxes": [
+        {
+          "x": 75,
+          "y": 100,
+          "width": 70,
+          "height": 39
+        }
+      ],
+      "tiles": [
+        0
+      ],
+      "controls": [
+        "link|Activity|0"
+      ],
+      "evidence": "link \"Activity\" 70x39 px, under the 44 px touch target"
+    },
+    {
+      "id": "q-08d808099217",
+      "state": "964ed265c63169d8",
+      "path": "/",
+      "check": "target-size",
+      "class": "decisive",
+      "severity": "minor",
+      "boxes": [
+        {
+          "x": 16,
+          "y": 35,
+          "width": 123,
+          "height": 38
+        }
+      ],
+      "tiles": [
+        0
+      ],
+      "controls": [
+        "link|Auriga — home|0"
+      ],
+      "evidence": "link \"Auriga — home\" 123x38 px, under the 44 px touch target"
+    },
+    {
+      "id": "q-9305059926e7",
+      "state": "964ed265c63169d8",
+      "path": "/",
+      "check": "target-size",
+      "class": "decisive",
+      "severity": "minor",
+      "boxes": [
+        {
+          "x": 298,
+          "y": 760,
+          "width": 27,
+          "height": 44
+        }
+      ],
+      "tiles": [
+        0
+      ],
+      "controls": [
+        "link|Docs|1"
+      ],
+      "evidence": "link \"Docs\" 27x44 px, under the 44 px touch target"
+    },
+    {
+      "id": "q-5d893315b9dd",
+      "state": "964ed265c63169d8",
+      "path": "/",
+      "check": "target-size",
+      "class": "decisive",
+      "severity": "minor",
+      "boxes": [
+        {
+          "x": 16,
+          "y": 100,
+          "width": 55,
+          "height": 39
+        }
+      ],
+      "tiles": [
+        0
+      ],
+      "controls": [
+        "link|Epics|0"
+      ],
+      "evidence": "link \"Epics\" 55x39 px, under the 44 px touch target"
+    },
+    {
+      "id": "q-240ba1afdb48",
+      "state": "964ed265c63169d8",
+      "path": "/",
+      "check": "target-size",
+      "class": "decisive",
+      "severity": "minor",
+      "boxes": [
+        {
+          "x": 335,
+          "y": 760,
+          "width": 39,
+          "height": 44
+        }
+      ],
+      "tiles": [
+        0
+      ],
+      "controls": [
+        "link|GitHub|1"
+      ],
+      "evidence": "link \"GitHub\" 39x44 px, under the 44 px touch target"
+    },
+    {
+      "id": "q-3deadd888cb2",
+      "state": "964ed265c63169d8",
+      "path": "/",
+      "check": "target-size",
+      "class": "decisive",
+      "severity": "minor",
+      "boxes": [
+        {
+          "x": 16,
+          "y": -64,
+          "width": 121,
+          "height": 37
+        }
+      ],
+      "tiles": [
+        0
+      ],
+      "controls": [
+        "link|Skip to content|0"
+      ],
+      "evidence": "link \"Skip to content\" 121x37 px, under the 44 px touch target"
+    },
+    {
+      "id": "q-39cae89119dd",
+      "state": "964ed265c63169d8",
+      "path": "/",
+      "check": "text-size",
+      "class": "decisive",
+      "severity": "minor",
+      "boxes": [],
+      "tiles": [],
+      "controls": [],
+      "evidence": "text under 0.75 rem (12 px): 11.5 px on 1 element"
+    }
+  ],
+  "undecided": {
+    "dead-end": {
+      "coverage": 1
+    }
+  },
+  "excluded": [
+    {
+      "state": "964ed265c63169d8",
+      "check": "clipped-text",
+      "reason": "inner-scroller"
+    }
+  ]
+}

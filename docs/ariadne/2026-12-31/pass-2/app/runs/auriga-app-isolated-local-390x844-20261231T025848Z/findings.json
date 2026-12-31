@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "kind": "ariadne-quality-findings",
+  "rules_version": "1.1.0",
+  "run": "auriga-app-isolated-local-390x844-20261231T025848Z",
+  "target": "auriga-app",
+  "member": {
+    "name": "390x844",
+    "width": 390,
+    "height": 844
+  },
+  "signed_in": false,
+  "facts": "stored+live",
+  "findings": [],
+  "undecided": {
+    "dead-end": {
+      "coverage": 1
+    }
+  },
+  "excluded": [
+    {
+      "state": "964ed265c63169d8",
+      "check": "clipped-text",
+      "reason": "inner-scroller"
+    }
+  ]
+}

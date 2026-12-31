@@ -1,3 +1,5 @@
+> Superseded by the completed three-pass audit in `docs/ariadne/2026-12-31/README.md`. The blockers below describe the earlier baseline only.
+
 # PANT-4655: partial baseline, not three-pass sign-off
 
 Captured 2026-12-31 UTC. Local checkout served from `docs/`.

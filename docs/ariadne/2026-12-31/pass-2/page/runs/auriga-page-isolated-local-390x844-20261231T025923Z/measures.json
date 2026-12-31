@@ -1,0 +1,268 @@
+{
+  "measuresVersion": 1,
+  "snapshotId": "auriga-page-isolated-local-390x844-20261231T025923Z",
+  "target": "auriga-page",
+  "role": "isolated-local",
+  "viewport": "390x844",
+  "contrastThemes": [
+    "light",
+    "dark"
+  ],
+  "config": {
+    "weights": {
+      "controls": 3,
+      "controlsAboveFold": 1,
+      "words": 2,
+      "sections": 1,
+      "fields": 2,
+      "requiredFields": 1,
+      "depth": 1,
+      "modals": 1,
+      "linksOut": 0.5,
+      "contrastFailures": 2
+    },
+    "scales": {
+      "controls": 60,
+      "controlsAboveFold": 25,
+      "words": 600,
+      "sections": 8,
+      "fields": 6,
+      "requiredFields": 4,
+      "depth": 3,
+      "modals": 2,
+      "linksOut": 10,
+      "contrastFailures": 5
+    },
+    "thresholds": {
+      "screen": {
+        "score": 55,
+        "controls": 100,
+        "controlsAboveFold": 40,
+        "words": 1500,
+        "fields": 12,
+        "contrastFailures": 10
+      },
+      "flow": {
+        "steps": 10,
+        "clicks": 10,
+        "typingFields": 8,
+        "screens": 6,
+        "resultMs": 3000
+      }
+    },
+    "flows": [],
+    "laws": {
+      "primaryActionsTarget": 1,
+      "primaryMinRatio": 3,
+      "accentMinChroma": 0.06,
+      "accentMaxShare": 0.15,
+      "progressMinSteps": 3
+    }
+  },
+  "screens": [
+    {
+      "stateId": "4da166e25a7b5388",
+      "route": "/",
+      "title": "Auriga — the router god of Pantheon",
+      "dialogs": [],
+      "controls": 36,
+      "controlsAboveFold": 12,
+      "controlsHidden": 3,
+      "words": 882,
+      "wordsEstimated": false,
+      "sections": 15,
+      "fields": 0,
+      "requiredFields": 0,
+      "optionalFields": 0,
+      "depth": 0,
+      "modals": 0,
+      "modalsOpen": 0,
+      "modalsReachable": 0,
+      "linksOut": 7,
+      "contrast": {
+        "light": 0,
+        "dark": 0
+      },
+      "contrastFailures": 0,
+      "score": 24.1,
+      "terms": [
+        {
+          "measure": "words",
+          "value": 882,
+          "weight": 2,
+          "scale": 600,
+          "normalized": 0.5951417004048583,
+          "points": 8.20885104006701
+        },
+        {
+          "measure": "controls",
+          "value": 36,
+          "weight": 3,
+          "scale": 60,
+          "normalized": 0.375,
+          "points": 7.758620689655173
+        },
+        {
+          "measure": "sections",
+          "value": 15,
+          "weight": 1,
+          "scale": 8,
+          "normalized": 0.6521739130434783,
+          "points": 4.497751124437781
+        },
+        {
+          "measure": "controlsAboveFold",
+          "value": 12,
+          "weight": 1,
+          "scale": 25,
+          "normalized": 0.32432432432432434,
+          "points": 2.2367194780987885
+        },
+        {
+          "measure": "linksOut",
+          "value": 7,
+          "weight": 0.5,
+          "scale": 10,
+          "normalized": 0.4117647058823529,
+          "points": 1.4198782961460445
+        },
+        {
+          "measure": "fields",
+          "value": 0,
+          "weight": 2,
+          "scale": 6,
+          "normalized": 0,
+          "points": 0
+        },
+        {
+          "measure": "requiredFields",
+          "value": 0,
+          "weight": 1,
+          "scale": 4,
+          "normalized": 0,
+          "points": 0
+        },
+        {
+          "measure": "depth",
+          "value": 0,
+          "weight": 1,
+          "scale": 3,
+          "normalized": 0,
+          "points": 0
+        },
+        {
+          "measure": "modals",
+          "value": 0,
+          "weight": 1,
+          "scale": 2,
+          "normalized": 0,
+          "points": 0
+        },
+        {
+          "measure": "contrastFailures",
+          "value": 0,
+          "weight": 2,
+          "scale": 5,
+          "normalized": 0,
+          "points": 0
+        }
+      ],
+      "heavy": false,
+      "heavyReasons": [],
+      "deadEnd": false,
+      "edgesNotRecorded": null,
+      "uiLaws": {
+        "primaryActions": {
+          "light": {
+            "count": 1,
+            "actions": [
+              {
+                "name": "Get started",
+                "fill": "#7d5200",
+                "surround": "#f4f5fa",
+                "ratio": 6.26,
+                "apca": 77.4
+              }
+            ],
+            "standout": {
+              "ratio": 6.26,
+              "nextRatio": 1
+            }
+          },
+          "dark": {
+            "count": 1,
+            "actions": [
+              {
+                "name": "Get started",
+                "fill": "#f3c667",
+                "surround": "#0a0d18",
+                "ratio": 12.07,
+                "apca": -75.5
+              }
+            ],
+            "standout": {
+              "ratio": 12.07,
+              "nextRatio": 1
+            }
+          }
+        },
+        "colourShare": {
+          "light": {
+            "top": [
+              {
+                "hex": "#f4f4f9",
+                "share": 0.8837,
+                "chroma": 0.007
+              },
+              {
+                "hex": "#7d5200",
+                "share": 0.047,
+                "chroma": 0.1
+              },
+              {
+                "hex": "#aab2d0",
+                "share": 0.0142,
+                "chroma": 0.044
+              }
+            ],
+            "dominant": 0.8837,
+            "secondary": 0.047,
+            "accent": 0.0068,
+            "accentColours": [
+              "#363d63"
+            ]
+          },
+          "dark": {
+            "top": [
+              {
+                "hex": "#0a0d18",
+                "share": 0.8832,
+                "chroma": 0.024
+              },
+              {
+                "hex": "#f3c667",
+                "share": 0.0469,
+                "chroma": 0.124
+              },
+              {
+                "hex": "#eef1fb",
+                "share": 0.0129,
+                "chroma": 0.014
+              }
+            ],
+            "dominant": 0.8832,
+            "secondary": 0.0469,
+            "accent": 0.0102,
+            "accentColours": [
+              "#39426d"
+            ]
+          }
+        },
+        "flags": []
+      }
+    }
+  ],
+  "flows": [],
+  "deadEnds": [],
+  "edgesNotRecorded": []
+}

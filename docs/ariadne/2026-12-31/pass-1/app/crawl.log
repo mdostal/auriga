@@ -1,0 +1,91 @@
+crawl set auriga-app-isolated-local-set-20261231T024809Z: 390x844 390x844, 1280x900 1280x900
+snapshot auriga-app-isolated-local-390x844-20261231T024809Z
+robots http://127.0.0.1:43911: robots.txt answered 200 (no group applies)
+  + state 964ed265c63169d8 d0 / (11 controls)
+  suggest 77785ac54b6d7e90 Connect an agent — let Claude Code or Codex query this board over MCP
+explore 964ed265c63169d8 d0 / (1 states, 1 queued, 2s, wall 2s, paused 0s)
+  depth cap 0: not expanding
+  sent: 112 requests let out of the browser, 0 not GET/HEAD/OPTIONS (by method, host and path; ids as :id, no query):
+    GET 127.0.0.1:43911/api/epics 4
+    GET 127.0.0.1:43911/ 3
+    GET 127.0.0.1:43911/:id 3
+    GET 127.0.0.1:43911/:id/:id/deps/clsx.js 3
+    GET 127.0.0.1:43911/:id/:id/deps/react_jsx-dev-runtime.js 3
+    GET 127.0.0.1:43911/:id/:id/deps/react-dom_client.js 3
+    GET 127.0.0.1:43911/:id/:id/deps/react-dom.js 3
+    GET 127.0.0.1:43911/:id/:id/deps/react.js 3
+    GET 127.0.0.1:43911/:id/:id/deps/rolldown-runtime-BvCyGRYZ.js 3
+    GET 127.0.0.1:43911/:id/:id/deps/tailwind-merge.js 3
+    GET 127.0.0.1:43911/:id/client 3
+    GET 127.0.0.1:43911/:id/vite/dist/client/env.mjs 3
+    GET 127.0.0.1:43911/src/App.jsx 3
+    GET 127.0.0.1:43911/src/components/ConnectAgent.jsx 3
+    GET 127.0.0.1:43911/src/components/DependencyConstellation.jsx 3
+    GET 127.0.0.1:43911/src/components/Link.jsx 3
+    GET 127.0.0.1:43911/src/components/Mark.jsx 3
+    GET 127.0.0.1:43911/src/components/PageHeader.jsx 3
+    GET 127.0.0.1:43911/src/components/ProgressBar.jsx 3
+    GET 127.0.0.1:43911/src/components/StateMessage.jsx 3
+    GET 127.0.0.1:43911/src/components/StatusBadge.jsx 3
+    GET 127.0.0.1:43911/src/components/ThemeToggle.jsx 3
+    GET 127.0.0.1:43911/src/components/ui/card.jsx 3
+    GET 127.0.0.1:43911/src/components/ui/table.jsx 3
+    GET 127.0.0.1:43911/src/index.css 3
+    GET 127.0.0.1:43911/src/lib/api.js 3
+    GET 127.0.0.1:43911/src/lib/motion-kit.css 3
+    GET 127.0.0.1:43911/src/lib/motion-kit.js 3
+    GET 127.0.0.1:43911/src/lib/router.js 3
+    GET 127.0.0.1:43911/src/lib/status.js 3
+    … 7 more keys (21)
+  refused: 6 this session (requests, sockets, frames; by why, method, host and path):
+    ws closed (not the crawler's page): WS 127.0.0.1:43911/ 6
+suggest: 1 suggestion (1 new this session); suggester 1.6 ms: rules 1.6 ms, betweenness 0 passes 0.0 ms
+  captures: 1 state: 0 without an image, 0 with a viewport-height image only; 0 page timeouts; paused 0 s this session
+done: complete; 1 states, 2 edges -> /Users/dostal/multica_workspaces_dragon/pantheon-5b09125b12b4/pant-4655-e61b980de446/workdir/auriga/docs/ariadne/2026-12-31/pass-1/app/runs/auriga-app-isolated-local-390x844-20261231T024809Z
+graph: /Users/dostal/multica_workspaces_dragon/pantheon-5b09125b12b4/pant-4655-e61b980de446/workdir/auriga/docs/ariadne/2026-12-31/pass-1/app/runs/auriga-app-isolated-local-390x844-20261231T024809Z/graph.json, /Users/dostal/multica_workspaces_dragon/pantheon-5b09125b12b4/pant-4655-e61b980de446/workdir/auriga/docs/ariadne/2026-12-31/pass-1/app/runs/auriga-app-isolated-local-390x844-20261231T024809Z/graph.sqlite (complete)
+snapshot auriga-app-isolated-local-1280x900-20261231T024812Z
+robots http://127.0.0.1:43911: robots.txt answered 200 (no group applies)
+  + state 964ed265c63169d8 d0 / (11 controls)
+  suggest 77785ac54b6d7e90 Connect an agent — let Claude Code or Codex query this board over MCP
+explore 964ed265c63169d8 d0 / (1 states, 1 queued, 2s, wall 2s, paused 0s)
+  depth cap 0: not expanding
+  sent: 112 requests let out of the browser, 0 not GET/HEAD/OPTIONS (by method, host and path; ids as :id, no query):
+    GET 127.0.0.1:43911/api/epics 4
+    GET 127.0.0.1:43911/ 3
+    GET 127.0.0.1:43911/:id 3
+    GET 127.0.0.1:43911/:id/:id/deps/clsx.js 3
+    GET 127.0.0.1:43911/:id/:id/deps/react_jsx-dev-runtime.js 3
+    GET 127.0.0.1:43911/:id/:id/deps/react-dom_client.js 3
+    GET 127.0.0.1:43911/:id/:id/deps/react-dom.js 3
+    GET 127.0.0.1:43911/:id/:id/deps/react.js 3
+    GET 127.0.0.1:43911/:id/:id/deps/rolldown-runtime-BvCyGRYZ.js 3
+    GET 127.0.0.1:43911/:id/:id/deps/tailwind-merge.js 3
+    GET 127.0.0.1:43911/:id/client 3
+    GET 127.0.0.1:43911/:id/vite/dist/client/env.mjs 3
+    GET 127.0.0.1:43911/src/App.jsx 3
+    GET 127.0.0.1:43911/src/components/ConnectAgent.jsx 3
+    GET 127.0.0.1:43911/src/components/DependencyConstellation.jsx 3
+    GET 127.0.0.1:43911/src/components/Link.jsx 3
+    GET 127.0.0.1:43911/src/components/Mark.jsx 3
+    GET 127.0.0.1:43911/src/components/PageHeader.jsx 3
+    GET 127.0.0.1:43911/src/components/ProgressBar.jsx 3
+    GET 127.0.0.1:43911/src/components/StateMessage.jsx 3
+    GET 127.0.0.1:43911/src/components/StatusBadge.jsx 3
+    GET 127.0.0.1:43911/src/components/ThemeToggle.jsx 3
+    GET 127.0.0.1:43911/src/components/ui/card.jsx 3
+    GET 127.0.0.1:43911/src/components/ui/table.jsx 3
+    GET 127.0.0.1:43911/src/index.css 3
+    GET 127.0.0.1:43911/src/lib/api.js 3
+    GET 127.0.0.1:43911/src/lib/motion-kit.css 3
+    GET 127.0.0.1:43911/src/lib/motion-kit.js 3
+    GET 127.0.0.1:43911/src/lib/router.js 3
+    GET 127.0.0.1:43911/src/lib/status.js 3
+    … 7 more keys (21)
+  refused: 6 this session (requests, sockets, frames; by why, method, host and path):
+    ws closed (not the crawler's page): WS 127.0.0.1:43911/ 6
+suggest: 1 suggestion (1 new this session); suggester 0.5 ms: rules 0.5 ms, betweenness 0 passes 0.0 ms
+  captures: 1 state: 0 without an image, 0 with a viewport-height image only; 0 page timeouts; paused 0 s this session
+done: complete; 1 states, 4 edges -> /Users/dostal/multica_workspaces_dragon/pantheon-5b09125b12b4/pant-4655-e61b980de446/workdir/auriga/docs/ariadne/2026-12-31/pass-1/app/runs/auriga-app-isolated-local-1280x900-20261231T024812Z
+graph: /Users/dostal/multica_workspaces_dragon/pantheon-5b09125b12b4/pant-4655-e61b980de446/workdir/auriga/docs/ariadne/2026-12-31/pass-1/app/runs/auriga-app-isolated-local-1280x900-20261231T024812Z/graph.json, /Users/dostal/multica_workspaces_dragon/pantheon-5b09125b12b4/pant-4655-e61b980de446/workdir/auriga/docs/ariadne/2026-12-31/pass-1/app/runs/auriga-app-isolated-local-1280x900-20261231T024812Z/graph.sqlite (complete)
+crawl set auriga-app-isolated-local-set-20261231T024809Z: complete (390x844 complete, 1280x900 complete) -> /Users/dostal/multica_workspaces_dragon/pantheon-5b09125b12b4/pant-4655-e61b980de446/workdir/auriga/docs/ariadne/2026-12-31/pass-1/app/runs/sets/auriga-app-isolated-local-set-20261231T024809Z/set.json
+set: auriga-app-isolated-local-set-20261231T024809Z (complete)
