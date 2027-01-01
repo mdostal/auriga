@@ -1969,8 +1969,12 @@ function handOffToBoard(identifier, { board, event, metadataKey, comment }, { is
   } catch (e) {
     // Remote create failed — undo the pre-cancel so the issue re-enters
     // the candidate pool next cycle rather than being stranded as cancelled.
+    // A cancelled issue is out of that pool, so no later cycle retries a
+    // failed undo: log it so the stranded ticket is visible.
     logImpl(`${event}_error`, { identifier, error: e.message });
-    try { backlog.setIssueStatus(identifier, ISSUE_STATUS.TODO); } catch { /* next cycle retries */ }
+    try { backlog.setIssueStatus(identifier, ISSUE_STATUS.TODO); } catch (undoErr) {
+      logImpl(`${event}_undo_error`, { identifier, error: undoErr.message });
+    }
     return { ok: false, error: e };
   }
 
