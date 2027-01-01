@@ -1793,9 +1793,14 @@ async function runCycle(opts, state) {
       const decision = { reason: 'existing_assignee' };
       if (dryRun) {
         recordDecision(dc, { identifier: a.identifier, pass: 'assigned-idle', action: 'rerun', agent: a.agent, runtime: a.runtime, ...decision });
+        cascaded.add(a.identifier);
       } else {
         const res = commitDispatch(dc, { identifier: a.identifier, agent: a.agent, runtime: a.runtime, pass: 'assigned-idle', action: 'rerun', decision });
         if (!res.ok) logImpl('assigned_idle_error', { identifier: a.identifier, error: res.error.message });
+        // PANT-445: a router-owned ticket edited since it was assigned is still a
+        // selectAssignments candidate (changed fingerprint). Exclude it so the build
+        // pass doesn't hand the ticket just re-run here to a second agent.
+        if (res.ok) cascaded.add(a.identifier);
       }
     }
   }

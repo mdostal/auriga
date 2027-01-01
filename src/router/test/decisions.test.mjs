@@ -578,3 +578,18 @@ test('chooseReviewAgent trace: blocked runtime is the rejected reviewer\'s skip 
   assert.equal(chooseReviewAgent(cfg, {}, {}, new Set(['rt-review']), {}, trace), null);
   assert.deepEqual(trace.candidates, [{ agent: 'reviewer', runtime: 'rt-review', selected: false, skip: 'runtime_blocked' }]);
 });
+
+// PANT-445: a router-owned assigned todo that assigned-idle re-runs must not also
+// be re-routed by the build pass in the same cycle. An edit after the router
+// assigned it leaves a stale fingerprint, which makes selectAssignments treat it
+// as a changed router assignment and hand it to a second agent.
+test('decision: an assigned-idle rerun is not re-routed to a second agent in the same cycle (PANT-445)', async () => {
+  const s = makeIssue({
+    status: 'todo', assignee_id: AGENTS['build-a'].id, created_at: hourAgo(),
+    metadata: { router_assignment_agent: 'build-a', router_assignment_fingerprint: 'edited-since-assign' },
+  });
+  const log = await runCycle({ issues: [s], runs: {}, subject: s.identifier });
+  const ds = decisionsFor(log, s.identifier).filter((d) => d.action !== 'skip');
+  assert.deepEqual(ds.map((d) => [d.pass, d.action, d.agent]), [['assigned_idle', 'rerun', 'build-a']],
+    `expected only the assigned-idle rerun, got ${JSON.stringify(ds)}`);
+});
