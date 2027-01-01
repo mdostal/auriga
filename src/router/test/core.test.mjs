@@ -1715,6 +1715,29 @@ test('selectReviewDispatch: exhausted issue gets give-up-review even after perCy
   assert.equal(giveUp[0].identifier, 'PANT-675-EXHA');
 });
 
+test('selectReviewDispatch: rerun-review does not exceed perCycleReview once the budget is spent — PANT-675', () => {
+  // A stale rerun-review candidate with >= fairnessMax (but < reviewMaxAttempts) review
+  // runs sorts last. Once a fresh dispatch-review has used the only slot it must wait:
+  // only give-up-review bypasses the budget.
+  const fairnessMax = CFG.CAPS.reviewFairnessMaxAttempts ?? 3;
+  const staleReviewRuns = Array.from({ length: fairnessMax }, (_, k) => ({
+    status: 'completed', completed_at: new Date(NOW - (fairnessMax - k) * 60 * 60_000).toISOString(),
+    agent_id: 'RV',
+  }));
+  const freshIssue = inReview('PANT-675-FRSH2', 202);          // unassigned — uses the slot
+  const staleIssue = inReview('PANT-675-STALE', 203, 'RV');    // assigned, stale, under the cap
+
+  const picks = core.selectReviewDispatch(
+    [freshIssue, staleIssue],
+    { 'PANT-675-FRSH2': [], 'PANT-675-STALE': staleReviewRuns },
+    { ...CFG, CAPS: { ...CFG.CAPS, perCycleReview: 1 } }, {}, { now: NOW },
+  );
+
+  assert.equal(picks.filter((p) => p.action === 'dispatch-review').length, 1, 'fresh issue gets dispatch-review');
+  assert.equal(picks.filter((p) => p.action === 'rerun-review').length, 0, 'rerun-review must wait for a free slot — PANT-675');
+  assert.equal(picks.filter((p) => p.action === 'give-up-review').length, 0, 'not at reviewMaxAttempts yet');
+});
+
 test('computeReviewInflight: counts in_review issues held by review agents', () => {
   const held = inReview('PAN-7', 7, 'RV');
   const other = inReview('PAN-8', 8, 'AB'); // held by a non-review agent
