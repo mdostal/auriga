@@ -1070,6 +1070,39 @@ test('t015: if the pre-cancel fails the remote create is skipped entirely — no
   assert.equal(log.byEvent('hand_up_ok').length, 0);
 });
 
+test('t015: if the undo after a failed remote create also fails, it logs hand_up_undo_error (PANT-4938)', async () => {
+  const fixtureCfg = withFixtureLanes({ 'fixture-handup-project': ['auriga-dev'] });
+  const saturating = saturateAgent(fixtureCfg, 'auriga-dev', 'fixture-handup-project', fixtureCfg.AGENTS['auriga-dev'].maxInflight);
+  const handUpIssue = makeIssue({ project_id: 'fixture-handup-project', labels: ['hand-up'], parent_issue_id: 'fixture-epic' });
+  const { backlog, spawn, runsByIdentifier } = createMockAdapters([...saturating, handUpIssue], fixtureCfg.AGENTS);
+  for (const i of saturating) runsByIdentifier[i.identifier] = [activeRun()];
+  const log = createLogSink();
+
+  // The pre-cancel succeeds; the undo back to todo fails.
+  const origSetStatus = backlog.setIssueStatus;
+  backlog.setIssueStatus = (id, status) => {
+    if (id === handUpIssue.identifier && status === 'todo') throw new Error('undo rejected');
+    origSetStatus(id, status);
+  };
+  const createRemoteBacklog = () => ({
+    createIssue: () => { throw new Error('parent board unreachable'); },
+  });
+
+  await assert.doesNotReject(cycle({
+    backlog, spawn, cfg: fixtureCfg, log, sleep: NOOP_SLEEP,
+    loadTopology: () => ({ parent: { id: 'firefly-events' }, children: [] }),
+    loadExternalConfig: () => ({ parentBoard: { baseUrl: 'http://firefly-core-api:3012', projectId: 'firefly-proj-1' } }),
+    createRemoteBacklog,
+  }));
+
+  assert.equal(handUpIssue.status, 'cancelled', 'the ticket is stranded cancelled, so the failure must be logged');
+  assert.equal(log.byEvent('hand_up_error').length, 1);
+  const undo = log.byEvent('hand_up_undo_error');
+  assert.equal(undo.length, 1, 'a failed undo must be logged, not swallowed');
+  assert.equal(undo[0].identifier, handUpIssue.identifier);
+  assert.equal(undo[0].error, 'undo rejected');
+});
+
 // ---- t016: orchestrator hand-down (real cycle() against a real stub child board) ----
 
 test('t016: a child-routed todo creates exactly one issue on the child board; a second cycle does not duplicate it', async () => {
