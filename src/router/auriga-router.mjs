@@ -49,6 +49,9 @@ import { holdMetadata, issueComplexity, modelOverrideConfig, planDispatchFromRou
 import { buildDecision, capsSnapshot, createSkipLimiter, decisionPass, laneReason, routeFields } from './lib/decisions.mjs';
 import { readDiskBackoff } from './lib/disk-backoff.mjs';
 import { planningAgentFor, withRunnerRegistry } from './lib/runner-registry.mjs';
+import { classifyWork, ROUTE_ENFORCEMENT_MODES } from './lib/classify-work.mjs';
+import { laneForAgent } from './lib/route-lanes.mjs';
+import { advisoryRouteForPlan, routeRequest } from './lib/route-enforcement.mjs';
 import { readDerivedLaneMap, withDerivedAgentLanes } from './lib/lane-map.mjs';
 import { loadRealTopology, resolveParentBoardConfig, resolveChildBoardConfigs } from './lib/orchestrator-topology.mjs';
 import { loadExternalConfig } from './lib/config-loader.mjs';
@@ -305,7 +308,15 @@ function commitDispatch(dc, { identifier, agent, runtime, pass, action, issue, r
   // Schema-2 route fields: what Heimdall answered for this dispatch, if asked.
   let routeAsk = { asked: false };
   const emit = (error, { held = false } = {}) => {
-    if (decision) recordDecision(dc, { identifier, pass, action, agent, runtime, ...decision, caps, error, route: routeFields({ ...routeAsk, held }) });
+    if (decision) {
+      const { gate, ...rest } = decision;
+      recordDecision(dc, {
+        identifier, pass, action, agent, runtime, ...rest, caps, error,
+        route: routeFields({ ...routeAsk, held }),
+        unboundAgents: gate?.unbound ?? routeAsk.unbound ?? null,
+        ...(gate?.classification ? { classification: gate.classification } : {}),
+      });
+    }
   };
   let override = null;
   // PANT-1461: an issue never holds two live tasks for one agent. Assigning an
@@ -323,26 +334,63 @@ function commitDispatch(dc, { identifier, agent, runtime, pass, action, issue, r
       let plan = { kind: 'default' };
       if (typeof dc.spawn.selectRoute === 'function') {
         const kind = pass === 'review' ? 'review' : 'build';
+        const mode = routeEnforcementMode(dc.cfg);
         try {
-          const executedLane = dc.cfg.AGENTS[agent]?.laneId;
+          const executedLane = laneForAgent(agent, dc.cfg);
           routeAsk = { asked: true, route: null, executedLane: executedLane ?? null };
           // PANT-2326: Heimdall's complexity routing picks Fable or Opus from
           // the work class and the issue's complexity.
           const routeIssue = issue || dc.issues.find((i) => i.identifier === identifier) || null;
-          const route = dc.spawn.selectRoute(identifier, kind, executedLane, {
-            workClass: routeWorkClass(pass, agent, planningAgentFor(dc.cfg, routeIssue)),
-            complexity: issueComplexity(routeIssue),
-            agent, pass: kind,
-            // PANT-4768: the runtime picks and reports this agent's lane per run.
-            ...(dc.cfg.AGENTS[agent]?.perRunLane ? { perRunLane: true } : {}),
-          });
+          const perRunLane = dc.cfg.AGENTS[agent]?.perRunLane ? { perRunLane: true } : {};
+          let route;
+          if (decision?.gate) {
+            // auriga#282 enforced: Heimdall was asked before the pick
+            // (selectAssignments' routeGate). Keep that verdict as this
+            // dispatch's decision instead of asking twice.
+            route = decision.gate.route ?? null;
+            routeAsk.asked = Boolean(decision.gate.asked);
+            if (routeAsk.asked && typeof dc.spawn.bindRoute === 'function') {
+              dc.spawn.bindRoute(identifier, kind, route, executedLane, { agent, ...perRunLane });
+            }
+          } else if (mode === 'off') {
+            // ROUTE_ENFORCEMENT=off: exactly the pre-auriga#282 request.
+            route = dc.spawn.selectRoute(identifier, kind, executedLane, {
+              workClass: routeWorkClass(pass, agent, planningAgentFor(dc.cfg, routeIssue)),
+              complexity: issueComplexity(routeIssue),
+              agent, pass: kind,
+              // PANT-4768: the runtime picks and reports this agent's lane per run.
+              ...perRunLane,
+            });
+          } else {
+            // advisory (and enforced passes with no gate): the v2 request, so
+            // Heimdall's class policy runs on the ticket's classification and
+            // the lanes of every agent that could have taken it.
+            const classification = classifyFor(dc, routeIssue, pass, agent);
+            const eligible = eligibleCandidates(decision?.candidates, agent);
+            const { request, unbound } = routeRequest(classification, eligible, dc.cfg, routeQueueState(routeIssue));
+            routeAsk.unbound = unbound;
+            route = dc.spawn.selectRoute(identifier, kind, executedLane, {
+              ...request,
+              complexity: issueComplexity(routeIssue),
+              agent, pass: kind,
+              ...perRunLane,
+            });
+          }
           routeAsk.route = route;
           const suggestedLane = route?.chosen_lane || route?.lane_id;
           if (suggestedLane && suggestedLane !== executedLane && route?.verdict !== 'queue') {
             dc.log('route_lane_mismatch', { identifier, suggested_lane: suggestedLane, executed_lane: executedLane ?? null, reason: 'configured-lane-executor; outcome withheld' });
           }
           if (modelOverrideConfig(dc.cfg).enabled) {
-            plan = planDispatchFromRoute(route, { executedLane, preferredModel: dc.cfg.AGENTS[agent]?.model, now: dc.now });
+            // Advisory never changes the pick: a class-policy queue is logged,
+            // not turned into a hold (lane-state gating still holds work on an
+            // exhausted lane).
+            let planRoute = route;
+            if (mode === 'advisory') {
+              planRoute = advisoryRouteForPlan(route);
+              if (planRoute !== route) dc.log('route_advisory_queue', { identifier, pass, agent, retry_after: route?.retry_after ?? null, resets_at: route?.resets_at ?? null });
+            }
+            plan = planDispatchFromRoute(planRoute, { executedLane, preferredModel: dc.cfg.AGENTS[agent]?.model, now: dc.now });
           }
         } catch (e) { dc.log('route_select_error', { identifier, error: e.message }); }
       }
@@ -391,7 +439,10 @@ function commitDispatch(dc, { identifier, agent, runtime, pass, action, issue, r
     // An expired heimdall-queue hold is cleared on the dispatch that ends it.
     const { holdUntilKey } = modelOverrideConfig(dc.cfg);
     const clearHold = issueObj.metadata && issueObj.metadata[holdUntilKey] ? holdMetadata(null, dc.cfg) : {};
-    try { dc.backlog.setIssueMetadata(identifier, { ...assignmentMetadata(issueObj, agent, dc.cfg, { now: dc.now }), ...clearHold }); }
+    // auriga#282: so is the time a premium_queued ticket has been waiting.
+    const clearQueue = issueObj.metadata && issueObj.metadata[ROUTE_QUEUED_SINCE_KEY]
+      ? { [ROUTE_QUEUED_SINCE_KEY]: '', [ROUTE_ATTEMPT_KEY]: '' } : {};
+    try { dc.backlog.setIssueMetadata(identifier, { ...assignmentMetadata(issueObj, agent, dc.cfg, { now: dc.now }), ...clearHold, ...clearQueue }); }
     catch (e) { dc.log('assign_metadata_error', { identifier, error: e.message }); }
   }
   return { ok: true, ...(override ? { model: override.model } : {}) };
@@ -441,7 +492,7 @@ function decisionCaps(dc, agent, runtime) {
   });
 }
 
-function recordDecision(dc, { identifier, pass, action, agent = null, runtime = null, lane, reason, candidates, caps, error = null, classification, route = null }) {
+function recordDecision(dc, { identifier, pass, action, agent = null, runtime = null, lane, reason, candidates, caps, error = null, classification, route = null, unboundAgents = null }) {
   const issue = dc.issues.find((i) => i.identifier === identifier) || null;
   let laneName = lane;
   if (laneName === undefined) {
@@ -453,16 +504,71 @@ function recordDecision(dc, { identifier, pass, action, agent = null, runtime = 
     identifier, pass, action, agent: agent ?? null, runtime: rt, lane: laneName, reason,
     candidates: candidates || (agent ? [{ agent, runtime: rt, selected: true }] : []),
     caps: caps || decisionCaps(dc, agent, rt), dryRun: dc.dryRun, error,
-    classification: classification ?? decisionClassification(dc, issue, pass, agent), route,
-  }), ...laneStateFields(dc.cfg.laneState), executed_lane: agent ? dc.cfg.AGENTS[agent]?.laneId ?? null : null });
+    classification: classification ?? classifyFor(dc, issue, pass, agent), route,
+    routeEnforcement: routeEnforcementMode(dc.cfg), unboundAgents,
+  }), ...laneStateFields(dc.cfg.laneState), executed_lane: agent ? laneForAgent(agent, dc.cfg) : null });
 }
 
-// Schema 2's classification until classifyWork() (auriga#279) supplies one:
-// the work class Heimdall is already sent (routeWorkClass), sourced `pass`.
-// No priority is read yet, so it stays null.
-function decisionClassification(dc, issue, pass, agent) {
-  const workClass = routeWorkClass(decisionPass(pass), agent, planningAgentFor(dc.cfg, issue));
-  return { work_class: workClass, priority: null, source: 'pass' };
+// auriga#279: the ticket's classification (classifyWork), on every decision
+// record whatever ROUTE_ENFORCEMENT is. `seed` = the planning agent takes it.
+// A ticket the cycle can't see falls back to the pass-derived class.
+function classifyFor(dc, issue, pass, agent) {
+  const p = decisionPass(pass);
+  const planning = planningAgentFor(dc.cfg, issue);
+  if (!issue) return { work_class: routeWorkClass(p, agent, planning), priority: null, source: 'pass' };
+  return classifyWork(issue, dc.cfg, { pass: p === 'review' ? 'review' : null, seed: Boolean(agent && agent === planning) });
+}
+
+// ROUTE_ENFORCEMENT (auriga#282), default advisory. config.mjs fails closed on
+// a bad value; a hand-built cfg without one gets the default.
+function routeEnforcementMode(cfg) {
+  return ROUTE_ENFORCEMENT_MODES.includes(cfg?.ROUTE_ENFORCEMENT) ? cfg.ROUTE_ENFORCEMENT : 'advisory';
+}
+
+// The agents that could have taken the work: the decision's candidates that
+// were picked or only lost the tiebreak. Just `agent` when there's no list.
+function eligibleCandidates(candidates, agent) {
+  const names = (candidates || []).filter((c) => c && (c.selected || c.skip === 'lower_ranked')).map((c) => c.agent);
+  return names.length ? names : (agent ? [agent] : []);
+}
+
+// auriga#282: how long a premium_queued ticket has waited and how often it was
+// asked, kept in issue metadata so it survives restarts. Sent to Heimdall as
+// queued_since/attempt (its p1 downgrade-after-wait reads them).
+const ROUTE_QUEUED_SINCE_KEY = 'auriga_route_queued_since';
+const ROUTE_ATTEMPT_KEY = 'auriga_route_attempt';
+function routeQueueState(issue) {
+  const md = (issue && issue.metadata) || {};
+  const since = typeof md[ROUTE_QUEUED_SINCE_KEY] === 'string' && md[ROUTE_QUEUED_SINCE_KEY] ? md[ROUTE_QUEUED_SINCE_KEY] : undefined;
+  const n = Number.parseInt(md[ROUTE_ATTEMPT_KEY], 10);
+  return { queuedSince: since, attempt: Number.isInteger(n) && n >= 0 ? n : undefined };
+}
+function routeQueueMetadata(issue, now) {
+  const { queuedSince, attempt } = routeQueueState(issue);
+  return { [ROUTE_QUEUED_SINCE_KEY]: queuedSince || new Date(now).toISOString(), [ROUTE_ATTEMPT_KEY]: String((attempt || 0) + 1) };
+}
+
+// auriga#282 enforced: the gate selectAssignments() calls before it picks an
+// agent. Classifies the ticket, then asks Heimdall (via the spawn adapter, so
+// through core-api only) with the lanes of the agents that could take it.
+// With no bound agent there is nothing to send: the answer is no route, asked
+// = false. Returns { route, asked, classification, unbound, candidate_lanes }.
+function makeRouteGate(dc) {
+  return (issue, eligible) => {
+    const classification = classifyFor(dc, issue, 'build', null);
+    const { request, unbound } = routeRequest(classification, eligible, dc.cfg, routeQueueState(issue));
+    const out = { route: null, asked: false, classification, unbound, candidate_lanes: request.candidateLanes };
+    if (!request.candidateLanes.length) return out;
+    out.asked = true;
+    try {
+      out.route = dc.spawn.selectRoute(issue.identifier, 'build', null, {
+        ...request, complexity: issueComplexity(issue), agent: null, pass: 'build',
+      });
+    } catch (e) {
+      dc.log('route_select_error', { identifier: issue.identifier, error: e.message });
+    }
+    return out;
+  };
 }
 
 // PANT-1385: which Heimdall read gated this decision. `live` = this cycle's read;
@@ -479,9 +585,9 @@ function laneStateFields(ls) {
 
 // A guard (or no capacity) rejected this issue. Rate-limited to one `skip`
 // record per issue per CAPS.decisionSkipWindowCycles cycles.
-function skipDecision(dc, { identifier, pass, reason, agent = null, runtime = null, candidates }) {
+function skipDecision(dc, { identifier, pass, reason, agent = null, runtime = null, candidates, route = null, classification, unboundAgents = null }) {
   if (!dc.skipLimiter.allow(identifier, dc.skipWindow)) return;
-  recordDecision(dc, { identifier, pass, action: 'skip', agent, runtime, reason, candidates: candidates || [] });
+  recordDecision(dc, { identifier, pass, action: 'skip', agent, runtime, reason, candidates: candidates || [], route, classification, unboundAgents });
 }
 
 // Has any run row appeared for the issue (any row means it dispatched)?
@@ -1707,6 +1813,10 @@ async function runCycle(opts, state) {
     projectInflight, countedIssueIds,
     priorProjectCycleAssigns: projectCycleAssigns,
     now,
+    // auriga#282: enforced routing asks Heimdall before the pick. Not on a dry
+    // run, which never asks Heimdall (it would record decisions nothing runs).
+    ...(routeEnforcementMode(cfgImpl) === 'enforced' && !dryRun && typeof spawn.selectRoute === 'function'
+      ? { routeGate: makeRouteGate(dc) } : {}),
   });
 
   // PANT-772: seeds on a tenant with no planning agent. Heuristic-only seeds
@@ -1722,6 +1832,23 @@ async function runCycle(opts, state) {
 
   for (const held of picks.unavailable || []) {
     skipDecision(dc, { ...held, pass: 'build', reason: 'no-available-lane' });
+  }
+
+  // auriga#282: tickets enforced routing turned away. A premium_queued ticket
+  // took no slot (the next candidate got it) and records how long it waited.
+  for (const r of picks.routeSkips || []) {
+    const g = r.route || {};
+    logImpl('route_gate_skip', { identifier: r.identifier, reason: r.reason, verdict: g.verdict ?? null, chosen_lane: g.lane ?? null, retry_after: g.route?.retry_after ?? null });
+    if (r.reason === 'premium_queued' && typeof dc.backlog.setIssueMetadata === 'function') {
+      const qIssue = issues.find((i) => i.identifier === r.identifier) || null;
+      try { dc.backlog.setIssueMetadata(r.identifier, routeQueueMetadata(qIssue, now)); }
+      catch (e) { logImpl('route_queue_metadata_error', { identifier: r.identifier, error: e.message }); }
+    }
+    skipDecision(dc, {
+      identifier: r.identifier, pass: 'build', reason: r.reason, candidates: r.candidates,
+      route: routeFields({ asked: Boolean(g.asked), route: g.route, held: r.reason === 'premium_queued' }),
+      classification: g.classification, unboundAgents: g.unbound,
+    });
   }
 
   for (const p of picks) {
@@ -1740,6 +1867,7 @@ async function runCycle(opts, state) {
     const decision = {
       reason: p.decisionReason ?? laneReason(p.projectId, cfgImpl, coreImpl.isHiveStory(pickIssueObj)),
       candidates: p.candidates, lane: p.lane ?? null,
+      ...(p.route ? { gate: p.route } : {}),
     };
     if (dryRun) {
       recordDecision(dc, { identifier: p.identifier, pass: 'build', action: 'assign', agent: p.agent, runtime: p.runtime, ...decision });
