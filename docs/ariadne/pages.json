@@ -1,0 +1,47 @@
+{
+  "repo": "auriga",
+  "sites": [
+    { "name": "site", "static": "docs", "mount": "/auriga/", "themeKey": "auriga.theme" },
+    {
+      "name": "app",
+      "url": "http://127.0.0.1:43936/",
+      "servers": [{ "command": ["node", "docs/ariadne/tools/serve.mjs", "full", "43936"] }],
+      "themeKey": "auriga.theme",
+      "pages": [
+        { "path": "epics", "waitFor": "tbody tr" },
+        { "path": "epics", "name": "epics (agent setup open)", "waitFor": "tbody tr", "click": ["footer summary"] },
+        { "path": "epics/harbor-lights", "waitFor": "tbody tr" },
+        { "path": "epics/open-garden", "waitFor": "text=No stories yet" },
+        { "path": "epics/no-such-epic", "waitFor": "text=That epic isn't on this board" },
+        { "path": "epics/harbor-lights/stories/harbor-form", "waitFor": "text=Mitigation" },
+        { "path": "epics/harbor-lights/stories/harbor-copy", "waitFor": "text=Cross-Cutting" },
+        { "path": "epics/harbor-lights/stories/no-such-story", "waitFor": "text=That story isn't in this epic" },
+        { "path": "activity", "waitFor": "text=sample-run-01" },
+        { "path": "activity", "name": "activity (older entries shown)", "waitFor": "text=sample-run-01", "click": ["main button"] },
+        { "path": "no-such-page", "waitFor": "text=That page isn't on the board" }
+      ]
+    },
+    {
+      "name": "app-empty",
+      "url": "http://127.0.0.1:43937/",
+      "servers": [{ "command": ["node", "docs/ariadne/tools/serve.mjs", "empty", "43937"] }],
+      "themeKey": "auriga.theme",
+      "pages": [
+        { "path": "epics", "waitFor": "text=/hive:plan" },
+        { "path": "activity", "waitFor": "text=Nothing logged yet" }
+      ]
+    },
+    {
+      "name": "app-error",
+      "url": "http://127.0.0.1:43938/",
+      "servers": [{ "command": ["node", "docs/ariadne/tools/serve.mjs", "failing", "43938"] }],
+      "themeKey": "auriga.theme",
+      "pages": [
+        { "path": "epics", "waitFor": "[role=alert]" },
+        { "path": "epics/harbor-lights", "waitFor": "[role=alert]" },
+        { "path": "epics/harbor-lights/stories/harbor-form", "waitFor": "[role=alert]" },
+        { "path": "activity", "waitFor": "[role=alert]" }
+      ]
+    }
+  ]
+}

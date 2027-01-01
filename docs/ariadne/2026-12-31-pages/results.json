@@ -1,0 +1,6710 @@
+{
+ "kind": "ariadne-pages",
+ "version": 1,
+ "repo": "auriga",
+ "measuredAt": "2026-12-31T19:41:31.149Z",
+ "commit": "26fc7e707ca6eec69bff2f68ae0e45e17d0bf2f0",
+ "dirty": false,
+ "ok": true,
+ "partial": null,
+ "widths": [
+  390,
+  1280
+ ],
+ "schemes": [
+  "light",
+  "dark"
+ ],
+ "pages": [
+  "site/",
+  "site/docs/",
+  "site/docs/api.html",
+  "site/docs/architecture.html",
+  "site/docs/concepts.html",
+  "site/docs/configuration.html",
+  "site/docs/guides.html",
+  "app/epics",
+  "app/epics (agent setup open)",
+  "app/epics/harbor-lights",
+  "app/epics/open-garden",
+  "app/epics/no-such-epic",
+  "app/epics/harbor-lights/stories/harbor-form",
+  "app/epics/harbor-lights/stories/harbor-copy",
+  "app/epics/harbor-lights/stories/no-such-story",
+  "app/activity",
+  "app/activity (older entries shown)",
+  "app/no-such-page",
+  "app-empty/epics",
+  "app-empty/activity",
+  "app-error/epics",
+  "app-error/epics/harbor-lights",
+  "app-error/epics/harbor-lights/stories/harbor-form",
+  "app-error/activity"
+ ],
+ "leftOut": [],
+ "contrast": {
+  "checked": 7610,
+  "failures": 0,
+  "undecided": 568,
+  "undecidedPass": 488,
+  "undecidedFail": 0,
+  "undecidedOpen": 80
+ },
+ "motion": {
+  "onLoad": 33,
+  "onScroll": 2,
+  "onClick": 2,
+  "longestTransitionMs": 420,
+  "longestAnimationMs": 1800,
+  "endlessLoops": 6,
+  "reducedMoving": 0,
+  "reducedEndless": 0
+ },
+ "oneTheme": [],
+ "findings": [],
+ "rows": [
+  {
+   "site": "site",
+   "page": "/",
+   "path": "",
+   "width": 390,
+   "scheme": "light",
+   "motionPreference": "no-preference",
+   "overflow": 0,
+   "title": "Auriga — the router god of Pantheon",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [
+     {
+      "phase": "load",
+      "kind": "transition",
+      "name": "transform",
+      "duration": 0,
+      "delay": 60,
+      "end": 120,
+      "endless": false,
+      "moves": true,
+      "props": [
+       "transform"
+      ],
+      "on": "div.panel.window",
+      "count": 7
+     },
+     {
+      "phase": "load",
+      "kind": "transition",
+      "name": "transform",
+      "duration": 220,
+      "delay": 0,
+      "end": 340,
+      "endless": false,
+      "moves": true,
+      "props": [
+       "transform"
+      ],
+      "on": "article.panel.card",
+      "count": 6
+     },
+     {
+      "phase": "load",
+      "kind": "animation",
+      "name": "draw",
+      "duration": 1600,
+      "delay": 200,
+      "end": 1800,
+      "endless": false,
+      "moves": true,
+      "props": [
+       "stroke-dashoffset"
+      ],
+      "on": "path",
+      "count": 1
+     },
+     {
+      "phase": "load",
+      "kind": "animation",
+      "name": "twinkle",
+      "duration": 3600,
+      "delay": 0,
+      "end": null,
+      "endless": true,
+      "moves": true,
+      "props": [
+       "transform",
+       "opacity"
+      ],
+      "on": "circle",
+      "count": 4
+     },
+     {
+      "phase": "load",
+      "kind": "animation",
+      "name": "rise",
+      "duration": 220,
+      "delay": 0,
+      "end": 220,
+      "endless": false,
+      "moves": true,
+      "props": [
+       "transform",
+       "opacity"
+      ],
+      "on": "#p-board",
+      "count": 2
+     },
+     {
+      "phase": "load",
+      "kind": "animation",
+      "name": "flow",
+      "duration": 1400,
+      "delay": 0,
+      "end": null,
+      "endless": true,
+      "moves": true,
+      "props": [
+       "stroke-dashoffset"
+      ],
+      "on": "path",
+      "count": 2
+     },
+     {
+      "phase": "scroll",
+      "kind": "transition",
+      "name": "transform",
+      "duration": 420,
+      "delay": 0,
+      "end": 540,
+      "endless": false,
+      "moves": true,
+      "props": [
+       "transform"
+      ],
+      "on": "div.head.rv",
+      "count": 21
+     },
+     {
+      "phase": "scroll",
+      "kind": "transition",
+      "name": "color",
+      "duration": 120,
+      "delay": 0,
+      "end": 120,
+      "endless": false,
+      "moves": false,
+      "props": [
+       "color"
+      ],
+      "on": "a",
+      "count": 5
+     },
+     {
+      "phase": "scroll",
+      "kind": "transition",
+      "name": "color",
+      "duration": 85,
+      "delay": 0,
+      "end": 85,
+      "endless": false,
+      "moves": false,
+      "props": [
+       "color"
+      ],
+      "on": "a",
+      "count": 1
+     },
+     {
+      "phase": "scroll",
+      "kind": "transition",
+      "name": "color",
+      "duration": 118,
+      "delay": 0,
+      "end": 118,
+      "endless": false,
+      "moves": false,
+      "props": [
+       "color"
+      ],
+      "on": "a",
+      "count": 1
+     }
+    ],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 420,
+      "property": "transform",
+      "on": "div.head.rv"
+     },
+     "moving": {
+      "ms": 420,
+      "property": "transform",
+      "on": "div.head.rv"
+     },
+     "smoothScroll": true,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": null
+  },
+  {
+   "site": "site",
+   "page": "/",
+   "path": "",
+   "width": 390,
+   "scheme": "light",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Auriga — the router god of Pantheon",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 75,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 143
+   }
+  },
+  {
+   "site": "site",
+   "page": "/",
+   "path": "",
+   "width": 390,
+   "scheme": "dark",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Auriga — the router god of Pantheon",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(10, 13, 24) / rgb(10, 13, 24)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 75,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 143
+   }
+  },
+  {
+   "site": "site",
+   "page": "/",
+   "path": "",
+   "width": 1280,
+   "scheme": "light",
+   "motionPreference": "no-preference",
+   "overflow": 0,
+   "title": "Auriga — the router god of Pantheon",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [
+     {
+      "phase": "load",
+      "kind": "transition",
+      "name": "transform",
+      "duration": 0,
+      "delay": 60,
+      "end": 120,
+      "endless": false,
+      "moves": true,
+      "props": [
+       "transform"
+      ],
+      "on": "div.panel.window",
+      "count": 7
+     },
+     {
+      "phase": "load",
+      "kind": "transition",
+      "name": "transform",
+      "duration": 220,
+      "delay": 0,
+      "end": 340,
+      "endless": false,
+      "moves": true,
+      "props": [
+       "transform"
+      ],
+      "on": "article.panel.card",
+      "count": 6
+     },
+     {
+      "phase": "load",
+      "kind": "animation",
+      "name": "draw",
+      "duration": 1600,
+      "delay": 200,
+      "end": 1800,
+      "endless": false,
+      "moves": true,
+      "props": [
+       "stroke-dashoffset"
+      ],
+      "on": "path",
+      "count": 1
+     },
+     {
+      "phase": "load",
+      "kind": "animation",
+      "name": "twinkle",
+      "duration": 3600,
+      "delay": 0,
+      "end": null,
+      "endless": true,
+      "moves": true,
+      "props": [
+       "transform",
+       "opacity"
+      ],
+      "on": "circle",
+      "count": 4
+     },
+     {
+      "phase": "load",
+      "kind": "animation",
+      "name": "rise",
+      "duration": 220,
+      "delay": 0,
+      "end": 220,
+      "endless": false,
+      "moves": true,
+      "props": [
+       "transform",
+       "opacity"
+      ],
+      "on": "#p-board",
+      "count": 2
+     },
+     {
+      "phase": "load",
+      "kind": "animation",
+      "name": "grow",
+      "duration": 420,
+      "delay": 100,
+      "end": 520,
+      "endless": false,
+      "moves": true,
+      "props": [
+       "transform"
+      ],
+      "on": "i",
+      "count": 3
+     },
+     {
+      "phase": "load",
+      "kind": "animation",
+      "name": "flow",
+      "duration": 1400,
+      "delay": 0,
+      "end": null,
+      "endless": true,
+      "moves": true,
+      "props": [
+       "stroke-dashoffset"
+      ],
+      "on": "path",
+      "count": 1
+     },
+     {
+      "phase": "scroll",
+      "kind": "transition",
+      "name": "color",
+      "duration": 120,
+      "delay": 0,
+      "end": 120,
+      "endless": false,
+      "moves": false,
+      "props": [
+       "color"
+      ],
+      "on": "a",
+      "count": 4
+     },
+     {
+      "phase": "scroll",
+      "kind": "transition",
+      "name": "transform",
+      "duration": 420,
+      "delay": 0,
+      "end": 540,
+      "endless": false,
+      "moves": true,
+      "props": [
+       "transform"
+      ],
+      "on": "div.head.rv",
+      "count": 21
+     },
+     {
+      "phase": "scroll",
+      "kind": "transition",
+      "name": "color",
+      "duration": 56,
+      "delay": 0,
+      "end": 56,
+      "endless": false,
+      "moves": false,
+      "props": [
+       "color"
+      ],
+      "on": "a",
+      "count": 2
+     },
+     {
+      "phase": "scroll",
+      "kind": "transition",
+      "name": "color",
+      "duration": 102,
+      "delay": 0,
+      "end": 102,
+      "endless": false,
+      "moves": false,
+      "props": [
+       "color"
+      ],
+      "on": "a",
+      "count": 1
+     }
+    ],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 420,
+      "property": "transform",
+      "on": "div.head.rv"
+     },
+     "moving": {
+      "ms": 420,
+      "property": "transform",
+      "on": "div.head.rv"
+     },
+     "smoothScroll": true,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": null
+  },
+  {
+   "site": "site",
+   "page": "/",
+   "path": "",
+   "width": 1280,
+   "scheme": "light",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Auriga — the router god of Pantheon",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 86,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 166
+   }
+  },
+  {
+   "site": "site",
+   "page": "/",
+   "path": "",
+   "width": 1280,
+   "scheme": "dark",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Auriga — the router god of Pantheon",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(10, 13, 24) / rgb(10, 13, 24)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 86,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 166
+   }
+  },
+  {
+   "site": "site",
+   "page": "docs/",
+   "path": "docs/",
+   "width": 390,
+   "scheme": "light",
+   "motionPreference": "no-preference",
+   "overflow": 0,
+   "title": "Auriga Docs — Overview",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 150,
+      "property": "color",
+      "on": "a.active"
+     },
+     "moving": null,
+     "smoothScroll": true,
+     "background": "rgb(244, 245, 250) / rgba(0, 0, 0, 0)"
+    }
+   },
+   "contrast": null
+  },
+  {
+   "site": "site",
+   "page": "docs/",
+   "path": "docs/",
+   "width": 390,
+   "scheme": "light",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Auriga Docs — Overview",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 150,
+      "property": "color",
+      "on": "a.active"
+     },
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgba(0, 0, 0, 0)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 0,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 89
+   }
+  },
+  {
+   "site": "site",
+   "page": "docs/",
+   "path": "docs/",
+   "width": 390,
+   "scheme": "dark",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Auriga Docs — Overview",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 150,
+      "property": "color",
+      "on": "a.active"
+     },
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(10, 13, 24) / rgba(0, 0, 0, 0)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 0,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 89
+   }
+  },
+  {
+   "site": "site",
+   "page": "docs/",
+   "path": "docs/",
+   "width": 1280,
+   "scheme": "light",
+   "motionPreference": "no-preference",
+   "overflow": 0,
+   "title": "Auriga Docs — Overview",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 150,
+      "property": "color",
+      "on": "a.active"
+     },
+     "moving": null,
+     "smoothScroll": true,
+     "background": "rgb(244, 245, 250) / rgba(0, 0, 0, 0)"
+    }
+   },
+   "contrast": null
+  },
+  {
+   "site": "site",
+   "page": "docs/",
+   "path": "docs/",
+   "width": 1280,
+   "scheme": "light",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Auriga Docs — Overview",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 150,
+      "property": "color",
+      "on": "a.active"
+     },
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgba(0, 0, 0, 0)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 1,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 97
+   }
+  },
+  {
+   "site": "site",
+   "page": "docs/",
+   "path": "docs/",
+   "width": 1280,
+   "scheme": "dark",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Auriga Docs — Overview",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 150,
+      "property": "color",
+      "on": "a.active"
+     },
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(10, 13, 24) / rgba(0, 0, 0, 0)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 1,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 97
+   }
+  },
+  {
+   "site": "site",
+   "page": "docs/api.html",
+   "path": "docs/api.html",
+   "width": 390,
+   "scheme": "light",
+   "motionPreference": "no-preference",
+   "overflow": 0,
+   "title": "Auriga Docs — API Reference",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 150,
+      "property": "color",
+      "on": "a"
+     },
+     "moving": null,
+     "smoothScroll": true,
+     "background": "rgb(244, 245, 250) / rgba(0, 0, 0, 0)"
+    }
+   },
+   "contrast": null
+  },
+  {
+   "site": "site",
+   "page": "docs/api.html",
+   "path": "docs/api.html",
+   "width": 390,
+   "scheme": "light",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Auriga Docs — API Reference",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 150,
+      "property": "color",
+      "on": "a"
+     },
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgba(0, 0, 0, 0)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 7,
+    "undecidedFail": [],
+    "undecidedOpen": [
+     {
+      "on": "tr:nth-child(1) > td:nth-child(4)",
+      "text": "Board read/write adapter. Pass a stub for tests.",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "tr:nth-child(2) > td:nth-child(4)",
+      "text": "Agent dispatch adapter. Pass a stub for tests.",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "tr:nth-child(3) > td:nth-child(4)",
+      "text": "Full config object (CAPS, AGENTS, lane maps, etc.).",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "tr:nth-child(4) > td:nth-child(4)",
+      "text": "Decision logic module. Rarely overridden — only for testing ",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "tr:nth-child(5) > td:nth-child(4)",
+      "text": "Logging function. Captures log output in tests.",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "tr:nth-child(6) > td:nth-child(4)",
+      "text": "Async sleep. Pass  in tests to skip waits.",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "tr:nth-child(7) > td:nth-child(4)",
+      "text": "If true, compute decisions but execute no mutations.",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "tr:nth-child(8) > td:nth-child(4)",
+      "text": "If true, skip the zombie recovery pass.",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "tr:nth-child(9) > td:nth-child(4)",
+      "text": "Max total dispatches this cycle.",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "tr:nth-child(10) > td:nth-child(4)",
+      "text": "Current timestamp. Override in tests for deterministic zombi",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "#backlog-adapter > table > tbody > tr:nth-child(1) > td:nth-child(3)",
+      "text": "List issues across the given projects with the given status ",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "#backlog-adapter > table > tbody > tr:nth-child(2) > td:nth-child(3)",
+      "text": "Get all runs for an issue, ordered most-recent first.",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "#backlog-adapter > table > tbody > tr:nth-child(3) > td:nth-child(3)",
+      "text": "Get all pull requests linked to an issue.",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "#backlog-adapter > table > tbody > tr:nth-child(4) > td:nth-child(3)",
+      "text": "Set an issue's status.  is one of: , , , , .",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "#backlog-adapter > table > tbody > tr:nth-child(5) > td:nth-child(3)",
+      "text": "Assign an issue to an agent.",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "#backlog-adapter > table > tbody > tr:nth-child(6) > td:nth-child(3)",
+      "text": "Post a comment on an issue.",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "#backlog-adapter > table > tbody > tr:nth-child(7) > td:nth-child(3)",
+      "text": "Fetch a single issue by ID.",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "#spawn-adapter > table > tbody > tr:nth-child(1) > .type",
+      "text": "RunResult",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "#spawn-adapter > table > tbody > tr:nth-child(1) > td:nth-child(3)",
+      "text": "Assign an issue to an agent and trigger a run in the given l",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "#spawn-adapter > table > tbody > tr:nth-child(2) > .type",
+      "text": "RunResult",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "#spawn-adapter > table > tbody > tr:nth-child(2) > td:nth-child(3)",
+      "text": "Re-trigger a run for an already-assigned issue (used in zomb",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "#spawn-adapter > table > tbody > tr:nth-child(3) > .type",
+      "text": "void",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "#spawn-adapter > table > tbody > tr:nth-child(3) > td:nth-child(3)",
+      "text": "Remove an agent assignment from an issue.",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "#memory-adapter > table > tbody > tr:nth-child(1) > td:nth-child(3)",
+      "text": "Recall context entries matching  within . Semantic search vi",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "#memory-adapter > table > tbody > tr:nth-child(2) > td:nth-child(3)",
+      "text": "Store a context entry under  in Mnemosyne.",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     }
+    ],
+    "checked": 211
+   }
+  },
+  {
+   "site": "site",
+   "page": "docs/api.html",
+   "path": "docs/api.html",
+   "width": 390,
+   "scheme": "dark",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Auriga Docs — API Reference",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 150,
+      "property": "color",
+      "on": "a"
+     },
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(10, 13, 24) / rgba(0, 0, 0, 0)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 7,
+    "undecidedFail": [],
+    "undecidedOpen": [
+     {
+      "on": "tr:nth-child(1) > td:nth-child(4)",
+      "text": "Board read/write adapter. Pass a stub for tests.",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "tr:nth-child(2) > td:nth-child(4)",
+      "text": "Agent dispatch adapter. Pass a stub for tests.",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "tr:nth-child(3) > td:nth-child(4)",
+      "text": "Full config object (CAPS, AGENTS, lane maps, etc.).",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "tr:nth-child(4) > td:nth-child(4)",
+      "text": "Decision logic module. Rarely overridden — only for testing ",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "tr:nth-child(5) > td:nth-child(4)",
+      "text": "Logging function. Captures log output in tests.",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "tr:nth-child(6) > td:nth-child(4)",
+      "text": "Async sleep. Pass  in tests to skip waits.",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "tr:nth-child(7) > td:nth-child(4)",
+      "text": "If true, compute decisions but execute no mutations.",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "tr:nth-child(8) > td:nth-child(4)",
+      "text": "If true, skip the zombie recovery pass.",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "tr:nth-child(9) > td:nth-child(4)",
+      "text": "Max total dispatches this cycle.",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "tr:nth-child(10) > td:nth-child(4)",
+      "text": "Current timestamp. Override in tests for deterministic zombi",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "#backlog-adapter > table > tbody > tr:nth-child(1) > td:nth-child(3)",
+      "text": "List issues across the given projects with the given status ",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "#backlog-adapter > table > tbody > tr:nth-child(2) > td:nth-child(3)",
+      "text": "Get all runs for an issue, ordered most-recent first.",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "#backlog-adapter > table > tbody > tr:nth-child(3) > td:nth-child(3)",
+      "text": "Get all pull requests linked to an issue.",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "#backlog-adapter > table > tbody > tr:nth-child(4) > td:nth-child(3)",
+      "text": "Set an issue's status.  is one of: , , , , .",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "#backlog-adapter > table > tbody > tr:nth-child(5) > td:nth-child(3)",
+      "text": "Assign an issue to an agent.",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "#backlog-adapter > table > tbody > tr:nth-child(6) > td:nth-child(3)",
+      "text": "Post a comment on an issue.",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "#backlog-adapter > table > tbody > tr:nth-child(7) > td:nth-child(3)",
+      "text": "Fetch a single issue by ID.",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "#spawn-adapter > table > tbody > tr:nth-child(1) > .type",
+      "text": "RunResult",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "#spawn-adapter > table > tbody > tr:nth-child(1) > td:nth-child(3)",
+      "text": "Assign an issue to an agent and trigger a run in the given l",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "#spawn-adapter > table > tbody > tr:nth-child(2) > .type",
+      "text": "RunResult",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "#spawn-adapter > table > tbody > tr:nth-child(2) > td:nth-child(3)",
+      "text": "Re-trigger a run for an already-assigned issue (used in zomb",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "#spawn-adapter > table > tbody > tr:nth-child(3) > .type",
+      "text": "void",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "#spawn-adapter > table > tbody > tr:nth-child(3) > td:nth-child(3)",
+      "text": "Remove an agent assignment from an issue.",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "#memory-adapter > table > tbody > tr:nth-child(1) > td:nth-child(3)",
+      "text": "Recall context entries matching  within . Semantic search vi",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "#memory-adapter > table > tbody > tr:nth-child(2) > td:nth-child(3)",
+      "text": "Store a context entry under  in Mnemosyne.",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     }
+    ],
+    "checked": 211
+   }
+  },
+  {
+   "site": "site",
+   "page": "docs/api.html",
+   "path": "docs/api.html",
+   "width": 1280,
+   "scheme": "light",
+   "motionPreference": "no-preference",
+   "overflow": 0,
+   "title": "Auriga Docs — API Reference",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 150,
+      "property": "color",
+      "on": "a"
+     },
+     "moving": null,
+     "smoothScroll": true,
+     "background": "rgb(244, 245, 250) / rgba(0, 0, 0, 0)"
+    }
+   },
+   "contrast": null
+  },
+  {
+   "site": "site",
+   "page": "docs/api.html",
+   "path": "docs/api.html",
+   "width": 1280,
+   "scheme": "light",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Auriga Docs — API Reference",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 150,
+      "property": "color",
+      "on": "a"
+     },
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgba(0, 0, 0, 0)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 0,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 219
+   }
+  },
+  {
+   "site": "site",
+   "page": "docs/api.html",
+   "path": "docs/api.html",
+   "width": 1280,
+   "scheme": "dark",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Auriga Docs — API Reference",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 150,
+      "property": "color",
+      "on": "a"
+     },
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(10, 13, 24) / rgba(0, 0, 0, 0)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 0,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 219
+   }
+  },
+  {
+   "site": "site",
+   "page": "docs/architecture.html",
+   "path": "docs/architecture.html",
+   "width": 390,
+   "scheme": "light",
+   "motionPreference": "no-preference",
+   "overflow": 0,
+   "title": "Auriga Docs — Architecture",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 150,
+      "property": "color",
+      "on": "a"
+     },
+     "moving": null,
+     "smoothScroll": true,
+     "background": "rgb(244, 245, 250) / rgba(0, 0, 0, 0)"
+    }
+   },
+   "contrast": null
+  },
+  {
+   "site": "site",
+   "page": "docs/architecture.html",
+   "path": "docs/architecture.html",
+   "width": 390,
+   "scheme": "light",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Auriga Docs — Architecture",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 150,
+      "property": "color",
+      "on": "a"
+     },
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgba(0, 0, 0, 0)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 10,
+    "undecidedFail": [],
+    "undecidedOpen": [
+     {
+      "on": "#config-split > table > tbody > tr:nth-child(1) > td:nth-child(3)",
+      "text": "Routing policy changes (cycle behavior, review sizing)",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "#config-split > table > tbody > tr:nth-child(2) > td:nth-child(3)",
+      "text": "Tenant/deployment changes (new agents, new projects, lane re",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     }
+    ],
+    "checked": 175
+   }
+  },
+  {
+   "site": "site",
+   "page": "docs/architecture.html",
+   "path": "docs/architecture.html",
+   "width": 390,
+   "scheme": "dark",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Auriga Docs — Architecture",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 150,
+      "property": "color",
+      "on": "a"
+     },
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(10, 13, 24) / rgba(0, 0, 0, 0)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 10,
+    "undecidedFail": [],
+    "undecidedOpen": [
+     {
+      "on": "#config-split > table > tbody > tr:nth-child(1) > td:nth-child(3)",
+      "text": "Routing policy changes (cycle behavior, review sizing)",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "#config-split > table > tbody > tr:nth-child(2) > td:nth-child(3)",
+      "text": "Tenant/deployment changes (new agents, new projects, lane re",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     }
+    ],
+    "checked": 175
+   }
+  },
+  {
+   "site": "site",
+   "page": "docs/architecture.html",
+   "path": "docs/architecture.html",
+   "width": 1280,
+   "scheme": "light",
+   "motionPreference": "no-preference",
+   "overflow": 0,
+   "title": "Auriga Docs — Architecture",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 150,
+      "property": "color",
+      "on": "a"
+     },
+     "moving": null,
+     "smoothScroll": true,
+     "background": "rgb(244, 245, 250) / rgba(0, 0, 0, 0)"
+    }
+   },
+   "contrast": null
+  },
+  {
+   "site": "site",
+   "page": "docs/architecture.html",
+   "path": "docs/architecture.html",
+   "width": 1280,
+   "scheme": "light",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Auriga Docs — Architecture",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 150,
+      "property": "color",
+      "on": "a"
+     },
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgba(0, 0, 0, 0)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 0,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 183
+   }
+  },
+  {
+   "site": "site",
+   "page": "docs/architecture.html",
+   "path": "docs/architecture.html",
+   "width": 1280,
+   "scheme": "dark",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Auriga Docs — Architecture",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 150,
+      "property": "color",
+      "on": "a"
+     },
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(10, 13, 24) / rgba(0, 0, 0, 0)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 0,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 183
+   }
+  },
+  {
+   "site": "site",
+   "page": "docs/concepts.html",
+   "path": "docs/concepts.html",
+   "width": 390,
+   "scheme": "light",
+   "motionPreference": "no-preference",
+   "overflow": 0,
+   "title": "Auriga Docs — Core Concepts",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 150,
+      "property": "color",
+      "on": "a"
+     },
+     "moving": null,
+     "smoothScroll": true,
+     "background": "rgb(244, 245, 250) / rgba(0, 0, 0, 0)"
+    }
+   },
+   "contrast": null
+  },
+  {
+   "site": "site",
+   "page": "docs/concepts.html",
+   "path": "docs/concepts.html",
+   "width": 390,
+   "scheme": "light",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Auriga Docs — Core Concepts",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 150,
+      "property": "color",
+      "on": "a"
+     },
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgba(0, 0, 0, 0)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 0,
+    "undecidedFail": [],
+    "undecidedOpen": [
+     {
+      "on": "table:nth-child(7) > tbody > tr:nth-child(1) > td:nth-child(4)",
+      "text": "On",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "table:nth-child(7) > tbody > tr:nth-child(2) > td:nth-child(4)",
+      "text": "Off",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "table:nth-child(7) > tbody > tr:nth-child(3) > td:nth-child(4)",
+      "text": "Off",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "table:nth-child(7) > tbody > tr:nth-child(4) > td:nth-child(4)",
+      "text": "On",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     }
+    ],
+    "checked": 244
+   }
+  },
+  {
+   "site": "site",
+   "page": "docs/concepts.html",
+   "path": "docs/concepts.html",
+   "width": 390,
+   "scheme": "dark",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Auriga Docs — Core Concepts",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 150,
+      "property": "color",
+      "on": "a"
+     },
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(10, 13, 24) / rgba(0, 0, 0, 0)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 0,
+    "undecidedFail": [],
+    "undecidedOpen": [
+     {
+      "on": "table:nth-child(7) > tbody > tr:nth-child(1) > td:nth-child(4)",
+      "text": "On",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "table:nth-child(7) > tbody > tr:nth-child(2) > td:nth-child(4)",
+      "text": "Off",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "table:nth-child(7) > tbody > tr:nth-child(3) > td:nth-child(4)",
+      "text": "Off",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "table:nth-child(7) > tbody > tr:nth-child(4) > td:nth-child(4)",
+      "text": "On",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     }
+    ],
+    "checked": 244
+   }
+  },
+  {
+   "site": "site",
+   "page": "docs/concepts.html",
+   "path": "docs/concepts.html",
+   "width": 1280,
+   "scheme": "light",
+   "motionPreference": "no-preference",
+   "overflow": 0,
+   "title": "Auriga Docs — Core Concepts",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 150,
+      "property": "color",
+      "on": "a"
+     },
+     "moving": null,
+     "smoothScroll": true,
+     "background": "rgb(244, 245, 250) / rgba(0, 0, 0, 0)"
+    }
+   },
+   "contrast": null
+  },
+  {
+   "site": "site",
+   "page": "docs/concepts.html",
+   "path": "docs/concepts.html",
+   "width": 1280,
+   "scheme": "light",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Auriga Docs — Core Concepts",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 150,
+      "property": "color",
+      "on": "a"
+     },
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgba(0, 0, 0, 0)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 0,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 252
+   }
+  },
+  {
+   "site": "site",
+   "page": "docs/concepts.html",
+   "path": "docs/concepts.html",
+   "width": 1280,
+   "scheme": "dark",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Auriga Docs — Core Concepts",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 150,
+      "property": "color",
+      "on": "a"
+     },
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(10, 13, 24) / rgba(0, 0, 0, 0)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 0,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 252
+   }
+  },
+  {
+   "site": "site",
+   "page": "docs/configuration.html",
+   "path": "docs/configuration.html",
+   "width": 390,
+   "scheme": "light",
+   "motionPreference": "no-preference",
+   "overflow": 0,
+   "title": "Auriga Docs — Configuration",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 150,
+      "property": "color",
+      "on": "a"
+     },
+     "moving": null,
+     "smoothScroll": true,
+     "background": "rgb(244, 245, 250) / rgba(0, 0, 0, 0)"
+    }
+   },
+   "contrast": null
+  },
+  {
+   "site": "site",
+   "page": "docs/configuration.html",
+   "path": "docs/configuration.html",
+   "width": 390,
+   "scheme": "light",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Auriga Docs — Configuration",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 150,
+      "property": "color",
+      "on": "a"
+     },
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgba(0, 0, 0, 0)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 10,
+    "undecidedFail": [],
+    "undecidedOpen": [
+     {
+      "on": "#env-vars > table > tbody > tr:nth-child(1) > td:nth-child(3)",
+      "text": "Path to an optional JSON override file. Any key present repl",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "#env-vars > table > tbody > tr:nth-child(2) > td:nth-child(3)",
+      "text": "Max new dispatches per cycle. Overrides .",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "#env-vars > table > tbody > tr:nth-child(3) > td:nth-child(3)",
+      "text": "Max dispatches to a single agent per cycle. Overrides .",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "#env-vars > table > tbody > tr:nth-child(4) > td:nth-child(3)",
+      "text": "Safety sweep: a cycle this long after the last one ended. Ov",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "#env-vars > table > tbody > tr:nth-child(5) > td:nth-child(3)",
+      "text": "turns off the core-api event subscription (sweep only). Rela",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "#env-vars > table > tbody > tr:nth-child(6) > td:nth-child(3)",
+      "text": "Path to the pidfile that enforces single-instance locking.",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "#env-vars > table > tbody > tr:nth-child(7) > td:nth-child(3)",
+      "text": "File to append the JSONL log to. Unset, the router writes JS",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "#env-vars > table > tbody > tr:nth-child(8) > td:nth-child(3)",
+      "text": "Rewritten after every cycle; read by .",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "#env-vars > table > tbody > tr:nth-child(9) > td:nth-child(3)",
+      "text": "Which MemoryAdapter implementation to use. Set to  for local",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     }
+    ],
+    "checked": 222
+   }
+  },
+  {
+   "site": "site",
+   "page": "docs/configuration.html",
+   "path": "docs/configuration.html",
+   "width": 390,
+   "scheme": "dark",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Auriga Docs — Configuration",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 150,
+      "property": "color",
+      "on": "a"
+     },
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(10, 13, 24) / rgba(0, 0, 0, 0)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 10,
+    "undecidedFail": [],
+    "undecidedOpen": [
+     {
+      "on": "#env-vars > table > tbody > tr:nth-child(1) > td:nth-child(3)",
+      "text": "Path to an optional JSON override file. Any key present repl",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "#env-vars > table > tbody > tr:nth-child(2) > td:nth-child(3)",
+      "text": "Max new dispatches per cycle. Overrides .",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "#env-vars > table > tbody > tr:nth-child(3) > td:nth-child(3)",
+      "text": "Max dispatches to a single agent per cycle. Overrides .",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "#env-vars > table > tbody > tr:nth-child(4) > td:nth-child(3)",
+      "text": "Safety sweep: a cycle this long after the last one ended. Ov",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "#env-vars > table > tbody > tr:nth-child(5) > td:nth-child(3)",
+      "text": "turns off the core-api event subscription (sweep only). Rela",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "#env-vars > table > tbody > tr:nth-child(6) > td:nth-child(3)",
+      "text": "Path to the pidfile that enforces single-instance locking.",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "#env-vars > table > tbody > tr:nth-child(7) > td:nth-child(3)",
+      "text": "File to append the JSONL log to. Unset, the router writes JS",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "#env-vars > table > tbody > tr:nth-child(8) > td:nth-child(3)",
+      "text": "Rewritten after every cycle; read by .",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     },
+     {
+      "on": "#env-vars > table > tbody > tr:nth-child(9) > td:nth-child(3)",
+      "text": "Which MemoryAdapter implementation to use. Set to  for local",
+      "fg": null,
+      "bg": null,
+      "ratio": null,
+      "required": 4.5
+     }
+    ],
+    "checked": 222
+   }
+  },
+  {
+   "site": "site",
+   "page": "docs/configuration.html",
+   "path": "docs/configuration.html",
+   "width": 1280,
+   "scheme": "light",
+   "motionPreference": "no-preference",
+   "overflow": 0,
+   "title": "Auriga Docs — Configuration",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 150,
+      "property": "color",
+      "on": "a"
+     },
+     "moving": null,
+     "smoothScroll": true,
+     "background": "rgb(244, 245, 250) / rgba(0, 0, 0, 0)"
+    }
+   },
+   "contrast": null
+  },
+  {
+   "site": "site",
+   "page": "docs/configuration.html",
+   "path": "docs/configuration.html",
+   "width": 1280,
+   "scheme": "light",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Auriga Docs — Configuration",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 150,
+      "property": "color",
+      "on": "a"
+     },
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgba(0, 0, 0, 0)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 0,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 230
+   }
+  },
+  {
+   "site": "site",
+   "page": "docs/configuration.html",
+   "path": "docs/configuration.html",
+   "width": 1280,
+   "scheme": "dark",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Auriga Docs — Configuration",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 150,
+      "property": "color",
+      "on": "a"
+     },
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(10, 13, 24) / rgba(0, 0, 0, 0)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 0,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 230
+   }
+  },
+  {
+   "site": "site",
+   "page": "docs/guides.html",
+   "path": "docs/guides.html",
+   "width": 390,
+   "scheme": "light",
+   "motionPreference": "no-preference",
+   "overflow": 0,
+   "title": "Auriga Docs — Guides",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 150,
+      "property": "color",
+      "on": "a"
+     },
+     "moving": null,
+     "smoothScroll": true,
+     "background": "rgb(244, 245, 250) / rgba(0, 0, 0, 0)"
+    }
+   },
+   "contrast": null
+  },
+  {
+   "site": "site",
+   "page": "docs/guides.html",
+   "path": "docs/guides.html",
+   "width": 390,
+   "scheme": "light",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Auriga Docs — Guides",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 150,
+      "property": "color",
+      "on": "a"
+     },
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgba(0, 0, 0, 0)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 13,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 195
+   }
+  },
+  {
+   "site": "site",
+   "page": "docs/guides.html",
+   "path": "docs/guides.html",
+   "width": 390,
+   "scheme": "dark",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Auriga Docs — Guides",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 150,
+      "property": "color",
+      "on": "a"
+     },
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(10, 13, 24) / rgba(0, 0, 0, 0)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 13,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 195
+   }
+  },
+  {
+   "site": "site",
+   "page": "docs/guides.html",
+   "path": "docs/guides.html",
+   "width": 1280,
+   "scheme": "light",
+   "motionPreference": "no-preference",
+   "overflow": 0,
+   "title": "Auriga Docs — Guides",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 150,
+      "property": "color",
+      "on": "a"
+     },
+     "moving": null,
+     "smoothScroll": true,
+     "background": "rgb(244, 245, 250) / rgba(0, 0, 0, 0)"
+    }
+   },
+   "contrast": null
+  },
+  {
+   "site": "site",
+   "page": "docs/guides.html",
+   "path": "docs/guides.html",
+   "width": 1280,
+   "scheme": "light",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Auriga Docs — Guides",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 150,
+      "property": "color",
+      "on": "a"
+     },
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgba(0, 0, 0, 0)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 0,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 203
+   }
+  },
+  {
+   "site": "site",
+   "page": "docs/guides.html",
+   "path": "docs/guides.html",
+   "width": 1280,
+   "scheme": "dark",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Auriga Docs — Guides",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 150,
+      "property": "color",
+      "on": "a"
+     },
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(10, 13, 24) / rgba(0, 0, 0, 0)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 0,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 203
+   }
+  },
+  {
+   "site": "app",
+   "page": "epics",
+   "path": "epics",
+   "width": 390,
+   "scheme": "light",
+   "motionPreference": "no-preference",
+   "overflow": 0,
+   "title": "Epics · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [
+     {
+      "phase": "load",
+      "kind": "animation",
+      "name": "rise-in",
+      "duration": 220,
+      "delay": 0,
+      "end": 295,
+      "endless": false,
+      "moves": true,
+      "props": [
+       "transform",
+       "opacity"
+      ],
+      "on": "div.rounded-md.border",
+      "count": 5
+     },
+     {
+      "phase": "load",
+      "kind": "animation",
+      "name": "star-pulse",
+      "duration": 2400,
+      "delay": 0,
+      "end": null,
+      "endless": true,
+      "moves": true,
+      "props": [
+       "transform",
+       "opacity"
+      ],
+      "on": "svg",
+      "count": 1
+     },
+     {
+      "phase": "load",
+      "kind": "animation",
+      "name": "bar-grow",
+      "duration": 420,
+      "delay": 80,
+      "end": 550,
+      "endless": false,
+      "moves": true,
+      "props": [
+       "transform"
+      ],
+      "on": "span.bar-fill.block",
+      "count": 6
+     }
+    ],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 220,
+      "property": "transform",
+      "on": "span.row-arrow.ml-2"
+     },
+     "moving": {
+      "ms": 220,
+      "property": "transform",
+      "on": "span.row-arrow.ml-2"
+     },
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": null
+  },
+  {
+   "site": "app",
+   "page": "epics",
+   "path": "epics",
+   "width": 390,
+   "scheme": "light",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Epics · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 4,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 49
+   }
+  },
+  {
+   "site": "app",
+   "page": "epics",
+   "path": "epics",
+   "width": 390,
+   "scheme": "dark",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Epics · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(10, 13, 24) / rgb(10, 13, 24)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 4,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 49
+   }
+  },
+  {
+   "site": "app",
+   "page": "epics",
+   "path": "epics",
+   "width": 1280,
+   "scheme": "light",
+   "motionPreference": "no-preference",
+   "overflow": 0,
+   "title": "Epics · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [
+     {
+      "phase": "load",
+      "kind": "animation",
+      "name": "rise-in",
+      "duration": 220,
+      "delay": 0,
+      "end": 295,
+      "endless": false,
+      "moves": true,
+      "props": [
+       "transform",
+       "opacity"
+      ],
+      "on": "div.rounded-md.border",
+      "count": 5
+     },
+     {
+      "phase": "load",
+      "kind": "animation",
+      "name": "star-pulse",
+      "duration": 2400,
+      "delay": 0,
+      "end": null,
+      "endless": true,
+      "moves": true,
+      "props": [
+       "transform",
+       "opacity"
+      ],
+      "on": "svg",
+      "count": 1
+     },
+     {
+      "phase": "load",
+      "kind": "animation",
+      "name": "bar-grow",
+      "duration": 420,
+      "delay": 80,
+      "end": 550,
+      "endless": false,
+      "moves": true,
+      "props": [
+       "transform"
+      ],
+      "on": "span.bar-fill.block",
+      "count": 6
+     }
+    ],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 220,
+      "property": "transform",
+      "on": "span.row-arrow.ml-2"
+     },
+     "moving": {
+      "ms": 220,
+      "property": "transform",
+      "on": "span.row-arrow.ml-2"
+     },
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": null
+  },
+  {
+   "site": "app",
+   "page": "epics",
+   "path": "epics",
+   "width": 1280,
+   "scheme": "light",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Epics · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 4,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 54
+   }
+  },
+  {
+   "site": "app",
+   "page": "epics",
+   "path": "epics",
+   "width": 1280,
+   "scheme": "dark",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Epics · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(10, 13, 24) / rgb(10, 13, 24)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 4,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 54
+   }
+  },
+  {
+   "site": "app",
+   "page": "epics (agent setup open)",
+   "path": "epics",
+   "width": 390,
+   "scheme": "light",
+   "motionPreference": "no-preference",
+   "overflow": 0,
+   "title": "Epics · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [
+     {
+      "phase": "load",
+      "kind": "animation",
+      "name": "rise-in",
+      "duration": 220,
+      "delay": 0,
+      "end": 295,
+      "endless": false,
+      "moves": true,
+      "props": [
+       "transform",
+       "opacity"
+      ],
+      "on": "div.rounded-md.border",
+      "count": 5
+     },
+     {
+      "phase": "load",
+      "kind": "animation",
+      "name": "star-pulse",
+      "duration": 2400,
+      "delay": 0,
+      "end": null,
+      "endless": true,
+      "moves": true,
+      "props": [
+       "transform",
+       "opacity"
+      ],
+      "on": "svg",
+      "count": 1
+     },
+     {
+      "phase": "load",
+      "kind": "animation",
+      "name": "bar-grow",
+      "duration": 420,
+      "delay": 80,
+      "end": 550,
+      "endless": false,
+      "moves": true,
+      "props": [
+       "transform"
+      ],
+      "on": "span.bar-fill.block",
+      "count": 6
+     },
+     {
+      "phase": "click",
+      "kind": "transition",
+      "name": "transform",
+      "duration": 200,
+      "delay": 0,
+      "end": 200,
+      "endless": false,
+      "moves": true,
+      "props": [
+       "transform"
+      ],
+      "on": "svg",
+      "count": 1
+     }
+    ],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 220,
+      "property": "transform",
+      "on": "span.row-arrow.ml-2"
+     },
+     "moving": {
+      "ms": 220,
+      "property": "transform",
+      "on": "span.row-arrow.ml-2"
+     },
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": null
+  },
+  {
+   "site": "app",
+   "page": "epics (agent setup open)",
+   "path": "epics",
+   "width": 390,
+   "scheme": "light",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Epics · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 4,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 54
+   }
+  },
+  {
+   "site": "app",
+   "page": "epics (agent setup open)",
+   "path": "epics",
+   "width": 390,
+   "scheme": "dark",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Epics · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(10, 13, 24) / rgb(10, 13, 24)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 4,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 54
+   }
+  },
+  {
+   "site": "app",
+   "page": "epics (agent setup open)",
+   "path": "epics",
+   "width": 1280,
+   "scheme": "light",
+   "motionPreference": "no-preference",
+   "overflow": 0,
+   "title": "Epics · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [
+     {
+      "phase": "load",
+      "kind": "animation",
+      "name": "rise-in",
+      "duration": 220,
+      "delay": 0,
+      "end": 295,
+      "endless": false,
+      "moves": true,
+      "props": [
+       "transform",
+       "opacity"
+      ],
+      "on": "div.rounded-md.border",
+      "count": 5
+     },
+     {
+      "phase": "load",
+      "kind": "animation",
+      "name": "star-pulse",
+      "duration": 2400,
+      "delay": 0,
+      "end": null,
+      "endless": true,
+      "moves": true,
+      "props": [
+       "transform",
+       "opacity"
+      ],
+      "on": "svg",
+      "count": 1
+     },
+     {
+      "phase": "load",
+      "kind": "animation",
+      "name": "bar-grow",
+      "duration": 420,
+      "delay": 80,
+      "end": 550,
+      "endless": false,
+      "moves": true,
+      "props": [
+       "transform"
+      ],
+      "on": "span.bar-fill.block",
+      "count": 6
+     },
+     {
+      "phase": "click",
+      "kind": "transition",
+      "name": "transform",
+      "duration": 200,
+      "delay": 0,
+      "end": 200,
+      "endless": false,
+      "moves": true,
+      "props": [
+       "transform"
+      ],
+      "on": "svg",
+      "count": 1
+     }
+    ],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 220,
+      "property": "transform",
+      "on": "span.row-arrow.ml-2"
+     },
+     "moving": {
+      "ms": 220,
+      "property": "transform",
+      "on": "span.row-arrow.ml-2"
+     },
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": null
+  },
+  {
+   "site": "app",
+   "page": "epics (agent setup open)",
+   "path": "epics",
+   "width": 1280,
+   "scheme": "light",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Epics · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 4,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 59
+   }
+  },
+  {
+   "site": "app",
+   "page": "epics (agent setup open)",
+   "path": "epics",
+   "width": 1280,
+   "scheme": "dark",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Epics · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(10, 13, 24) / rgb(10, 13, 24)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 4,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 59
+   }
+  },
+  {
+   "site": "app",
+   "page": "epics/harbor-lights",
+   "path": "epics/harbor-lights",
+   "width": 390,
+   "scheme": "light",
+   "motionPreference": "no-preference",
+   "overflow": 0,
+   "title": "Harbor lights: a signup page for the sailing club · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [
+     {
+      "phase": "load",
+      "kind": "animation",
+      "name": "rise-in",
+      "duration": 220,
+      "delay": 0,
+      "end": 295,
+      "endless": false,
+      "moves": true,
+      "props": [
+       "transform",
+       "opacity"
+      ],
+      "on": "div.rounded-md.border",
+      "count": 5
+     },
+     {
+      "phase": "load",
+      "kind": "animation",
+      "name": "bar-grow",
+      "duration": 420,
+      "delay": 80,
+      "end": 500,
+      "endless": false,
+      "moves": true,
+      "props": [
+       "transform"
+      ],
+      "on": "span.bar-fill.block",
+      "count": 2
+     },
+     {
+      "phase": "load",
+      "kind": "animation",
+      "name": "star-pulse",
+      "duration": 2400,
+      "delay": 0,
+      "end": null,
+      "endless": true,
+      "moves": true,
+      "props": [
+       "transform",
+       "opacity"
+      ],
+      "on": "svg",
+      "count": 1
+     }
+    ],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 220,
+      "property": "transform",
+      "on": "span.row-arrow.ml-2"
+     },
+     "moving": {
+      "ms": 220,
+      "property": "transform",
+      "on": "span.row-arrow.ml-2"
+     },
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": null
+  },
+  {
+   "site": "app",
+   "page": "epics/harbor-lights",
+   "path": "epics/harbor-lights",
+   "width": 390,
+   "scheme": "light",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Harbor lights: a signup page for the sailing club · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 4,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 37
+   }
+  },
+  {
+   "site": "app",
+   "page": "epics/harbor-lights",
+   "path": "epics/harbor-lights",
+   "width": 390,
+   "scheme": "dark",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Harbor lights: a signup page for the sailing club · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(10, 13, 24) / rgb(10, 13, 24)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 4,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 37
+   }
+  },
+  {
+   "site": "app",
+   "page": "epics/harbor-lights",
+   "path": "epics/harbor-lights",
+   "width": 1280,
+   "scheme": "light",
+   "motionPreference": "no-preference",
+   "overflow": 0,
+   "title": "Harbor lights: a signup page for the sailing club · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [
+     {
+      "phase": "load",
+      "kind": "animation",
+      "name": "rise-in",
+      "duration": 220,
+      "delay": 0,
+      "end": 295,
+      "endless": false,
+      "moves": true,
+      "props": [
+       "transform",
+       "opacity"
+      ],
+      "on": "div.rounded-md.border",
+      "count": 5
+     },
+     {
+      "phase": "load",
+      "kind": "animation",
+      "name": "bar-grow",
+      "duration": 420,
+      "delay": 80,
+      "end": 500,
+      "endless": false,
+      "moves": true,
+      "props": [
+       "transform"
+      ],
+      "on": "span.bar-fill.block",
+      "count": 2
+     },
+     {
+      "phase": "load",
+      "kind": "animation",
+      "name": "star-pulse",
+      "duration": 2400,
+      "delay": 0,
+      "end": null,
+      "endless": true,
+      "moves": true,
+      "props": [
+       "transform",
+       "opacity"
+      ],
+      "on": "svg",
+      "count": 1
+     }
+    ],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 220,
+      "property": "transform",
+      "on": "span.row-arrow.ml-2"
+     },
+     "moving": {
+      "ms": 220,
+      "property": "transform",
+      "on": "span.row-arrow.ml-2"
+     },
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": null
+  },
+  {
+   "site": "app",
+   "page": "epics/harbor-lights",
+   "path": "epics/harbor-lights",
+   "width": 1280,
+   "scheme": "light",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Harbor lights: a signup page for the sailing club · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 4,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 45
+   }
+  },
+  {
+   "site": "app",
+   "page": "epics/harbor-lights",
+   "path": "epics/harbor-lights",
+   "width": 1280,
+   "scheme": "dark",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Harbor lights: a signup page for the sailing club · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(10, 13, 24) / rgb(10, 13, 24)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 4,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 45
+   }
+  },
+  {
+   "site": "app",
+   "page": "epics/open-garden",
+   "path": "epics/open-garden",
+   "width": 390,
+   "scheme": "light",
+   "motionPreference": "no-preference",
+   "overflow": 0,
+   "title": "Open garden: visiting hours · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [
+     {
+      "phase": "load",
+      "kind": "animation",
+      "name": "rise-in",
+      "duration": 220,
+      "delay": 0,
+      "end": 220,
+      "endless": false,
+      "moves": true,
+      "props": [
+       "transform",
+       "opacity"
+      ],
+      "on": "div.rounded-md.border",
+      "count": 1
+     }
+    ],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 200,
+      "property": "transform",
+      "on": "svg"
+     },
+     "moving": {
+      "ms": 200,
+      "property": "transform",
+      "on": "svg"
+     },
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": null
+  },
+  {
+   "site": "app",
+   "page": "epics/open-garden",
+   "path": "epics/open-garden",
+   "width": 390,
+   "scheme": "light",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Open garden: visiting hours · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 0,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 19
+   }
+  },
+  {
+   "site": "app",
+   "page": "epics/open-garden",
+   "path": "epics/open-garden",
+   "width": 390,
+   "scheme": "dark",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Open garden: visiting hours · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(10, 13, 24) / rgb(10, 13, 24)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 0,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 19
+   }
+  },
+  {
+   "site": "app",
+   "page": "epics/open-garden",
+   "path": "epics/open-garden",
+   "width": 1280,
+   "scheme": "light",
+   "motionPreference": "no-preference",
+   "overflow": 0,
+   "title": "Open garden: visiting hours · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [
+     {
+      "phase": "load",
+      "kind": "animation",
+      "name": "rise-in",
+      "duration": 220,
+      "delay": 0,
+      "end": 220,
+      "endless": false,
+      "moves": true,
+      "props": [
+       "transform",
+       "opacity"
+      ],
+      "on": "div.rounded-md.border",
+      "count": 1
+     }
+    ],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 200,
+      "property": "transform",
+      "on": "svg"
+     },
+     "moving": {
+      "ms": 200,
+      "property": "transform",
+      "on": "svg"
+     },
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": null
+  },
+  {
+   "site": "app",
+   "page": "epics/open-garden",
+   "path": "epics/open-garden",
+   "width": 1280,
+   "scheme": "light",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Open garden: visiting hours · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 0,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 23
+   }
+  },
+  {
+   "site": "app",
+   "page": "epics/open-garden",
+   "path": "epics/open-garden",
+   "width": 1280,
+   "scheme": "dark",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Open garden: visiting hours · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(10, 13, 24) / rgb(10, 13, 24)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 0,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 23
+   }
+  },
+  {
+   "site": "app",
+   "page": "epics/no-such-epic",
+   "path": "epics/no-such-epic",
+   "width": 390,
+   "scheme": "light",
+   "motionPreference": "no-preference",
+   "overflow": 0,
+   "title": "no-such-epic · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [
+     {
+      "phase": "load",
+      "kind": "animation",
+      "name": "rise-in",
+      "duration": 220,
+      "delay": 0,
+      "end": 220,
+      "endless": false,
+      "moves": true,
+      "props": [
+       "transform",
+       "opacity"
+      ],
+      "on": "div.rounded-md.border",
+      "count": 1
+     }
+    ],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 200,
+      "property": "transform",
+      "on": "svg"
+     },
+     "moving": {
+      "ms": 200,
+      "property": "transform",
+      "on": "svg"
+     },
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": null
+  },
+  {
+   "site": "app",
+   "page": "epics/no-such-epic",
+   "path": "epics/no-such-epic",
+   "width": 390,
+   "scheme": "light",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "no-such-epic · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 0,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 18
+   }
+  },
+  {
+   "site": "app",
+   "page": "epics/no-such-epic",
+   "path": "epics/no-such-epic",
+   "width": 390,
+   "scheme": "dark",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "no-such-epic · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(10, 13, 24) / rgb(10, 13, 24)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 0,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 18
+   }
+  },
+  {
+   "site": "app",
+   "page": "epics/no-such-epic",
+   "path": "epics/no-such-epic",
+   "width": 1280,
+   "scheme": "light",
+   "motionPreference": "no-preference",
+   "overflow": 0,
+   "title": "no-such-epic · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [
+     {
+      "phase": "load",
+      "kind": "animation",
+      "name": "rise-in",
+      "duration": 220,
+      "delay": 0,
+      "end": 220,
+      "endless": false,
+      "moves": true,
+      "props": [
+       "transform",
+       "opacity"
+      ],
+      "on": "div.rounded-md.border",
+      "count": 1
+     }
+    ],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 200,
+      "property": "transform",
+      "on": "svg"
+     },
+     "moving": {
+      "ms": 200,
+      "property": "transform",
+      "on": "svg"
+     },
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": null
+  },
+  {
+   "site": "app",
+   "page": "epics/no-such-epic",
+   "path": "epics/no-such-epic",
+   "width": 1280,
+   "scheme": "light",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "no-such-epic · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 0,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 22
+   }
+  },
+  {
+   "site": "app",
+   "page": "epics/no-such-epic",
+   "path": "epics/no-such-epic",
+   "width": 1280,
+   "scheme": "dark",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "no-such-epic · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(10, 13, 24) / rgb(10, 13, 24)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 0,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 22
+   }
+  },
+  {
+   "site": "app",
+   "page": "epics/harbor-lights/stories/harbor-form",
+   "path": "epics/harbor-lights/stories/harbor-form",
+   "width": 390,
+   "scheme": "light",
+   "motionPreference": "no-preference",
+   "overflow": 0,
+   "title": "Signup form with name and email · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [
+     {
+      "phase": "load",
+      "kind": "animation",
+      "name": "rise-in",
+      "duration": 220,
+      "delay": 0,
+      "end": 245,
+      "endless": false,
+      "moves": true,
+      "props": [
+       "transform",
+       "opacity"
+      ],
+      "on": "div.rounded-md.border",
+      "count": 3
+     },
+     {
+      "phase": "load",
+      "kind": "animation",
+      "name": "star-pulse",
+      "duration": 2400,
+      "delay": 0,
+      "end": null,
+      "endless": true,
+      "moves": true,
+      "props": [
+       "transform",
+       "opacity"
+      ],
+      "on": "svg",
+      "count": 1
+     },
+     {
+      "phase": "load",
+      "kind": "animation",
+      "name": "draw-line",
+      "duration": 420,
+      "delay": 0,
+      "end": 510,
+      "endless": false,
+      "moves": true,
+      "props": [
+       "stroke-dashoffset",
+       "opacity"
+      ],
+      "on": "line",
+      "count": 2
+     },
+     {
+      "phase": "load",
+      "kind": "animation",
+      "name": "pop-in",
+      "duration": 220,
+      "delay": 160,
+      "end": 470,
+      "endless": false,
+      "moves": true,
+      "props": [
+       "transform",
+       "opacity"
+      ],
+      "on": "circle",
+      "count": 2
+     }
+    ],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 200,
+      "property": "transform",
+      "on": "svg"
+     },
+     "moving": {
+      "ms": 200,
+      "property": "transform",
+      "on": "svg"
+     },
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": null
+  },
+  {
+   "site": "app",
+   "page": "epics/harbor-lights/stories/harbor-form",
+   "path": "epics/harbor-lights/stories/harbor-form",
+   "width": 390,
+   "scheme": "light",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Signup form with name and email · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 6,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 41
+   }
+  },
+  {
+   "site": "app",
+   "page": "epics/harbor-lights/stories/harbor-form",
+   "path": "epics/harbor-lights/stories/harbor-form",
+   "width": 390,
+   "scheme": "dark",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Signup form with name and email · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(10, 13, 24) / rgb(10, 13, 24)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 6,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 41
+   }
+  },
+  {
+   "site": "app",
+   "page": "epics/harbor-lights/stories/harbor-form",
+   "path": "epics/harbor-lights/stories/harbor-form",
+   "width": 1280,
+   "scheme": "light",
+   "motionPreference": "no-preference",
+   "overflow": 0,
+   "title": "Signup form with name and email · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [
+     {
+      "phase": "load",
+      "kind": "animation",
+      "name": "rise-in",
+      "duration": 220,
+      "delay": 0,
+      "end": 245,
+      "endless": false,
+      "moves": true,
+      "props": [
+       "transform",
+       "opacity"
+      ],
+      "on": "div.rounded-md.border",
+      "count": 3
+     },
+     {
+      "phase": "load",
+      "kind": "animation",
+      "name": "star-pulse",
+      "duration": 2400,
+      "delay": 0,
+      "end": null,
+      "endless": true,
+      "moves": true,
+      "props": [
+       "transform",
+       "opacity"
+      ],
+      "on": "svg",
+      "count": 1
+     },
+     {
+      "phase": "load",
+      "kind": "animation",
+      "name": "draw-line",
+      "duration": 420,
+      "delay": 0,
+      "end": 510,
+      "endless": false,
+      "moves": true,
+      "props": [
+       "stroke-dashoffset",
+       "opacity"
+      ],
+      "on": "line",
+      "count": 2
+     },
+     {
+      "phase": "load",
+      "kind": "animation",
+      "name": "pop-in",
+      "duration": 220,
+      "delay": 160,
+      "end": 470,
+      "endless": false,
+      "moves": true,
+      "props": [
+       "transform",
+       "opacity"
+      ],
+      "on": "circle",
+      "count": 2
+     }
+    ],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 200,
+      "property": "transform",
+      "on": "svg"
+     },
+     "moving": {
+      "ms": 200,
+      "property": "transform",
+      "on": "svg"
+     },
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": null
+  },
+  {
+   "site": "app",
+   "page": "epics/harbor-lights/stories/harbor-form",
+   "path": "epics/harbor-lights/stories/harbor-form",
+   "width": 1280,
+   "scheme": "light",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Signup form with name and email · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 6,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 45
+   }
+  },
+  {
+   "site": "app",
+   "page": "epics/harbor-lights/stories/harbor-form",
+   "path": "epics/harbor-lights/stories/harbor-form",
+   "width": 1280,
+   "scheme": "dark",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Signup form with name and email · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(10, 13, 24) / rgb(10, 13, 24)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 6,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 45
+   }
+  },
+  {
+   "site": "app",
+   "page": "epics/harbor-lights/stories/harbor-copy",
+   "path": "epics/harbor-lights/stories/harbor-copy",
+   "width": 390,
+   "scheme": "light",
+   "motionPreference": "no-preference",
+   "overflow": 0,
+   "title": "Write the page text · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [
+     {
+      "phase": "load",
+      "kind": "animation",
+      "name": "rise-in",
+      "duration": 220,
+      "delay": 0,
+      "end": 220,
+      "endless": false,
+      "moves": true,
+      "props": [
+       "transform",
+       "opacity"
+      ],
+      "on": "div.rounded-md.border",
+      "count": 1
+     }
+    ],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 200,
+      "property": "transform",
+      "on": "svg"
+     },
+     "moving": {
+      "ms": 200,
+      "property": "transform",
+      "on": "svg"
+     },
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": null
+  },
+  {
+   "site": "app",
+   "page": "epics/harbor-lights/stories/harbor-copy",
+   "path": "epics/harbor-lights/stories/harbor-copy",
+   "width": 390,
+   "scheme": "light",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Write the page text · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 0,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 23
+   }
+  },
+  {
+   "site": "app",
+   "page": "epics/harbor-lights/stories/harbor-copy",
+   "path": "epics/harbor-lights/stories/harbor-copy",
+   "width": 390,
+   "scheme": "dark",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Write the page text · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(10, 13, 24) / rgb(10, 13, 24)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 0,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 23
+   }
+  },
+  {
+   "site": "app",
+   "page": "epics/harbor-lights/stories/harbor-copy",
+   "path": "epics/harbor-lights/stories/harbor-copy",
+   "width": 1280,
+   "scheme": "light",
+   "motionPreference": "no-preference",
+   "overflow": 0,
+   "title": "Write the page text · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [
+     {
+      "phase": "load",
+      "kind": "animation",
+      "name": "rise-in",
+      "duration": 220,
+      "delay": 0,
+      "end": 220,
+      "endless": false,
+      "moves": true,
+      "props": [
+       "transform",
+       "opacity"
+      ],
+      "on": "div.rounded-md.border",
+      "count": 1
+     }
+    ],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 200,
+      "property": "transform",
+      "on": "svg"
+     },
+     "moving": {
+      "ms": 200,
+      "property": "transform",
+      "on": "svg"
+     },
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": null
+  },
+  {
+   "site": "app",
+   "page": "epics/harbor-lights/stories/harbor-copy",
+   "path": "epics/harbor-lights/stories/harbor-copy",
+   "width": 1280,
+   "scheme": "light",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Write the page text · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 0,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 27
+   }
+  },
+  {
+   "site": "app",
+   "page": "epics/harbor-lights/stories/harbor-copy",
+   "path": "epics/harbor-lights/stories/harbor-copy",
+   "width": 1280,
+   "scheme": "dark",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Write the page text · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(10, 13, 24) / rgb(10, 13, 24)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 0,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 27
+   }
+  },
+  {
+   "site": "app",
+   "page": "epics/harbor-lights/stories/no-such-story",
+   "path": "epics/harbor-lights/stories/no-such-story",
+   "width": 390,
+   "scheme": "light",
+   "motionPreference": "no-preference",
+   "overflow": 0,
+   "title": "no-such-story · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [
+     {
+      "phase": "load",
+      "kind": "animation",
+      "name": "rise-in",
+      "duration": 220,
+      "delay": 0,
+      "end": 220,
+      "endless": false,
+      "moves": true,
+      "props": [
+       "transform",
+       "opacity"
+      ],
+      "on": "div.rounded-md.border",
+      "count": 1
+     }
+    ],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 200,
+      "property": "transform",
+      "on": "svg"
+     },
+     "moving": {
+      "ms": 200,
+      "property": "transform",
+      "on": "svg"
+     },
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": null
+  },
+  {
+   "site": "app",
+   "page": "epics/harbor-lights/stories/no-such-story",
+   "path": "epics/harbor-lights/stories/no-such-story",
+   "width": 390,
+   "scheme": "light",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "no-such-story · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 0,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 20
+   }
+  },
+  {
+   "site": "app",
+   "page": "epics/harbor-lights/stories/no-such-story",
+   "path": "epics/harbor-lights/stories/no-such-story",
+   "width": 390,
+   "scheme": "dark",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "no-such-story · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(10, 13, 24) / rgb(10, 13, 24)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 0,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 20
+   }
+  },
+  {
+   "site": "app",
+   "page": "epics/harbor-lights/stories/no-such-story",
+   "path": "epics/harbor-lights/stories/no-such-story",
+   "width": 1280,
+   "scheme": "light",
+   "motionPreference": "no-preference",
+   "overflow": 0,
+   "title": "no-such-story · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [
+     {
+      "phase": "load",
+      "kind": "animation",
+      "name": "rise-in",
+      "duration": 220,
+      "delay": 0,
+      "end": 220,
+      "endless": false,
+      "moves": true,
+      "props": [
+       "transform",
+       "opacity"
+      ],
+      "on": "div.rounded-md.border",
+      "count": 1
+     }
+    ],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 200,
+      "property": "transform",
+      "on": "svg"
+     },
+     "moving": {
+      "ms": 200,
+      "property": "transform",
+      "on": "svg"
+     },
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": null
+  },
+  {
+   "site": "app",
+   "page": "epics/harbor-lights/stories/no-such-story",
+   "path": "epics/harbor-lights/stories/no-such-story",
+   "width": 1280,
+   "scheme": "light",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "no-such-story · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 0,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 24
+   }
+  },
+  {
+   "site": "app",
+   "page": "epics/harbor-lights/stories/no-such-story",
+   "path": "epics/harbor-lights/stories/no-such-story",
+   "width": 1280,
+   "scheme": "dark",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "no-such-story · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(10, 13, 24) / rgb(10, 13, 24)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 0,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 24
+   }
+  },
+  {
+   "site": "app",
+   "page": "activity",
+   "path": "activity",
+   "width": 390,
+   "scheme": "light",
+   "motionPreference": "no-preference",
+   "overflow": 0,
+   "title": "Activity · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [
+     {
+      "phase": "load",
+      "kind": "animation",
+      "name": "rise-in",
+      "duration": 220,
+      "delay": 0,
+      "end": 370,
+      "endless": false,
+      "moves": true,
+      "props": [
+       "transform",
+       "opacity"
+      ],
+      "on": "div.rounded-md.border",
+      "count": 13
+     }
+    ],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 200,
+      "property": "transform",
+      "on": "svg"
+     },
+     "moving": {
+      "ms": 200,
+      "property": "transform",
+      "on": "svg"
+     },
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": null
+  },
+  {
+   "site": "app",
+   "page": "activity",
+   "path": "activity",
+   "width": 390,
+   "scheme": "light",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Activity · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 0,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 79
+   }
+  },
+  {
+   "site": "app",
+   "page": "activity",
+   "path": "activity",
+   "width": 390,
+   "scheme": "dark",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Activity · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(10, 13, 24) / rgb(10, 13, 24)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 0,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 79
+   }
+  },
+  {
+   "site": "app",
+   "page": "activity",
+   "path": "activity",
+   "width": 1280,
+   "scheme": "light",
+   "motionPreference": "no-preference",
+   "overflow": 0,
+   "title": "Activity · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [
+     {
+      "phase": "load",
+      "kind": "animation",
+      "name": "rise-in",
+      "duration": 220,
+      "delay": 0,
+      "end": 370,
+      "endless": false,
+      "moves": true,
+      "props": [
+       "transform",
+       "opacity"
+      ],
+      "on": "div.rounded-md.border",
+      "count": 13
+     }
+    ],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 200,
+      "property": "transform",
+      "on": "svg"
+     },
+     "moving": {
+      "ms": 200,
+      "property": "transform",
+      "on": "svg"
+     },
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": null
+  },
+  {
+   "site": "app",
+   "page": "activity",
+   "path": "activity",
+   "width": 1280,
+   "scheme": "light",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Activity · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 0,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 83
+   }
+  },
+  {
+   "site": "app",
+   "page": "activity",
+   "path": "activity",
+   "width": 1280,
+   "scheme": "dark",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Activity · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(10, 13, 24) / rgb(10, 13, 24)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 0,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 83
+   }
+  },
+  {
+   "site": "app",
+   "page": "activity (older entries shown)",
+   "path": "activity",
+   "width": 390,
+   "scheme": "light",
+   "motionPreference": "no-preference",
+   "overflow": 0,
+   "title": "Activity · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [
+     {
+      "phase": "load",
+      "kind": "animation",
+      "name": "rise-in",
+      "duration": 220,
+      "delay": 0,
+      "end": 370,
+      "endless": false,
+      "moves": true,
+      "props": [
+       "transform",
+       "opacity"
+      ],
+      "on": "div.rounded-md.border",
+      "count": 13
+     },
+     {
+      "phase": "click",
+      "kind": "animation",
+      "name": "rise-in",
+      "duration": 220,
+      "delay": 150,
+      "end": 370,
+      "endless": false,
+      "moves": true,
+      "props": [
+       "transform",
+       "opacity"
+      ],
+      "on": "li.reveal.flex",
+      "count": 3
+     }
+    ],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 200,
+      "property": "transform",
+      "on": "svg"
+     },
+     "moving": {
+      "ms": 200,
+      "property": "transform",
+      "on": "svg"
+     },
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": null
+  },
+  {
+   "site": "app",
+   "page": "activity (older entries shown)",
+   "path": "activity",
+   "width": 390,
+   "scheme": "light",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Activity · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 4,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 94
+   }
+  },
+  {
+   "site": "app",
+   "page": "activity (older entries shown)",
+   "path": "activity",
+   "width": 390,
+   "scheme": "dark",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Activity · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(10, 13, 24) / rgb(10, 13, 24)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 4,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 94
+   }
+  },
+  {
+   "site": "app",
+   "page": "activity (older entries shown)",
+   "path": "activity",
+   "width": 1280,
+   "scheme": "light",
+   "motionPreference": "no-preference",
+   "overflow": 0,
+   "title": "Activity · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [
+     {
+      "phase": "load",
+      "kind": "animation",
+      "name": "rise-in",
+      "duration": 220,
+      "delay": 0,
+      "end": 370,
+      "endless": false,
+      "moves": true,
+      "props": [
+       "transform",
+       "opacity"
+      ],
+      "on": "div.rounded-md.border",
+      "count": 13
+     },
+     {
+      "phase": "click",
+      "kind": "animation",
+      "name": "rise-in",
+      "duration": 220,
+      "delay": 150,
+      "end": 370,
+      "endless": false,
+      "moves": true,
+      "props": [
+       "transform",
+       "opacity"
+      ],
+      "on": "li.reveal.flex",
+      "count": 3
+     }
+    ],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 200,
+      "property": "transform",
+      "on": "svg"
+     },
+     "moving": {
+      "ms": 200,
+      "property": "transform",
+      "on": "svg"
+     },
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": null
+  },
+  {
+   "site": "app",
+   "page": "activity (older entries shown)",
+   "path": "activity",
+   "width": 1280,
+   "scheme": "light",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Activity · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 2,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 98
+   }
+  },
+  {
+   "site": "app",
+   "page": "activity (older entries shown)",
+   "path": "activity",
+   "width": 1280,
+   "scheme": "dark",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Activity · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(10, 13, 24) / rgb(10, 13, 24)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 2,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 98
+   }
+  },
+  {
+   "site": "app",
+   "page": "no-such-page",
+   "path": "no-such-page",
+   "width": 390,
+   "scheme": "light",
+   "motionPreference": "no-preference",
+   "overflow": 0,
+   "title": "Not found · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [
+     {
+      "phase": "load",
+      "kind": "animation",
+      "name": "rise-in",
+      "duration": 220,
+      "delay": 0,
+      "end": 220,
+      "endless": false,
+      "moves": true,
+      "props": [
+       "transform",
+       "opacity"
+      ],
+      "on": "div.rounded-md.border",
+      "count": 1
+     }
+    ],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 200,
+      "property": "transform",
+      "on": "svg"
+     },
+     "moving": {
+      "ms": 200,
+      "property": "transform",
+      "on": "svg"
+     },
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": null
+  },
+  {
+   "site": "app",
+   "page": "no-such-page",
+   "path": "no-such-page",
+   "width": 390,
+   "scheme": "light",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Not found · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 0,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 14
+   }
+  },
+  {
+   "site": "app",
+   "page": "no-such-page",
+   "path": "no-such-page",
+   "width": 390,
+   "scheme": "dark",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Not found · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(10, 13, 24) / rgb(10, 13, 24)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 0,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 14
+   }
+  },
+  {
+   "site": "app",
+   "page": "no-such-page",
+   "path": "no-such-page",
+   "width": 1280,
+   "scheme": "light",
+   "motionPreference": "no-preference",
+   "overflow": 0,
+   "title": "Not found · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [
+     {
+      "phase": "load",
+      "kind": "animation",
+      "name": "rise-in",
+      "duration": 220,
+      "delay": 0,
+      "end": 220,
+      "endless": false,
+      "moves": true,
+      "props": [
+       "transform",
+       "opacity"
+      ],
+      "on": "div.rounded-md.border",
+      "count": 1
+     }
+    ],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 200,
+      "property": "transform",
+      "on": "svg"
+     },
+     "moving": {
+      "ms": 200,
+      "property": "transform",
+      "on": "svg"
+     },
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": null
+  },
+  {
+   "site": "app",
+   "page": "no-such-page",
+   "path": "no-such-page",
+   "width": 1280,
+   "scheme": "light",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Not found · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 0,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 18
+   }
+  },
+  {
+   "site": "app",
+   "page": "no-such-page",
+   "path": "no-such-page",
+   "width": 1280,
+   "scheme": "dark",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Not found · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(10, 13, 24) / rgb(10, 13, 24)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 0,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 18
+   }
+  },
+  {
+   "site": "app-empty",
+   "page": "epics",
+   "path": "epics",
+   "width": 390,
+   "scheme": "light",
+   "motionPreference": "no-preference",
+   "overflow": 0,
+   "title": "Epics · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [
+     {
+      "phase": "load",
+      "kind": "animation",
+      "name": "rise-in",
+      "duration": 220,
+      "delay": 0,
+      "end": 220,
+      "endless": false,
+      "moves": true,
+      "props": [
+       "transform",
+       "opacity"
+      ],
+      "on": "div.rounded-md.border",
+      "count": 1
+     }
+    ],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 200,
+      "property": "transform",
+      "on": "svg"
+     },
+     "moving": {
+      "ms": 200,
+      "property": "transform",
+      "on": "svg"
+     },
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": null
+  },
+  {
+   "site": "app-empty",
+   "page": "epics",
+   "path": "epics",
+   "width": 390,
+   "scheme": "light",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Epics · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 0,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 18
+   }
+  },
+  {
+   "site": "app-empty",
+   "page": "epics",
+   "path": "epics",
+   "width": 390,
+   "scheme": "dark",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Epics · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(10, 13, 24) / rgb(10, 13, 24)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 0,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 18
+   }
+  },
+  {
+   "site": "app-empty",
+   "page": "epics",
+   "path": "epics",
+   "width": 1280,
+   "scheme": "light",
+   "motionPreference": "no-preference",
+   "overflow": 0,
+   "title": "Epics · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [
+     {
+      "phase": "load",
+      "kind": "animation",
+      "name": "rise-in",
+      "duration": 220,
+      "delay": 0,
+      "end": 220,
+      "endless": false,
+      "moves": true,
+      "props": [
+       "transform",
+       "opacity"
+      ],
+      "on": "div.rounded-md.border",
+      "count": 1
+     }
+    ],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 200,
+      "property": "transform",
+      "on": "svg"
+     },
+     "moving": {
+      "ms": 200,
+      "property": "transform",
+      "on": "svg"
+     },
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": null
+  },
+  {
+   "site": "app-empty",
+   "page": "epics",
+   "path": "epics",
+   "width": 1280,
+   "scheme": "light",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Epics · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 0,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 22
+   }
+  },
+  {
+   "site": "app-empty",
+   "page": "epics",
+   "path": "epics",
+   "width": 1280,
+   "scheme": "dark",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Epics · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(10, 13, 24) / rgb(10, 13, 24)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 0,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 22
+   }
+  },
+  {
+   "site": "app-empty",
+   "page": "activity",
+   "path": "activity",
+   "width": 390,
+   "scheme": "light",
+   "motionPreference": "no-preference",
+   "overflow": 0,
+   "title": "Activity · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [
+     {
+      "phase": "load",
+      "kind": "animation",
+      "name": "rise-in",
+      "duration": 220,
+      "delay": 0,
+      "end": 220,
+      "endless": false,
+      "moves": true,
+      "props": [
+       "transform",
+       "opacity"
+      ],
+      "on": "div.rounded-md.border",
+      "count": 1
+     }
+    ],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 200,
+      "property": "transform",
+      "on": "svg"
+     },
+     "moving": {
+      "ms": 200,
+      "property": "transform",
+      "on": "svg"
+     },
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": null
+  },
+  {
+   "site": "app-empty",
+   "page": "activity",
+   "path": "activity",
+   "width": 390,
+   "scheme": "light",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Activity · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 0,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 16
+   }
+  },
+  {
+   "site": "app-empty",
+   "page": "activity",
+   "path": "activity",
+   "width": 390,
+   "scheme": "dark",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Activity · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(10, 13, 24) / rgb(10, 13, 24)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 0,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 16
+   }
+  },
+  {
+   "site": "app-empty",
+   "page": "activity",
+   "path": "activity",
+   "width": 1280,
+   "scheme": "light",
+   "motionPreference": "no-preference",
+   "overflow": 0,
+   "title": "Activity · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [
+     {
+      "phase": "load",
+      "kind": "animation",
+      "name": "rise-in",
+      "duration": 220,
+      "delay": 0,
+      "end": 220,
+      "endless": false,
+      "moves": true,
+      "props": [
+       "transform",
+       "opacity"
+      ],
+      "on": "div.rounded-md.border",
+      "count": 1
+     }
+    ],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 200,
+      "property": "transform",
+      "on": "svg"
+     },
+     "moving": {
+      "ms": 200,
+      "property": "transform",
+      "on": "svg"
+     },
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": null
+  },
+  {
+   "site": "app-empty",
+   "page": "activity",
+   "path": "activity",
+   "width": 1280,
+   "scheme": "light",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Activity · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 0,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 20
+   }
+  },
+  {
+   "site": "app-empty",
+   "page": "activity",
+   "path": "activity",
+   "width": 1280,
+   "scheme": "dark",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Activity · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(10, 13, 24) / rgb(10, 13, 24)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 0,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 20
+   }
+  },
+  {
+   "site": "app-error",
+   "page": "epics",
+   "path": "epics",
+   "width": 390,
+   "scheme": "light",
+   "motionPreference": "no-preference",
+   "overflow": 0,
+   "title": "Epics · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [
+     {
+      "phase": "load",
+      "kind": "animation",
+      "name": "rise-in",
+      "duration": 220,
+      "delay": 0,
+      "end": 220,
+      "endless": false,
+      "moves": true,
+      "props": [
+       "transform",
+       "opacity"
+      ],
+      "on": "div.rounded-md.border",
+      "count": 1
+     }
+    ],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 200,
+      "property": "transform",
+      "on": "svg"
+     },
+     "moving": {
+      "ms": 200,
+      "property": "transform",
+      "on": "svg"
+     },
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": null
+  },
+  {
+   "site": "app-error",
+   "page": "epics",
+   "path": "epics",
+   "width": 390,
+   "scheme": "light",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Epics · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 0,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 16
+   }
+  },
+  {
+   "site": "app-error",
+   "page": "epics",
+   "path": "epics",
+   "width": 390,
+   "scheme": "dark",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Epics · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(10, 13, 24) / rgb(10, 13, 24)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 0,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 16
+   }
+  },
+  {
+   "site": "app-error",
+   "page": "epics",
+   "path": "epics",
+   "width": 1280,
+   "scheme": "light",
+   "motionPreference": "no-preference",
+   "overflow": 0,
+   "title": "Epics · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [
+     {
+      "phase": "load",
+      "kind": "animation",
+      "name": "rise-in",
+      "duration": 220,
+      "delay": 0,
+      "end": 220,
+      "endless": false,
+      "moves": true,
+      "props": [
+       "transform",
+       "opacity"
+      ],
+      "on": "div.rounded-md.border",
+      "count": 1
+     }
+    ],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 200,
+      "property": "transform",
+      "on": "svg"
+     },
+     "moving": {
+      "ms": 200,
+      "property": "transform",
+      "on": "svg"
+     },
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": null
+  },
+  {
+   "site": "app-error",
+   "page": "epics",
+   "path": "epics",
+   "width": 1280,
+   "scheme": "light",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Epics · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 0,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 20
+   }
+  },
+  {
+   "site": "app-error",
+   "page": "epics",
+   "path": "epics",
+   "width": 1280,
+   "scheme": "dark",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Epics · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(10, 13, 24) / rgb(10, 13, 24)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 0,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 20
+   }
+  },
+  {
+   "site": "app-error",
+   "page": "epics/harbor-lights",
+   "path": "epics/harbor-lights",
+   "width": 390,
+   "scheme": "light",
+   "motionPreference": "no-preference",
+   "overflow": 0,
+   "title": "harbor-lights · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [
+     {
+      "phase": "load",
+      "kind": "animation",
+      "name": "rise-in",
+      "duration": 220,
+      "delay": 0,
+      "end": 220,
+      "endless": false,
+      "moves": true,
+      "props": [
+       "transform",
+       "opacity"
+      ],
+      "on": "div.rounded-md.border",
+      "count": 1
+     }
+    ],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 200,
+      "property": "transform",
+      "on": "svg"
+     },
+     "moving": {
+      "ms": 200,
+      "property": "transform",
+      "on": "svg"
+     },
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": null
+  },
+  {
+   "site": "app-error",
+   "page": "epics/harbor-lights",
+   "path": "epics/harbor-lights",
+   "width": 390,
+   "scheme": "light",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "harbor-lights · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 0,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 18
+   }
+  },
+  {
+   "site": "app-error",
+   "page": "epics/harbor-lights",
+   "path": "epics/harbor-lights",
+   "width": 390,
+   "scheme": "dark",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "harbor-lights · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(10, 13, 24) / rgb(10, 13, 24)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 0,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 18
+   }
+  },
+  {
+   "site": "app-error",
+   "page": "epics/harbor-lights",
+   "path": "epics/harbor-lights",
+   "width": 1280,
+   "scheme": "light",
+   "motionPreference": "no-preference",
+   "overflow": 0,
+   "title": "harbor-lights · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [
+     {
+      "phase": "load",
+      "kind": "animation",
+      "name": "rise-in",
+      "duration": 220,
+      "delay": 0,
+      "end": 220,
+      "endless": false,
+      "moves": true,
+      "props": [
+       "transform",
+       "opacity"
+      ],
+      "on": "div.rounded-md.border",
+      "count": 1
+     }
+    ],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 200,
+      "property": "transform",
+      "on": "svg"
+     },
+     "moving": {
+      "ms": 200,
+      "property": "transform",
+      "on": "svg"
+     },
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": null
+  },
+  {
+   "site": "app-error",
+   "page": "epics/harbor-lights",
+   "path": "epics/harbor-lights",
+   "width": 1280,
+   "scheme": "light",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "harbor-lights · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 0,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 22
+   }
+  },
+  {
+   "site": "app-error",
+   "page": "epics/harbor-lights",
+   "path": "epics/harbor-lights",
+   "width": 1280,
+   "scheme": "dark",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "harbor-lights · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(10, 13, 24) / rgb(10, 13, 24)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 0,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 22
+   }
+  },
+  {
+   "site": "app-error",
+   "page": "epics/harbor-lights/stories/harbor-form",
+   "path": "epics/harbor-lights/stories/harbor-form",
+   "width": 390,
+   "scheme": "light",
+   "motionPreference": "no-preference",
+   "overflow": 0,
+   "title": "harbor-form · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [
+     {
+      "phase": "load",
+      "kind": "animation",
+      "name": "rise-in",
+      "duration": 220,
+      "delay": 0,
+      "end": 220,
+      "endless": false,
+      "moves": true,
+      "props": [
+       "transform",
+       "opacity"
+      ],
+      "on": "div.rounded-md.border",
+      "count": 1
+     }
+    ],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 200,
+      "property": "transform",
+      "on": "svg"
+     },
+     "moving": {
+      "ms": 200,
+      "property": "transform",
+      "on": "svg"
+     },
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": null
+  },
+  {
+   "site": "app-error",
+   "page": "epics/harbor-lights/stories/harbor-form",
+   "path": "epics/harbor-lights/stories/harbor-form",
+   "width": 390,
+   "scheme": "light",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "harbor-form · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 0,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 19
+   }
+  },
+  {
+   "site": "app-error",
+   "page": "epics/harbor-lights/stories/harbor-form",
+   "path": "epics/harbor-lights/stories/harbor-form",
+   "width": 390,
+   "scheme": "dark",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "harbor-form · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(10, 13, 24) / rgb(10, 13, 24)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 0,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 19
+   }
+  },
+  {
+   "site": "app-error",
+   "page": "epics/harbor-lights/stories/harbor-form",
+   "path": "epics/harbor-lights/stories/harbor-form",
+   "width": 1280,
+   "scheme": "light",
+   "motionPreference": "no-preference",
+   "overflow": 0,
+   "title": "harbor-form · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [
+     {
+      "phase": "load",
+      "kind": "animation",
+      "name": "rise-in",
+      "duration": 220,
+      "delay": 0,
+      "end": 220,
+      "endless": false,
+      "moves": true,
+      "props": [
+       "transform",
+       "opacity"
+      ],
+      "on": "div.rounded-md.border",
+      "count": 1
+     }
+    ],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 200,
+      "property": "transform",
+      "on": "svg"
+     },
+     "moving": {
+      "ms": 200,
+      "property": "transform",
+      "on": "svg"
+     },
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": null
+  },
+  {
+   "site": "app-error",
+   "page": "epics/harbor-lights/stories/harbor-form",
+   "path": "epics/harbor-lights/stories/harbor-form",
+   "width": 1280,
+   "scheme": "light",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "harbor-form · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 0,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 23
+   }
+  },
+  {
+   "site": "app-error",
+   "page": "epics/harbor-lights/stories/harbor-form",
+   "path": "epics/harbor-lights/stories/harbor-form",
+   "width": 1280,
+   "scheme": "dark",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "harbor-form · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(10, 13, 24) / rgb(10, 13, 24)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 0,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 23
+   }
+  },
+  {
+   "site": "app-error",
+   "page": "activity",
+   "path": "activity",
+   "width": 390,
+   "scheme": "light",
+   "motionPreference": "no-preference",
+   "overflow": 0,
+   "title": "Activity · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [
+     {
+      "phase": "load",
+      "kind": "animation",
+      "name": "rise-in",
+      "duration": 220,
+      "delay": 0,
+      "end": 220,
+      "endless": false,
+      "moves": true,
+      "props": [
+       "transform",
+       "opacity"
+      ],
+      "on": "div.rounded-md.border",
+      "count": 1
+     }
+    ],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 200,
+      "property": "transform",
+      "on": "svg"
+     },
+     "moving": {
+      "ms": 200,
+      "property": "transform",
+      "on": "svg"
+     },
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": null
+  },
+  {
+   "site": "app-error",
+   "page": "activity",
+   "path": "activity",
+   "width": 390,
+   "scheme": "light",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Activity · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 0,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 16
+   }
+  },
+  {
+   "site": "app-error",
+   "page": "activity",
+   "path": "activity",
+   "width": 390,
+   "scheme": "dark",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Activity · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(10, 13, 24) / rgb(10, 13, 24)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 0,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 16
+   }
+  },
+  {
+   "site": "app-error",
+   "page": "activity",
+   "path": "activity",
+   "width": 1280,
+   "scheme": "light",
+   "motionPreference": "no-preference",
+   "overflow": 0,
+   "title": "Activity · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [
+     {
+      "phase": "load",
+      "kind": "animation",
+      "name": "rise-in",
+      "duration": 220,
+      "delay": 0,
+      "end": 220,
+      "endless": false,
+      "moves": true,
+      "props": [
+       "transform",
+       "opacity"
+      ],
+      "on": "div.rounded-md.border",
+      "count": 1
+     }
+    ],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": {
+      "ms": 200,
+      "property": "transform",
+      "on": "svg"
+     },
+     "moving": {
+      "ms": 200,
+      "property": "transform",
+      "on": "svg"
+     },
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": null
+  },
+  {
+   "site": "app-error",
+   "page": "activity",
+   "path": "activity",
+   "width": 1280,
+   "scheme": "light",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Activity · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(244, 245, 250) / rgb(244, 245, 250)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 0,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 20
+   }
+  },
+  {
+   "site": "app-error",
+   "page": "activity",
+   "path": "activity",
+   "width": 1280,
+   "scheme": "dark",
+   "motionPreference": "reduce",
+   "overflow": 0,
+   "title": "Activity · Auriga",
+   "errors": [],
+   "loadError": null,
+   "motion": {
+    "seen": [],
+    "frames": 0,
+    "styleWrites": 0,
+    "canvas": false,
+    "layoutShift": 0,
+    "declared": {
+     "longest": null,
+     "moving": null,
+     "smoothScroll": false,
+     "background": "rgb(10, 13, 24) / rgb(10, 13, 24)"
+    }
+   },
+   "contrast": {
+    "failures": [],
+    "undecidedPass": 0,
+    "undecidedFail": [],
+    "undecidedOpen": [],
+    "checked": 20
+   }
+  }
+ ]
+}
