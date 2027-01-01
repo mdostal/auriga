@@ -1221,6 +1221,7 @@ export function selectReviewDispatch(inReviewIssues, runsByIssue, cfg, reviewInf
         giveUps.push(giveUpReview(i, idToName[i.assignee_id], runs));
         continue;
       }
+      if (actions.length >= maxTotal) continue; // PANT-675: budget full — only give-ups bypass perCycleReview
       const rerAgentName = idToName[i.assignee_id];
       const rerRuntime = rerAgentName && cfg.AGENTS?.[rerAgentName]?.runtime;
       if (rerRuntime && blockedRuntimes.has(rerRuntime)) continue; // PANT-588/PANT-666: don't consume the slot re-dispatching into a blocked runtime
