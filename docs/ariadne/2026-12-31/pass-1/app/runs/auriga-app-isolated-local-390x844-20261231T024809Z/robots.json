@@ -1,0 +1,9 @@
+{
+  "http://127.0.0.1:43911": {
+    "status": 200,
+    "rules": [],
+    "crawlDelaySec": null,
+    "reason": "robots.txt answered 200 (no group applies)",
+    "fetchedAt": 1798685289676
+  }
+}

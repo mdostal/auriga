@@ -1,0 +1,1714 @@
+{
+  "scoresVersion": 1,
+  "snapshotId": "auriga-app-pant4655-signed-out-mobile-20261231T020227Z",
+  "crawlSet": "auriga-app-pant4655-signed-out-set-20261231T020210Z",
+  "viewportClass": "mobile",
+  "graphHash": "eb670606307180e40efe9d385e70fbe48f305675b24fd7f224e68090b73fce4e",
+  "measureConfigHash": "35ba7cb68e9e14266e376fd64758f4778f188cab544658faff494eceb01de504",
+  "measureConfig": {
+    "measureConfigVersion": 1,
+    "target": "auriga-app-pant4655",
+    "sourcePath": null,
+    "flows": [],
+    "presets": {},
+    "presetFor": {
+      "desktop": "none",
+      "tablet": "none",
+      "mobile": "none",
+      "custom": "none"
+    },
+    "levelsK": 3
+  },
+  "measureVersion": "measure@2",
+  "registryVersion": 5,
+  "measuredAt": "2026-12-31T02:03:12.083Z",
+  "states": {
+    "964ed265c63169d8": {
+      "route": "/",
+      "title": "Epics · Auriga",
+      "coverage": "complete",
+      "leaves": {
+        "items.controls": {
+          "fold": {
+            "value": 8,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          },
+          "page": {
+            "value": 8,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "items.actions": {
+          "fold": {
+            "value": 2,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          },
+          "page": {
+            "value": 2,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "items.inputs": {
+          "fold": {
+            "value": 0,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          },
+          "page": {
+            "value": 0,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "items.links": {
+          "fold": {
+            "value": 6,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          },
+          "page": {
+            "value": 6,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "items.navigation": {
+          "fold": {
+            "value": 2,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          },
+          "page": {
+            "value": 2,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "items.requiredInputs": {
+          "fold": {
+            "value": 0,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          },
+          "page": {
+            "value": 0,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "items.riskyActions": {
+          "fold": {
+            "value": 2,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          },
+          "page": {
+            "value": 2,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "items.hiddenControls": {
+          "page": {
+            "value": 3,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "items.headings": {
+          "page": {
+            "value": 1,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "items.textLength": {
+          "page": {
+            "value": 549,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "items.textDensity": {
+          "page": {
+            "value": 16.678818811520234,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "items.openDialogs": {
+          "fold": {
+            "value": 0,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          },
+          "page": {
+            "value": 0,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "items.choiceCostSec": {
+          "fold": {
+            "value": 0.49359400011538496,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          },
+          "page": {
+            "value": 0.49359400011538496,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "groupings.landmarks": {
+          "fold": {
+            "value": 4,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          },
+          "page": {
+            "value": 4,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "groupings.clusters": {
+          "fold": {
+            "value": 5,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          },
+          "page": {
+            "value": 5,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "groupings.headingsPerSection": {
+          "page": {
+            "value": 0.25,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "groupings.listTableGroups": {
+          "fold": {
+            "value": 0,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          },
+          "page": {
+            "value": 0,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "groupings.maxGroupSize": {
+          "fold": {
+            "value": 3,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          },
+          "page": {
+            "value": 3,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "levels.minSteps": {
+          "whole": {
+            "value": 0,
+            "status": "ok",
+            "coverage": "partial",
+            "error": null
+          }
+        },
+        "levels.discoveryDepth": {
+          "whole": {
+            "value": 0,
+            "status": "ok",
+            "coverage": "partial",
+            "error": null
+          }
+        },
+        "connectivity.outDegree": {
+          "whole": {
+            "value": 3,
+            "status": "ok",
+            "coverage": "complete",
+            "error": null
+          }
+        },
+        "connectivity.inDegree": {
+          "whole": {
+            "value": 0,
+            "status": "ok",
+            "coverage": "partial",
+            "error": null
+          }
+        },
+        "connectivity.deadEnd": {
+          "whole": {
+            "value": 0,
+            "status": "ok",
+            "coverage": "complete",
+            "error": null
+          }
+        },
+        "connectivity.betweenness": {
+          "whole": {
+            "value": 0,
+            "status": "ok",
+            "coverage": "partial",
+            "error": null
+          }
+        }
+      }
+    },
+    "fd9ead4245c9b989": {
+      "route": "/epics",
+      "title": "Epics · Auriga",
+      "coverage": "partial",
+      "leaves": {
+        "items.controls": {
+          "fold": {
+            "value": 8,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          },
+          "page": {
+            "value": 8,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "items.actions": {
+          "fold": {
+            "value": 2,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          },
+          "page": {
+            "value": 2,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "items.inputs": {
+          "fold": {
+            "value": 0,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          },
+          "page": {
+            "value": 0,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "items.links": {
+          "fold": {
+            "value": 6,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          },
+          "page": {
+            "value": 6,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "items.navigation": {
+          "fold": {
+            "value": 2,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          },
+          "page": {
+            "value": 2,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "items.requiredInputs": {
+          "fold": {
+            "value": 0,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          },
+          "page": {
+            "value": 0,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "items.riskyActions": {
+          "fold": {
+            "value": 2,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          },
+          "page": {
+            "value": 2,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "items.hiddenControls": {
+          "page": {
+            "value": 3,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "items.headings": {
+          "page": {
+            "value": 1,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "items.textLength": {
+          "page": {
+            "value": 549,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "items.textDensity": {
+          "page": {
+            "value": 16.678818811520234,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "items.openDialogs": {
+          "fold": {
+            "value": 0,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          },
+          "page": {
+            "value": 0,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "items.choiceCostSec": {
+          "fold": {
+            "value": 0.49359400011538496,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          },
+          "page": {
+            "value": 0.49359400011538496,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "groupings.landmarks": {
+          "fold": {
+            "value": 4,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          },
+          "page": {
+            "value": 4,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "groupings.clusters": {
+          "fold": {
+            "value": 5,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          },
+          "page": {
+            "value": 5,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "groupings.headingsPerSection": {
+          "page": {
+            "value": 0.25,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "groupings.listTableGroups": {
+          "fold": {
+            "value": 0,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          },
+          "page": {
+            "value": 0,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "groupings.maxGroupSize": {
+          "fold": {
+            "value": 3,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          },
+          "page": {
+            "value": 3,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "levels.minSteps": {
+          "whole": {
+            "value": 1,
+            "status": "ok",
+            "coverage": "partial",
+            "error": null
+          }
+        },
+        "levels.discoveryDepth": {
+          "whole": {
+            "value": 1,
+            "status": "ok",
+            "coverage": "partial",
+            "error": null
+          }
+        },
+        "connectivity.outDegree": {
+          "whole": {
+            "value": 0,
+            "status": "ok",
+            "coverage": "partial",
+            "error": null
+          }
+        },
+        "connectivity.inDegree": {
+          "whole": {
+            "value": 1,
+            "status": "ok",
+            "coverage": "partial",
+            "error": null
+          }
+        },
+        "connectivity.deadEnd": {
+          "whole": {
+            "value": null,
+            "status": "n/a",
+            "coverage": "partial",
+            "error": null
+          }
+        },
+        "connectivity.betweenness": {
+          "whole": {
+            "value": 0,
+            "status": "ok",
+            "coverage": "partial",
+            "error": null
+          }
+        }
+      }
+    },
+    "d6e0b9bd6a2cb4d7": {
+      "route": "/activity",
+      "title": "Activity · Auriga",
+      "coverage": "partial",
+      "leaves": {
+        "items.controls": {
+          "fold": {
+            "value": 8,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          },
+          "page": {
+            "value": 8,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "items.actions": {
+          "fold": {
+            "value": 2,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          },
+          "page": {
+            "value": 2,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "items.inputs": {
+          "fold": {
+            "value": 0,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          },
+          "page": {
+            "value": 0,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "items.links": {
+          "fold": {
+            "value": 6,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          },
+          "page": {
+            "value": 6,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "items.navigation": {
+          "fold": {
+            "value": 2,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          },
+          "page": {
+            "value": 2,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "items.requiredInputs": {
+          "fold": {
+            "value": 0,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          },
+          "page": {
+            "value": 0,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "items.riskyActions": {
+          "fold": {
+            "value": 2,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          },
+          "page": {
+            "value": 2,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "items.hiddenControls": {
+          "page": {
+            "value": 3,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "items.headings": {
+          "page": {
+            "value": 1,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "items.textLength": {
+          "page": {
+            "value": 411,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "items.textDensity": {
+          "page": {
+            "value": 12.48632883703974,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "items.openDialogs": {
+          "fold": {
+            "value": 0,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          },
+          "page": {
+            "value": 0,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "items.choiceCostSec": {
+          "fold": {
+            "value": 0.49359400011538496,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          },
+          "page": {
+            "value": 0.49359400011538496,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "groupings.landmarks": {
+          "fold": {
+            "value": 4,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          },
+          "page": {
+            "value": 4,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "groupings.clusters": {
+          "fold": {
+            "value": 5,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          },
+          "page": {
+            "value": 5,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "groupings.headingsPerSection": {
+          "page": {
+            "value": 0.25,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "groupings.listTableGroups": {
+          "fold": {
+            "value": 0,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          },
+          "page": {
+            "value": 0,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "groupings.maxGroupSize": {
+          "fold": {
+            "value": 3,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          },
+          "page": {
+            "value": 3,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "levels.minSteps": {
+          "whole": {
+            "value": 1,
+            "status": "ok",
+            "coverage": "partial",
+            "error": null
+          }
+        },
+        "levels.discoveryDepth": {
+          "whole": {
+            "value": 1,
+            "status": "ok",
+            "coverage": "partial",
+            "error": null
+          }
+        },
+        "connectivity.outDegree": {
+          "whole": {
+            "value": 0,
+            "status": "ok",
+            "coverage": "partial",
+            "error": null
+          }
+        },
+        "connectivity.inDegree": {
+          "whole": {
+            "value": 1,
+            "status": "ok",
+            "coverage": "partial",
+            "error": null
+          }
+        },
+        "connectivity.deadEnd": {
+          "whole": {
+            "value": null,
+            "status": "n/a",
+            "coverage": "partial",
+            "error": null
+          }
+        },
+        "connectivity.betweenness": {
+          "whole": {
+            "value": 0,
+            "status": "ok",
+            "coverage": "partial",
+            "error": null
+          }
+        }
+      }
+    },
+    "ceef2086e109354c": {
+      "route": "/",
+      "title": "Epics · Auriga",
+      "coverage": "partial",
+      "leaves": {
+        "items.controls": {
+          "fold": {
+            "value": 9,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          },
+          "page": {
+            "value": 9,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "items.actions": {
+          "fold": {
+            "value": 3,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          },
+          "page": {
+            "value": 3,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "items.inputs": {
+          "fold": {
+            "value": 0,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          },
+          "page": {
+            "value": 0,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "items.links": {
+          "fold": {
+            "value": 6,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          },
+          "page": {
+            "value": 6,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "items.navigation": {
+          "fold": {
+            "value": 2,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          },
+          "page": {
+            "value": 2,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "items.requiredInputs": {
+          "fold": {
+            "value": 0,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          },
+          "page": {
+            "value": 0,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "items.riskyActions": {
+          "fold": {
+            "value": 2,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          },
+          "page": {
+            "value": 2,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "items.hiddenControls": {
+          "page": {
+            "value": 2,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "items.headings": {
+          "page": {
+            "value": 1,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "items.textLength": {
+          "page": {
+            "value": 736,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "items.textDensity": {
+          "page": {
+            "value": 20.968660968660966,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "items.openDialogs": {
+          "fold": {
+            "value": 0,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          },
+          "page": {
+            "value": 0,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "items.choiceCostSec": {
+          "fold": {
+            "value": 0.505754247590989,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          },
+          "page": {
+            "value": 0.505754247590989,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "groupings.landmarks": {
+          "fold": {
+            "value": 4,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          },
+          "page": {
+            "value": 4,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "groupings.clusters": {
+          "fold": {
+            "value": 6,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          },
+          "page": {
+            "value": 6,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "groupings.headingsPerSection": {
+          "page": {
+            "value": 0.25,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "groupings.listTableGroups": {
+          "fold": {
+            "value": 0,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          },
+          "page": {
+            "value": 0,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "groupings.maxGroupSize": {
+          "fold": {
+            "value": 2,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          },
+          "page": {
+            "value": 2,
+            "status": "ok",
+            "coverage": null,
+            "error": null
+          }
+        },
+        "levels.minSteps": {
+          "whole": {
+            "value": 1,
+            "status": "ok",
+            "coverage": "partial",
+            "error": null
+          }
+        },
+        "levels.discoveryDepth": {
+          "whole": {
+            "value": 1,
+            "status": "ok",
+            "coverage": "partial",
+            "error": null
+          }
+        },
+        "connectivity.outDegree": {
+          "whole": {
+            "value": 0,
+            "status": "ok",
+            "coverage": "partial",
+            "error": null
+          }
+        },
+        "connectivity.inDegree": {
+          "whole": {
+            "value": 1,
+            "status": "ok",
+            "coverage": "partial",
+            "error": null
+          }
+        },
+        "connectivity.deadEnd": {
+          "whole": {
+            "value": null,
+            "status": "n/a",
+            "coverage": "partial",
+            "error": null
+          }
+        },
+        "connectivity.betweenness": {
+          "whole": {
+            "value": 0,
+            "status": "ok",
+            "coverage": "partial",
+            "error": null
+          }
+        }
+      }
+    }
+  },
+  "flows": {
+    "auto:fd9ead4245c9b989": {
+      "id": "auto:fd9ead4245c9b989",
+      "name": "Reach Epics · Auriga",
+      "kind": "auto",
+      "status": "resolved",
+      "path": {
+        "flowId": "auto:fd9ead4245c9b989",
+        "steps": [
+          {
+            "from": "964ed265c63169d8",
+            "to": "fd9ead4245c9b989",
+            "action": {
+              "type": "click",
+              "controlKey": "link|Auriga — home|0",
+              "value": "http://127.0.0.1:43874/epics"
+            },
+            "control": {
+              "key": "link|Auriga — home|0",
+              "role": "link",
+              "name": "Auriga — home",
+              "tag": "a",
+              "selector": {
+                "role": "link",
+                "name": "Auriga — home",
+                "nth": 0,
+                "testId": null,
+                "css": "#root > div > header > div > a"
+              },
+              "box": {
+                "x": 16,
+                "y": 35,
+                "width": 123,
+                "height": 38
+              },
+              "visibility": "visible",
+              "disabled": false,
+              "inDialog": false,
+              "href": "http://127.0.0.1:43874/epics",
+              "risk": null,
+              "riskReason": null,
+              "required": null,
+              "groupId": null,
+              "landmark": 0,
+              "navLandmark": null
+            },
+            "blocked": false,
+            "segment": 0
+          }
+        ],
+        "seams": [],
+        "viewport": {
+          "name": "mobile",
+          "width": 390,
+          "height": 844,
+          "class": "mobile",
+          "isMobile": true,
+          "hasTouch": true
+        }
+      },
+      "fewestHops": 1,
+      "leaves": {
+        "path.steps": {
+          "value": 1,
+          "status": "ok",
+          "coverage": "partial",
+          "error": null
+        },
+        "path.clicks": {
+          "value": 1,
+          "status": "ok",
+          "coverage": "partial",
+          "error": null
+        },
+        "path.typing": {
+          "value": 0,
+          "status": "ok",
+          "coverage": "partial",
+          "error": null
+        },
+        "path.selects": {
+          "value": 0,
+          "status": "ok",
+          "coverage": "partial",
+          "error": null
+        },
+        "path.scrolls": {
+          "value": 0,
+          "status": "ok",
+          "coverage": "partial",
+          "error": null
+        },
+        "path.screens": {
+          "value": 2,
+          "status": "ok",
+          "coverage": "partial",
+          "error": null
+        },
+        "path.branches": {
+          "value": 2,
+          "status": "ok",
+          "coverage": "partial",
+          "error": null
+        },
+        "path.seconds": {
+          "value": 2.318199690271979,
+          "status": "ok",
+          "coverage": "partial",
+          "error": null
+        },
+        "path.fewestHops": {
+          "value": 1,
+          "status": "ok",
+          "coverage": "partial",
+          "error": null
+        }
+      },
+      "timings": {
+        "A": {
+          "seconds": 2.318199690271979,
+          "operators": [
+            {
+              "op": "M",
+              "seconds": 1.35,
+              "step": 0,
+              "note": null
+            },
+            {
+              "op": "CHOICE",
+              "seconds": 0.49359400011538496,
+              "step": 0,
+              "note": null
+            },
+            {
+              "op": "TAP",
+              "seconds": 0.47460569015659415,
+              "step": 0,
+              "note": null
+            },
+            {
+              "op": "R",
+              "seconds": 0,
+              "step": 0,
+              "note": null
+            }
+          ],
+          "engine": "A",
+          "version": "klm@1"
+        },
+        "B": {
+          "seconds": 1.534,
+          "operators": [
+            {
+              "op": "M",
+              "seconds": 0.55,
+              "step": 0,
+              "note": "Look"
+            },
+            {
+              "op": "CHOICE",
+              "seconds": 0.494,
+              "step": 0,
+              "note": "Think; choice time"
+            },
+            {
+              "op": "TAP",
+              "seconds": 0.49,
+              "step": 0,
+              "note": "Touch"
+            },
+            {
+              "op": "R",
+              "seconds": 0,
+              "step": 0,
+              "note": "Wait; system response"
+            }
+          ],
+          "engine": "B",
+          "version": "cogulator@e1fd3ff"
+        }
+      }
+    },
+    "auto:d6e0b9bd6a2cb4d7": {
+      "id": "auto:d6e0b9bd6a2cb4d7",
+      "name": "Reach Activity · Auriga",
+      "kind": "auto",
+      "status": "resolved",
+      "path": {
+        "flowId": "auto:d6e0b9bd6a2cb4d7",
+        "steps": [
+          {
+            "from": "964ed265c63169d8",
+            "to": "d6e0b9bd6a2cb4d7",
+            "action": {
+              "type": "click",
+              "controlKey": "link|Activity|0",
+              "value": "http://127.0.0.1:43874/activity"
+            },
+            "control": {
+              "key": "link|Activity|0",
+              "role": "link",
+              "name": "Activity",
+              "tag": "a",
+              "selector": {
+                "role": "link",
+                "name": "Activity",
+                "nth": 0,
+                "testId": null,
+                "css": "#root > div > div > nav > a:nth-of-type(2)"
+              },
+              "box": {
+                "x": 75,
+                "y": 100,
+                "width": 70,
+                "height": 39
+              },
+              "visibility": "visible",
+              "disabled": false,
+              "inDialog": false,
+              "href": "http://127.0.0.1:43874/activity",
+              "risk": null,
+              "riskReason": null,
+              "required": null,
+              "groupId": null,
+              "landmark": 1,
+              "navLandmark": 1
+            },
+            "blocked": false,
+            "segment": 0
+          }
+        ],
+        "seams": [],
+        "viewport": {
+          "name": "mobile",
+          "width": 390,
+          "height": 844,
+          "class": "mobile",
+          "isMobile": true,
+          "hasTouch": true
+        }
+      },
+      "fewestHops": 1,
+      "leaves": {
+        "path.steps": {
+          "value": 1,
+          "status": "ok",
+          "coverage": "partial",
+          "error": null
+        },
+        "path.clicks": {
+          "value": 1,
+          "status": "ok",
+          "coverage": "partial",
+          "error": null
+        },
+        "path.typing": {
+          "value": 0,
+          "status": "ok",
+          "coverage": "partial",
+          "error": null
+        },
+        "path.selects": {
+          "value": 0,
+          "status": "ok",
+          "coverage": "partial",
+          "error": null
+        },
+        "path.scrolls": {
+          "value": 0,
+          "status": "ok",
+          "coverage": "partial",
+          "error": null
+        },
+        "path.screens": {
+          "value": 2,
+          "status": "ok",
+          "coverage": "partial",
+          "error": null
+        },
+        "path.branches": {
+          "value": 2,
+          "status": "ok",
+          "coverage": "partial",
+          "error": null
+        },
+        "path.seconds": {
+          "value": 2.302373693211668,
+          "status": "ok",
+          "coverage": "partial",
+          "error": null
+        },
+        "path.fewestHops": {
+          "value": 1,
+          "status": "ok",
+          "coverage": "partial",
+          "error": null
+        }
+      },
+      "timings": {
+        "A": {
+          "seconds": 2.302373693211668,
+          "operators": [
+            {
+              "op": "M",
+              "seconds": 1.35,
+              "step": 0,
+              "note": null
+            },
+            {
+              "op": "CHOICE",
+              "seconds": 0.49359400011538496,
+              "step": 0,
+              "note": null
+            },
+            {
+              "op": "TAP",
+              "seconds": 0.45877969309628264,
+              "step": 0,
+              "note": null
+            },
+            {
+              "op": "R",
+              "seconds": 0,
+              "step": 0,
+              "note": null
+            }
+          ],
+          "engine": "A",
+          "version": "klm@1"
+        },
+        "B": {
+          "seconds": 1.534,
+          "operators": [
+            {
+              "op": "M",
+              "seconds": 0.55,
+              "step": 0,
+              "note": "Look"
+            },
+            {
+              "op": "CHOICE",
+              "seconds": 0.494,
+              "step": 0,
+              "note": "Think; choice time"
+            },
+            {
+              "op": "TAP",
+              "seconds": 0.49,
+              "step": 0,
+              "note": "Touch"
+            },
+            {
+              "op": "R",
+              "seconds": 0,
+              "step": 0,
+              "note": "Wait; system response"
+            }
+          ],
+          "engine": "B",
+          "version": "cogulator@e1fd3ff"
+        }
+      }
+    },
+    "auto:ceef2086e109354c": {
+      "id": "auto:ceef2086e109354c",
+      "name": "Reach Epics · Auriga",
+      "kind": "auto",
+      "status": "resolved",
+      "path": {
+        "flowId": "auto:ceef2086e109354c",
+        "steps": [
+          {
+            "from": "964ed265c63169d8",
+            "to": "ceef2086e109354c",
+            "action": {
+              "type": "click",
+              "controlKey": "button|Connect an agent — let Claude Code or Codex query this board over MCP|0",
+              "value": null
+            },
+            "control": {
+              "key": "button|Connect an agent — let Claude Code or Codex query this board over MCP|0",
+              "role": "button",
+              "name": "Connect an agent — let Claude Code or Codex query this board over MCP",
+              "tag": "summary",
+              "selector": {
+                "role": "button",
+                "name": "Connect an agent — let Claude Code or Codex query this board over MCP",
+                "nth": 0,
+                "testId": null,
+                "css": "#root > div > footer > details > summary"
+              },
+              "box": {
+                "x": 17,
+                "y": 679,
+                "width": 356,
+                "height": 64
+              },
+              "visibility": "visible",
+              "disabled": false,
+              "inDialog": false,
+              "href": null,
+              "risk": null,
+              "riskReason": null,
+              "required": null,
+              "groupId": null,
+              "landmark": 3,
+              "navLandmark": null
+            },
+            "blocked": false,
+            "segment": 0
+          }
+        ],
+        "seams": [],
+        "viewport": {
+          "name": "mobile",
+          "width": 390,
+          "height": 844,
+          "class": "mobile",
+          "isMobile": true,
+          "hasTouch": true
+        }
+      },
+      "fewestHops": 1,
+      "leaves": {
+        "path.steps": {
+          "value": 1,
+          "status": "ok",
+          "coverage": "partial",
+          "error": null
+        },
+        "path.clicks": {
+          "value": 1,
+          "status": "ok",
+          "coverage": "partial",
+          "error": null
+        },
+        "path.typing": {
+          "value": 0,
+          "status": "ok",
+          "coverage": "partial",
+          "error": null
+        },
+        "path.selects": {
+          "value": 0,
+          "status": "ok",
+          "coverage": "partial",
+          "error": null
+        },
+        "path.scrolls": {
+          "value": 0,
+          "status": "ok",
+          "coverage": "partial",
+          "error": null
+        },
+        "path.screens": {
+          "value": 2,
+          "status": "ok",
+          "coverage": "partial",
+          "error": null
+        },
+        "path.branches": {
+          "value": 2,
+          "status": "ok",
+          "coverage": "partial",
+          "error": null
+        },
+        "path.seconds": {
+          "value": 2.264882677274795,
+          "status": "ok",
+          "coverage": "partial",
+          "error": null
+        },
+        "path.fewestHops": {
+          "value": 1,
+          "status": "ok",
+          "coverage": "partial",
+          "error": null
+        }
+      },
+      "timings": {
+        "A": {
+          "seconds": 2.264882677274795,
+          "operators": [
+            {
+              "op": "M",
+              "seconds": 1.35,
+              "step": 0,
+              "note": null
+            },
+            {
+              "op": "CHOICE",
+              "seconds": 0.49359400011538496,
+              "step": 0,
+              "note": null
+            },
+            {
+              "op": "TAP",
+              "seconds": 0.4212886771594099,
+              "step": 0,
+              "note": null
+            },
+            {
+              "op": "R",
+              "seconds": 0,
+              "step": 0,
+              "note": null
+            }
+          ],
+          "engine": "A",
+          "version": "klm@1"
+        },
+        "B": {
+          "seconds": 1.534,
+          "operators": [
+            {
+              "op": "M",
+              "seconds": 0.55,
+              "step": 0,
+              "note": "Look"
+            },
+            {
+              "op": "CHOICE",
+              "seconds": 0.494,
+              "step": 0,
+              "note": "Think; choice time"
+            },
+            {
+              "op": "TAP",
+              "seconds": 0.49,
+              "step": 0,
+              "note": "Touch"
+            },
+            {
+              "op": "R",
+              "seconds": 0,
+              "step": 0,
+              "note": "Wait; system response"
+            }
+          ],
+          "engine": "B",
+          "version": "cogulator@e1fd3ff"
+        }
+      }
+    }
+  },
+  "app": {
+    "leaves": {
+      "levels.shareAtLevelK": {
+        "value": 0,
+        "status": "ok",
+        "coverage": "partial",
+        "error": null
+      },
+      "connectivity.compactness": {
+        "value": 0.25,
+        "status": "ok",
+        "coverage": "partial",
+        "error": null
+      },
+      "connectivity.stratum": {
+        "value": 0.375,
+        "status": "ok",
+        "coverage": "partial",
+        "error": null
+      }
+    },
+    "completenessByFeature": {
+      "/epics|epics": {
+        "complete": 0,
+        "partial": 1,
+        "unexplored": 0
+      },
+      "/activity|activity": {
+        "complete": 0,
+        "partial": 1,
+        "unexplored": 0
+      }
+    }
+  }
+}

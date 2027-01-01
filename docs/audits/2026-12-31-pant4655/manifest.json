@@ -1,0 +1,210 @@
+[
+  {
+    "path": "auriga-page-pant4655-signed-out-desktop-20261231T015746Z-contrast.log",
+    "sha256": "efd2897c6cadf199cb906edf80284a62646e442b9349a9e1f218de0d3c815b1a"
+  },
+  {
+    "path": "auriga-page-pant4655-signed-out-desktop-20261231T015746Z-measure.log",
+    "sha256": "033a8c1d26f0bcf669596eabedd56076d143199da41d8cece2aa2edbc4765dfc"
+  },
+  {
+    "path": "auriga-page-pant4655-signed-out-mobile-20261231T015803Z-contrast.log",
+    "sha256": "87e0e334700f964425cd77ba451aad53186bdba6e640a99a308caa7f20bd61d2"
+  },
+  {
+    "path": "auriga-page-pant4655-signed-out-mobile-20261231T015803Z-measure.log",
+    "sha256": "766bc9d1f05c315e9c54c21cd29d670c7f636b82cd6f35225fe4daeb49d3a944"
+  },
+  {
+    "path": "config.json",
+    "sha256": "a17b1da94e81ce2bb764d765619ddac419e3e327894a95589f9fb905b587e078"
+  },
+  {
+    "path": "crawl.log",
+    "sha256": "e9f7e5c57b436045a6387705f2bed0da9683673ab710f7180ce5fc6b1b40441f"
+  },
+  {
+    "path": "runs/auriga-page-pant4655-signed-out-desktop-20261231T015746Z/contrast.json",
+    "sha256": "6a8b5c582db4dfbaeffb508e7c5deab59abed1d45ba1c124307bbe5d9da5e0bc"
+  },
+  {
+    "path": "runs/auriga-page-pant4655-signed-out-desktop-20261231T015746Z/features.json",
+    "sha256": "c9b82acaa09a64d3ba49938510e90232a191f171e2487e082115afac87997958"
+  },
+  {
+    "path": "runs/auriga-page-pant4655-signed-out-desktop-20261231T015746Z/graph.json",
+    "sha256": "b2fa51c8aa91c873abf1b7e53f4df0231b3c7451c12cbed6e53fc1070189c132"
+  },
+  {
+    "path": "runs/auriga-page-pant4655-signed-out-desktop-20261231T015746Z/quality-facts.json",
+    "sha256": "3d5ad61dbacf34bc534796c07ce0d7b37323f927f827d420244ef1cbdbe89ef3"
+  },
+  {
+    "path": "runs/auriga-page-pant4655-signed-out-desktop-20261231T015746Z/robots.json",
+    "sha256": "83963a4f6989774b2a0ff5d43bc861f57553759b43ea5a384d37a1a1172c4271"
+  },
+  {
+    "path": "runs/auriga-page-pant4655-signed-out-desktop-20261231T015746Z/scores.json",
+    "sha256": "8b480c4974b1fdd84c880c1bb7195a8f0aa37734fae23ace7a1cd6c6e0fdab0d"
+  },
+  {
+    "path": "runs/auriga-page-pant4655-signed-out-desktop-20261231T015746Z/screens/4da166e25a7b5388.webp",
+    "sha256": "43dcec02ceb30dbe731a85478a90fc4e06a806f437ac1ae39686661805012569"
+  },
+  {
+    "path": "runs/auriga-page-pant4655-signed-out-desktop-20261231T015746Z/screens/5a9b56a5a59ee79a.webp",
+    "sha256": "631637140fa9955e50c6486e8deba0611675f13fc3ecd64184f4ef1bbfa30214"
+  },
+  {
+    "path": "runs/auriga-page-pant4655-signed-out-desktop-20261231T015746Z/suggestions.json",
+    "sha256": "9a548a3b88f73b5cb6248a0eadbd7940e9876fd90c7bfab70abc5538608f8e1a"
+  },
+  {
+    "path": "runs/auriga-page-pant4655-signed-out-mobile-20261231T015803Z/contrast.json",
+    "sha256": "597844b65ae6f49ff7dfa80ba8f19609517a04b9017ebd55ed5d754624841f89"
+  },
+  {
+    "path": "runs/auriga-page-pant4655-signed-out-mobile-20261231T015803Z/features.json",
+    "sha256": "a7464375d5c50728e50e43e193d34bf66a15783544e885cf01a967772628d86d"
+  },
+  {
+    "path": "runs/auriga-page-pant4655-signed-out-mobile-20261231T015803Z/graph.json",
+    "sha256": "7714ba53cd7b6d1970c99602e7b219a6ec6f15a8bbd36f0fdf4537193df307d1"
+  },
+  {
+    "path": "runs/auriga-page-pant4655-signed-out-mobile-20261231T015803Z/quality-facts.json",
+    "sha256": "51b267877b69999025752f588c9795d55915a86ff0977bd5394f53af132f072d"
+  },
+  {
+    "path": "runs/auriga-page-pant4655-signed-out-mobile-20261231T015803Z/robots.json",
+    "sha256": "9c73a1468d81eb8942eef4777e41b3ff96f2c5273a683adf9ce0be65b7fd43a7"
+  },
+  {
+    "path": "runs/auriga-page-pant4655-signed-out-mobile-20261231T015803Z/scores.json",
+    "sha256": "8de058f4f6e69c6b04fead77116054b6e88f2cb9af33065760d4d38d7f83d6ba"
+  },
+  {
+    "path": "runs/auriga-page-pant4655-signed-out-mobile-20261231T015803Z/screens/4da166e25a7b5388.webp",
+    "sha256": "5fdf40e229f231c8cd0c4bf88d0c15ce9f78c61dd34d3bd67fe2067b96215e1d"
+  },
+  {
+    "path": "runs/auriga-page-pant4655-signed-out-mobile-20261231T015803Z/screens/6491fb62bf62ae18.webp",
+    "sha256": "280094e58fea1d99967c09dcfdeeb144737e01f764cc04f0d4a99856fee341bb"
+  },
+  {
+    "path": "runs/auriga-page-pant4655-signed-out-mobile-20261231T015803Z/suggestions.json",
+    "sha256": "2d09b6c7ae59a567462033509d3958dba990026e0c71c296144067641d7898d3"
+  },
+  {
+    "path": "app-empty-state/auriga-app-pant4655-signed-out-desktop-20261231T020210Z-contrast.log",
+    "sha256": "6463f42cd1277f925f1c7ec66d3bc1dcfcb4ff4b5aa13ceb3748f3dad0325739"
+  },
+  {
+    "path": "app-empty-state/auriga-app-pant4655-signed-out-desktop-20261231T020210Z-measure.log",
+    "sha256": "fba55764d0d6eb7095929b6044259b21e33217544a75218c99fc528f4edc61b4"
+  },
+  {
+    "path": "app-empty-state/auriga-app-pant4655-signed-out-mobile-20261231T020227Z-contrast.log",
+    "sha256": "71eda5c1e5d8a59af98b78a640f7990c114cf36a4e2db7f43dd68f49b2d2c984"
+  },
+  {
+    "path": "app-empty-state/auriga-app-pant4655-signed-out-mobile-20261231T020227Z-measure.log",
+    "sha256": "f4d8422f32fd548e5af77c15729f5f536579180f69fbf9cd0c8d9bfb405b38ba"
+  },
+  {
+    "path": "app-empty-state/config.json",
+    "sha256": "b1ab11ec9867084882984e8094188271b7daf688ff80d5a8b8d3bb68349ef102"
+  },
+  {
+    "path": "app-empty-state/crawl.log",
+    "sha256": "cdc9879a8f1187e459121e9bd64ccc4560089e7ea86ef7e17949a17fa0001ba5"
+  },
+  {
+    "path": "app-empty-state/runs/auriga-app-pant4655-signed-out-desktop-20261231T020210Z/contrast.json",
+    "sha256": "79a1bd83e58e976f91079f51510866ac54b4abbd4dd80061349d6f8cf0d148d9"
+  },
+  {
+    "path": "app-empty-state/runs/auriga-app-pant4655-signed-out-desktop-20261231T020210Z/features.json",
+    "sha256": "24919aa9d91e95e3e06e3c0046c9b44bcf5c69adab758510e9adf2aa69df02f3"
+  },
+  {
+    "path": "app-empty-state/runs/auriga-app-pant4655-signed-out-desktop-20261231T020210Z/graph.json",
+    "sha256": "aebe192c193632da5850515fdc4c373fd11396119bc160f824e60abdea1778c2"
+  },
+  {
+    "path": "app-empty-state/runs/auriga-app-pant4655-signed-out-desktop-20261231T020210Z/quality-facts.json",
+    "sha256": "377ab63d82b07a4ef84da618a224cca6e38e62bcd89256ea32b685aebfa13da6"
+  },
+  {
+    "path": "app-empty-state/runs/auriga-app-pant4655-signed-out-desktop-20261231T020210Z/robots.json",
+    "sha256": "91db394c6763cd76ead9b6a8c4c568d27d5b482568fa202cf38488a5af516f47"
+  },
+  {
+    "path": "app-empty-state/runs/auriga-app-pant4655-signed-out-desktop-20261231T020210Z/scores.json",
+    "sha256": "2030750ff810294152f5968544201acd9ddda0da95fc4e1d8c70c7e4e94cb903"
+  },
+  {
+    "path": "app-empty-state/runs/auriga-app-pant4655-signed-out-desktop-20261231T020210Z/screens/964ed265c63169d8.webp",
+    "sha256": "bcd03f80b29e6cebb8c6315bf060100060fcb3b09b84bfff11151345b0bddb60"
+  },
+  {
+    "path": "app-empty-state/runs/auriga-app-pant4655-signed-out-desktop-20261231T020210Z/screens/ceef2086e109354c.webp",
+    "sha256": "c38fa1e0424bdf1dd1cfeccd99cf08dfed4d8f9ca216d9bb427953ea9eed33ea"
+  },
+  {
+    "path": "app-empty-state/runs/auriga-app-pant4655-signed-out-desktop-20261231T020210Z/screens/d6e0b9bd6a2cb4d7.webp",
+    "sha256": "0e05d4285805c93faf8578cd0d71032b6bf0e9c459c9939f769d0aebb05ce5d4"
+  },
+  {
+    "path": "app-empty-state/runs/auriga-app-pant4655-signed-out-desktop-20261231T020210Z/screens/fd9ead4245c9b989.webp",
+    "sha256": "bcd03f80b29e6cebb8c6315bf060100060fcb3b09b84bfff11151345b0bddb60"
+  },
+  {
+    "path": "app-empty-state/runs/auriga-app-pant4655-signed-out-desktop-20261231T020210Z/suggestions.json",
+    "sha256": "4259ff94fc59197cf5391dd38d92744d0cb04348a473f7bee956e6e8351cc504"
+  },
+  {
+    "path": "app-empty-state/runs/auriga-app-pant4655-signed-out-mobile-20261231T020227Z/contrast.json",
+    "sha256": "06e9c1cdf4cdbe9dd95c6a866d10be8f9578a48d11930d0ed2a1e79d17b8fb67"
+  },
+  {
+    "path": "app-empty-state/runs/auriga-app-pant4655-signed-out-mobile-20261231T020227Z/features.json",
+    "sha256": "482f2777c59af08fefd2b07d459fe8ba88abb8de3015d1c1a61864567bb3bd5c"
+  },
+  {
+    "path": "app-empty-state/runs/auriga-app-pant4655-signed-out-mobile-20261231T020227Z/graph.json",
+    "sha256": "eb670606307180e40efe9d385e70fbe48f305675b24fd7f224e68090b73fce4e"
+  },
+  {
+    "path": "app-empty-state/runs/auriga-app-pant4655-signed-out-mobile-20261231T020227Z/quality-facts.json",
+    "sha256": "0db6acb861cd338a7e7e35810640af299742bdb72618f38209eec0a7180e9adc"
+  },
+  {
+    "path": "app-empty-state/runs/auriga-app-pant4655-signed-out-mobile-20261231T020227Z/robots.json",
+    "sha256": "b5ee5f4a739163646ec23525256986b7a4e87e868dc76b28a6d9b0f019c4ab5a"
+  },
+  {
+    "path": "app-empty-state/runs/auriga-app-pant4655-signed-out-mobile-20261231T020227Z/scores.json",
+    "sha256": "3bcbbde2c86b7fe6484ef4d2b929afbad65f376a95019446e883f245b3a0c41b"
+  },
+  {
+    "path": "app-empty-state/runs/auriga-app-pant4655-signed-out-mobile-20261231T020227Z/screens/964ed265c63169d8.webp",
+    "sha256": "217f0052de12dbe1393f871d5dd08c25fbbd96bcdc0b6728b8b110a5d7d5179c"
+  },
+  {
+    "path": "app-empty-state/runs/auriga-app-pant4655-signed-out-mobile-20261231T020227Z/screens/ceef2086e109354c.webp",
+    "sha256": "6d35438d77032c6cadd594887d55171484c2efb51828ee9daca5edad64f7620d"
+  },
+  {
+    "path": "app-empty-state/runs/auriga-app-pant4655-signed-out-mobile-20261231T020227Z/screens/d6e0b9bd6a2cb4d7.webp",
+    "sha256": "c904625117cac53783577c41119b8df42bfa05ea23f3be8decb050a78b2d9810"
+  },
+  {
+    "path": "app-empty-state/runs/auriga-app-pant4655-signed-out-mobile-20261231T020227Z/screens/fd9ead4245c9b989.webp",
+    "sha256": "217f0052de12dbe1393f871d5dd08c25fbbd96bcdc0b6728b8b110a5d7d5179c"
+  },
+  {
+    "path": "app-empty-state/runs/auriga-app-pant4655-signed-out-mobile-20261231T020227Z/suggestions.json",
+    "sha256": "e3681d3173d44bc225f56b441b2fe613e6583d251cc19dd608d4c318ddbe6a2f"
+  }
+]

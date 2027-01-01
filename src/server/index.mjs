@@ -70,6 +70,59 @@ function sendJson(res, status, body) {
   res.end(payload);
 }
 
+/**
+ * The API data a client route needs on first paint, keyed by the URL the page
+ * would otherwise fetch. Inlined into index.html as window.__AURIGA_PRELOAD__ so
+ * the first render already has its content (no loading flash, no request
+ * waterfall). Each entry is { status: 200, data } or { status: 404 }.
+ * @param {string} pathname decoded request path
+ */
+export function preloadFor(pathname) {
+  const parts = pathname.split('/').filter(Boolean);
+  const out = {};
+  const put = (url, data) => { out[url] = data == null ? { status: 404 } : { status: 200, data }; };
+  const enc = encodeURIComponent;
+  if (parts.length === 0 || (parts.length === 1 && parts[0] === 'epics')) {
+    put('/api/epics', listEpics());
+  } else if (parts.length === 1 && parts[0] === 'activity') {
+    put('/api/activity', listActivity());
+  } else if (parts.length === 2 && parts[0] === 'epics') {
+    put(`/api/epics/${enc(parts[1])}`, getEpic(parts[1]));
+    put('/api/epics', listEpics()); // for the previous/next epic links
+  } else if (parts.length === 4 && parts[0] === 'epics' && parts[2] === 'stories') {
+    put(`/api/epics/${enc(parts[1])}/stories/${enc(parts[3])}`, getStory(parts[1], parts[3]));
+  }
+  return out;
+}
+
+/** JSON that is safe inside an inline <script>: no "</script>", no U+2028/9. */
+export function serializePreload(preload) {
+  return JSON.stringify(preload)
+    .replace(/</g, '\\u003c')
+    .replace(/\u2028/g, '\\u2028')
+    .replace(/\u2029/g, '\\u2029');
+}
+
+function sendIndexHtml(res, filePath, pathname) {
+  let html = fs.readFileSync(filePath, 'utf8');
+  let preload = {};
+  try {
+    preload = preloadFor(pathname);
+  } catch (e) {
+    process.stderr.write(`preload failed for ${pathname}: ${e.message}\n`);
+  }
+  if (Object.keys(preload).length > 0) {
+    html = html.replace('</head>', () => `<script>window.__AURIGA_PRELOAD__=${serializePreload(preload)}</script></head>`);
+  }
+  const body = Buffer.from(html);
+  res.writeHead(200, {
+    'Content-Type': MIME_TYPES['.html'],
+    'Content-Length': body.length,
+    'Cache-Control': 'no-cache',
+  });
+  res.end(body);
+}
+
 function sendFile(res, filePath) {
   const body = fs.readFileSync(filePath);
   res.writeHead(200, {
@@ -114,12 +167,16 @@ function serveStatic(res, pathname) {
       filePath = path.join(filePath, 'index.html');
       stat = fs.statSync(filePath);
     }
-    sendFile(res, filePath);
+    if (path.basename(filePath) === 'index.html' && path.dirname(filePath) === UI_DIST_DIR) sendIndexHtml(res, filePath, decoded);
+    else sendFile(res, filePath);
     return true;
   } catch {
-    if (path.extname(pathname) !== '') return false; // real asset request, genuinely missing
+    // A request for a known asset type (or anything under /assets/) is a real
+    // asset that is genuinely missing. Everything else is a client route — an id
+    // with a dot in it (/epics/x/stories/v1.2) must still get the app, not a 404.
+    if (Object.hasOwn(MIME_TYPES, path.extname(pathname)) || pathname.startsWith('/assets/')) return false;
     try {
-      sendFile(res, path.join(UI_DIST_DIR, 'index.html'));
+      sendIndexHtml(res, path.join(UI_DIST_DIR, 'index.html'), decoded);
       return true;
     } catch {
       return false; // dist/ not built yet

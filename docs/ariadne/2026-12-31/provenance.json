@@ -1,0 +1,15 @@
+{
+  "issue": "PANT-4655",
+  "sourceCommit": "3b6b5aa60750253eeb793d6c637b06e4a650b21d",
+  "baseCommit": "63d5a842be4c5e6a8ff30835cf836bb064497526",
+  "ariadneCommit": "a30376e4ac3fa78e94c61b0dfa8d765ca62f9664",
+  "referenceMotionMethod": "https://github.com/mdostal/heimdall/pull/196",
+  "referenceCommit": "4be3e146a24358bce7e8590654b5c78fee298e6d",
+  "logoAssetsChanged": false,
+  "sourceChanges": [
+    "docs/docs/assets/site.css",
+    "src/ui/src/App.jsx",
+    "src/ui/src/index.css"
+  ],
+  "reviewScope": "bounded representative local states, not exhaustive features"
+}

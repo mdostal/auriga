@@ -11,7 +11,7 @@ execution:
   default_methodology: classic  # inferred: tests live in a separate dir (no co-location), no BDD keywords
 
 task_tracking:
-  adapter: null  # no Linear/GitHub-issues backlog wired for THIS repo's own Hive workflow — reconsider once the generic backlog adapter interface (the subject of this kickoff) exists
+  adapter: multica
 
 developer:
   pr_style: atomic-prs  # user override: NEVER squash-merge unless deliberately killing off history — pull, merge, push, real merge commits preserving shared history

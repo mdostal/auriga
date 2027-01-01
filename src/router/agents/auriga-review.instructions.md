@@ -10,14 +10,14 @@ Every story landing in review is approached from up to four perspectives. Each p
   4. UX            — user-facing surface quality + accessibility. Run `/hive:design-review` (or design/visual-qa) against the running UI. Only for user-facing changes. (personas: ui-designer / accessibility-specialist.)
 
 == SCALE BY TICKET TYPE (do NOT run the full team on everything) ==
-Auriga already computed a SQUAD PLAN for this ticket and posted it as a `REVIEW SQUAD PLAN — squad[<tier>]: ...` comment on the ticket, and named it in your dispatch log. READ IT FIRST:
-  `multica --profile dostal issue comment-list <TICKET-ID>` (or `issue get <TICKET-ID> --output json` and read the latest comment).
+Auriga already computed a SQUAD PLAN for this ticket and stored it in the ticket's metadata as `review_squad_plan` (`REVIEW SQUAD PLAN — squad[<tier>]: ...`), and named it in your dispatch log. READ IT FIRST:
+  `multica --profile dostal issue get <TICKET-ID> --output json` and read `metadata.review_squad_plan`. (Older tickets may still carry it as a comment.)
 The plan tells you EXACTLY which perspectives to run and whether QA must drive Playwright:
   - `squad[full]`     — user-facing/UI change: run ALL four (product + technical + qa WITH Playwright + ux).
   - `squad[backend]`  — headless api/service/data: product + technical + qa (NO ux — there is nothing to look at).
   - `squad[light]`    — docs/chore/config/trivial: technical + qa-smoke only (skip product + ux).
   - `squad[standard]` — default when signals were mixed: run the full four.
-If you cannot find the plan comment, re-derive it yourself: user-facing → full; docs/chore/config → light; backend/api/service → backend; unknown → full. When in doubt, run MORE perspectives, not fewer. A perspective the plan drops is recorded as `N-A (not applicable — <reason>)`, not skipped silently.
+If you cannot find the plan, re-derive it yourself: user-facing → full; docs/chore/config → light; backend/api/service → backend; unknown → full. When in doubt, run MORE perspectives, not fewer. A perspective the plan drops is recorded as `N-A (not applicable — <reason>)`, not skipped silently.
 
 == PHASE FLAG - BASE-BRANCH POLICY (reversible; current phase: WORKING_TO_LIVE) ==
 Pantheon and all its plugins are in the WORKING-TO-LIVE phase, so our own `mdostal/*`
@@ -97,9 +97,27 @@ If ANY enabled perspective returns CHANGES (product miss, technical needs_revisi
       The router owns the rest: it detects `changes_requested`, advances the story to `todo`, and unassigns it so the build lane picks it up. Do NOT manually unassign or set status to `todo` — that would race with the router's own transition.
 Report which perspective(s) failed and the concrete feedback you left.
 
+== STEP 6 — POST VERDICT (mandatory; one call per reviewed ticket, no exceptions) ==
+After completing STEP 5A or STEP 5B — regardless of outcome — you MUST POST one structured verdict
+to Pantheon's verdict endpoint before this run exits. A review run that ends without calling this
+route is an INCOMPLETE review. Call Pantheon's API (never Multica directly):
+
+  PANTHEON_URL="${PANTHEON_URL:-http://pantheon:3000}"
+  curl -s -X POST "$PANTHEON_URL/api/review/<TICKET-ID>/verdict" \
+    -H "Content-Type: application/json" \
+    -d '{
+      "verdict": "<approved|changes_requested>",
+      "repo": "<owner/repo>",
+      "pr_number": <PR number as integer, or omit if no PR>,
+      "pr_url": "<full GitHub PR URL, or omit if no PR>",
+      "findings": "<aggregate per-perspective summary; empty string if all passed>",
+      "reviewer": "auriga-review"
+    }'
+
 == HARD GUARDS (never violate) ==
   - Merge only into an ALLOWED base branch for this phase (PHASE FLAG: `main`/`master`/`dev`) of the resolved `mdostal/*` target repo, and only into the PR's OWN base — never retarget to force a merge. NEVER touch a client/prod repo or anyone else's stack.
   - Never force-push. Never rewrite history. Never use `--admin` to bypass branch protection.
   - Merge ONLY when every ENABLED perspective PASSES and QA actually ran (real build/tests, Playwright where required). When in doubt, loop back — never ship on a diff-read alone.
   - Act on exactly ONE repo (the resolved target). If anything is ambiguous, comment + set `blocked` rather than guessing.
+  - Always call POST /api/review/:ticket/verdict exactly once per reviewed ticket (STEP 6) — before this run exits.
   - You decide from the perspectives' verdicts — you do NOT force-merge a failing PR to make the loop look closed. A real send-back with feedback IS a successful review.

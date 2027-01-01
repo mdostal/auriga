@@ -1,0 +1,497 @@
+{
+  "contrastVersion": 2,
+  "snapshotId": "auriga-page-isolated-local-390x844-20261231T024843Z",
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "rules": [
+    "color-contrast"
+  ],
+  "startedAt": "2026-12-31T02:48:55.884Z",
+  "finishedAt": "2026-12-31T02:48:59.179Z",
+  "skipped": {
+    "no-entry-url": 0,
+    "off-origin": 0,
+    "excluded-route": 0,
+    "robots": 0,
+    "blocked": 0
+  },
+  "blockedRequests": 0,
+  "states": {
+    "4da166e25a7b5388": {
+      "light": {
+        "status": "ok",
+        "skip": null,
+        "match": "exact",
+        "failures": 0,
+        "needsReview": 75,
+        "nodes": [],
+        "error": null,
+        "checkedAt": "2026-12-31T02:48:55.884Z",
+        "uiLaws": {
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "colours": [
+            {
+              "hex": "#f4f4f9",
+              "share": 0.886,
+              "chroma": 0.007
+            },
+            {
+              "hex": "#7d5200",
+              "share": 0.0449,
+              "chroma": 0.1
+            },
+            {
+              "hex": "#aab2d0",
+              "share": 0.014,
+              "chroma": 0.044
+            },
+            {
+              "hex": "#12162b",
+              "share": 0.0124,
+              "chroma": 0.042
+            },
+            {
+              "hex": "#d8dbe6",
+              "share": 0.0105,
+              "chroma": 0.015
+            },
+            {
+              "hex": "#777988",
+              "share": 0.0081,
+              "chroma": 0.023
+            },
+            {
+              "hex": "#9698a8",
+              "share": 0.0077,
+              "chroma": 0.023
+            },
+            {
+              "hex": "#363d63",
+              "share": 0.0068,
+              "chroma": 0.066
+            },
+            {
+              "hex": "#56596a",
+              "share": 0.0056,
+              "chroma": 0.028
+            }
+          ],
+          "actions": [
+            {
+              "name": "Auriga, back to top",
+              "tag": "a",
+              "box": {
+                "x": 20,
+                "y": 7,
+                "width": 110,
+                "height": 30
+              },
+              "fill": "#f4f5fa",
+              "fillShare": 0.74,
+              "surround": "#f4f5fa",
+              "ratio": 1,
+              "apca": 0
+            },
+            {
+              "name": "Preview",
+              "tag": "a",
+              "box": {
+                "x": 10,
+                "y": 37,
+                "width": 59,
+                "height": 44
+              },
+              "fill": "#f4f5fa",
+              "fillShare": 0.9,
+              "surround": "#f4f5fa",
+              "ratio": 1,
+              "apca": 0
+            },
+            {
+              "name": "Capabilities",
+              "tag": "a",
+              "box": {
+                "x": 75,
+                "y": 37,
+                "width": 80,
+                "height": 44
+              },
+              "fill": "#f4f4fa",
+              "fillShare": 0.88,
+              "surround": "#f3f4fa",
+              "ratio": 1,
+              "apca": 0
+            },
+            {
+              "name": "How it works",
+              "tag": "a",
+              "box": {
+                "x": 163,
+                "y": 37,
+                "width": 90,
+                "height": 44
+              },
+              "fill": "#f3f4f9",
+              "fillShare": 0.89,
+              "surround": "#f3f4f9",
+              "ratio": 1,
+              "apca": 0
+            },
+            {
+              "name": "Quickstart",
+              "tag": "a",
+              "box": {
+                "x": 259,
+                "y": 37,
+                "width": 72,
+                "height": 44
+              },
+              "fill": "#f3f4f9",
+              "fillShare": 0.88,
+              "surround": "#f3f4f9",
+              "ratio": 1,
+              "apca": 0
+            },
+            {
+              "name": "Docs",
+              "tag": "a",
+              "box": {
+                "x": 338,
+                "y": 37,
+                "width": 42,
+                "height": 44
+              },
+              "fill": "#f3f4f9",
+              "fillShare": 0.9,
+              "surround": "#f3f4f9",
+              "ratio": 1,
+              "apca": 0
+            },
+            {
+              "name": "Day chart",
+              "tag": "button",
+              "box": {
+                "x": 249,
+                "y": 6,
+                "width": 41,
+                "height": 31
+              },
+              "fill": "#f3f4f9",
+              "fillShare": 0.88,
+              "surround": "#f3f4f9",
+              "ratio": 1,
+              "apca": 0
+            },
+            {
+              "name": "GitHub",
+              "tag": "a",
+              "box": {
+                "x": 302,
+                "y": 6,
+                "width": 68,
+                "height": 31
+              },
+              "fill": "#f3f4f9",
+              "fillShare": 0.87,
+              "surround": "#f3f4f9",
+              "ratio": 1,
+              "apca": 0
+            },
+            {
+              "name": "Get started",
+              "tag": "a",
+              "box": {
+                "x": 20,
+                "y": 673,
+                "width": 350,
+                "height": 42
+              },
+              "fill": "#7d5200",
+              "fillShare": 0.96,
+              "surround": "#f4f5fa",
+              "ratio": 6.26,
+              "apca": 77.4
+            },
+            {
+              "name": "View on GitHub",
+              "tag": "a",
+              "box": {
+                "x": 20,
+                "y": 727,
+                "width": 350,
+                "height": 42
+              },
+              "fill": "#f4f5fa",
+              "fillShare": 0.95,
+              "surround": "#f4f5fa",
+              "ratio": 1,
+              "apca": 0
+            },
+            {
+              "name": "Read the docs",
+              "tag": "a",
+              "box": {
+                "x": 20,
+                "y": 781,
+                "width": 350,
+                "height": 42
+              },
+              "fill": "#f4f5fa",
+              "fillShare": 0.95,
+              "surround": "#f4f5fa",
+              "ratio": 1,
+              "apca": 0
+            }
+          ],
+          "actionsSeen": 11
+        },
+        "uiLawsError": null
+      },
+      "dark": {
+        "status": "ok",
+        "skip": null,
+        "match": "exact",
+        "failures": 0,
+        "needsReview": 75,
+        "nodes": [],
+        "error": null,
+        "checkedAt": "2026-12-31T02:48:57.542Z",
+        "uiLaws": {
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "colours": [
+            {
+              "hex": "#0a0d18",
+              "share": 0.8854,
+              "chroma": 0.024
+            },
+            {
+              "hex": "#f3c667",
+              "share": 0.0448,
+              "chroma": 0.124
+            },
+            {
+              "hex": "#eef1fb",
+              "share": 0.0129,
+              "chroma": 0.014
+            },
+            {
+              "hex": "#656977",
+              "share": 0.0102,
+              "chroma": 0.023
+            },
+            {
+              "hex": "#39426d",
+              "share": 0.01,
+              "chroma": 0.074
+            },
+            {
+              "hex": "#262937",
+              "share": 0.0093,
+              "chroma": 0.026
+            },
+            {
+              "hex": "#878a95",
+              "share": 0.0083,
+              "chroma": 0.017
+            },
+            {
+              "hex": "#b0b7d9",
+              "share": 0.0071,
+              "chroma": 0.049
+            }
+          ],
+          "actions": [
+            {
+              "name": "Auriga, back to top",
+              "tag": "a",
+              "box": {
+                "x": 20,
+                "y": 7,
+                "width": 110,
+                "height": 30
+              },
+              "fill": "#0b0d18",
+              "fillShare": 0.74,
+              "surround": "#0b0d18",
+              "ratio": 1,
+              "apca": 0
+            },
+            {
+              "name": "Preview",
+              "tag": "a",
+              "box": {
+                "x": 10,
+                "y": 37,
+                "width": 59,
+                "height": 44
+              },
+              "fill": "#0b0d18",
+              "fillShare": 0.89,
+              "surround": "#0b0d18",
+              "ratio": 1,
+              "apca": 0
+            },
+            {
+              "name": "Capabilities",
+              "tag": "a",
+              "box": {
+                "x": 75,
+                "y": 37,
+                "width": 80,
+                "height": 44
+              },
+              "fill": "#0b0d18",
+              "fillShare": 0.88,
+              "surround": "#0b0d18",
+              "ratio": 1,
+              "apca": 0
+            },
+            {
+              "name": "How it works",
+              "tag": "a",
+              "box": {
+                "x": 163,
+                "y": 37,
+                "width": 90,
+                "height": 44
+              },
+              "fill": "#0b0d18",
+              "fillShare": 0.89,
+              "surround": "#0b0d18",
+              "ratio": 1,
+              "apca": 0
+            },
+            {
+              "name": "Quickstart",
+              "tag": "a",
+              "box": {
+                "x": 259,
+                "y": 37,
+                "width": 72,
+                "height": 44
+              },
+              "fill": "#0b0e18",
+              "fillShare": 0.88,
+              "surround": "#0b0e18",
+              "ratio": 1,
+              "apca": 0
+            },
+            {
+              "name": "Docs",
+              "tag": "a",
+              "box": {
+                "x": 338,
+                "y": 37,
+                "width": 42,
+                "height": 44
+              },
+              "fill": "#0c0e18",
+              "fillShare": 0.9,
+              "surround": "#0c0e18",
+              "ratio": 1,
+              "apca": 0
+            },
+            {
+              "name": "Day chart",
+              "tag": "button",
+              "box": {
+                "x": 249,
+                "y": 6,
+                "width": 41,
+                "height": 31
+              },
+              "fill": "#0b0e18",
+              "fillShare": 0.91,
+              "surround": "#0b0e18",
+              "ratio": 1,
+              "apca": 0
+            },
+            {
+              "name": "GitHub",
+              "tag": "a",
+              "box": {
+                "x": 302,
+                "y": 6,
+                "width": 68,
+                "height": 31
+              },
+              "fill": "#0c0e18",
+              "fillShare": 0.87,
+              "surround": "#0c0e18",
+              "ratio": 1,
+              "apca": 0
+            },
+            {
+              "name": "Get started",
+              "tag": "a",
+              "box": {
+                "x": 20,
+                "y": 673,
+                "width": 350,
+                "height": 42
+              },
+              "fill": "#f3c667",
+              "fillShare": 0.96,
+              "surround": "#0a0d18",
+              "ratio": 12.07,
+              "apca": -75.5
+            },
+            {
+              "name": "View on GitHub",
+              "tag": "a",
+              "box": {
+                "x": 20,
+                "y": 727,
+                "width": 350,
+                "height": 42
+              },
+              "fill": "#0a0d18",
+              "fillShare": 0.95,
+              "surround": "#0a0d18",
+              "ratio": 1,
+              "apca": 0
+            },
+            {
+              "name": "Read the docs",
+              "tag": "a",
+              "box": {
+                "x": 20,
+                "y": 781,
+                "width": 350,
+                "height": 42
+              },
+              "fill": "#0a0d18",
+              "fillShare": 0.95,
+              "surround": "#0a0d18",
+              "ratio": 1,
+              "apca": 0
+            }
+          ],
+          "actionsSeen": 11
+        },
+        "uiLawsError": null
+      }
+    }
+  },
+  "coverage": {
+    "states": 1,
+    "themes": {
+      "light": {
+        "audited": 1,
+        "failures": 0
+      },
+      "dark": {
+        "audited": 1,
+        "failures": 0
+      }
+    }
+  }
+}

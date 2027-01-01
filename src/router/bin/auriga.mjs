@@ -4,11 +4,11 @@
 //   auriga agent status [--harness claude|codex]
 //   auriga mcp
 //   auriga project scan
-//   auriga project add <id> [--name "..."] [--notes "..."] [--lane <agent>[,<agent>...]]
+//   auriga project add <id> [--name "..."] [--notes "..."] [--lane <agent>[,<agent>...]] [--child <childId> | --no-child]
 //   auriga project remove <id>
 //   auriga project list
-//   auriga memory recall <query> [--scope <id>] [--hits N]
-//   auriga memory remember <text> [--scope <id>] [--tag <tag>]
+//   auriga memory recall <query> [--scope <client>] [--repo <repo>] [--hits N]
+//   auriga memory remember <text> [--scope <client>] [--repo <repo>] [--tag <tag>]
 //   auriga orchestrator set-parent <id> [--notes "..."]
 //   auriga orchestrator clear-parent
 //   auriga orchestrator add-child <id> [--notes "..."]
@@ -25,7 +25,8 @@
 // this"), does not duplicate any project-registry logic (that's
 // lib/project-registry.mjs's scan/upsert/remove functions, p6-project-cli —
 // same split, mirrored precisely), does not duplicate any memory-adapter
-// logic (that's lib/adapters/mnemosyne/memory.mjs's recall/remember, t010 —
+// logic (that's lib/adapters/pantheon-v2-l2/memory.mjs's recall/remember,
+// PANT-2104; t010 first built it over Mnemosyne direct —
 // same split again), and does not duplicate any orchestrator-topology logic
 // (that's lib/orchestrator-topology.mjs's set/clear/add/remove functions,
 // t010 — same split a third time).
@@ -47,6 +48,8 @@ import {
   upsertProject,
   removeProject,
 } from '../lib/project-registry.mjs';
+import { PANTHEON_BOARD_SENTINEL } from '../lib/adapters/pantheon-v2-l2/index.mjs';
+import { createPantheonMemoryAdapter } from '../lib/adapters/pantheon-v2-l2/memory.mjs';
 import { createMnemosyneMemoryAdapter } from '../lib/adapters/mnemosyne/memory.mjs';
 import { createStubMemoryAdapter } from '../lib/adapters/stub/memory.mjs';
 import {
@@ -64,11 +67,11 @@ function usage() {
     '       auriga agent status [--harness claude|codex]',
     '       auriga mcp',
     '       auriga project scan',
-    '       auriga project add <id> [--name "..."] [--notes "..."] [--lane <agent>[,<agent>...]]',
+    '       auriga project add <id> [--name "..."] [--notes "..."] [--lane <agent>[,<agent>...]] [--child <childId> | --no-child]',
     '       auriga project remove <id>',
     '       auriga project list',
-    '       auriga memory recall <query> [--scope <id>] [--hits N]',
-    '       auriga memory remember <text> [--scope <id>] [--tag <tag>]',
+    '       auriga memory recall <query> [--scope <client>] [--repo <repo>] [--hits N]',
+    '       auriga memory remember <text> [--scope <client>] [--repo <repo>] [--tag <tag>]',
     '       auriga orchestrator set-parent <id> [--notes "..."]',
     '       auriga orchestrator clear-parent',
     '       auriga orchestrator add-child <id> [--notes "..."]',
@@ -125,9 +128,9 @@ function printReport(label, names, report) {
 // double / registry reader / writer with zero real filesystem or subprocess
 // access, exactly mirroring agentInit/agentStatus's injected-execFileSync
 // pattern above. Production callers (main(), below) call these with no
-// `deps` override, so the real backlog adapter (selectBacklogAdapter(),
-// honoring AURIGA_BACKLOG_ADAPTER=stub) and the real registry file
-// (readRealRegistryFile/writeRealRegistryFile, honoring
+// `deps` override, so the real backlog adapter (selectBacklogAdapter():
+// Pantheon core-api by default, AURIGA_BACKLOG_ADAPTER=stub for tests) and
+// the real registry file (readRealRegistryFile/writeRealRegistryFile, honoring
 // AURIGA_PROJECTS_REGISTRY_PATH) are used.
 
 /**
@@ -158,6 +161,21 @@ function parseLaneFlag(argv) {
 }
 
 /**
+ * `--child <childId>` -> childId, `--no-child` -> null (clear the route),
+ * neither -> undefined (leave it untouched). `--child` with no value is
+ * returned as '' so runProjectAdd can reject it rather than silently
+ * treating it as absent.
+ * @param {string[]} argv
+ * @returns {string|null|undefined}
+ */
+function parseChildFlag(argv) {
+  if (argv.includes('--no-child')) return null;
+  if (!argv.includes('--child')) return undefined;
+  const value = parseFlagValue(argv, '--child');
+  return value && !value.startsWith('--') ? value : '';
+}
+
+/**
  * Resolves the backlog adapter for `project scan`/`project add`'s board
  * validation. Delegates to lib/mcp/server.mjs's selectBacklogAdapter() for
  * every real case (same AURIGA_BACKLOG_ADAPTER=stub switch the MCP server
@@ -166,10 +184,9 @@ function parseLaneFlag(argv) {
  * (comma-separated ids) is also set, the stub is seeded with those ids
  * instead of createStubBacklogAdapter()'s always-empty default. This is what
  * lets test/project-cli.test.mjs exercise `project add`'s real board-
- * validation path via an actual spawned `auriga` CLI process without ever
- * calling the live Multica CLI (standing rule: no live Multica testing —
- * verify with in-memory fixtures only). Unset in normal operation, so
- * production behavior is identical to calling selectBacklogAdapter() alone.
+ * validation path via an actual spawned `auriga` CLI process without any
+ * live backend (standing rule: verify with in-memory fixtures only). Unset
+ * in normal operation, so production behavior is identical to calling selectBacklogAdapter() alone.
  * @param {NodeJS.ProcessEnv} [env]
  * @returns {object}
  */
@@ -179,6 +196,26 @@ function resolveProjectBacklog(env = process.env) {
     return { listAllProjectIds: () => ids };
   }
   return selectBacklogAdapter(env);
+}
+
+/**
+ * Pantheon core-api has no project-listing endpoint today, so the
+ * pantheon-v2-l2 adapter's listAllProjectIds() returns one board-wide
+ * sentinel instead of real project ids (see that adapter's own comment).
+ * `project scan` and `project add`'s board validation need real ids, so they
+ * report that plainly instead of treating the sentinel as a project or
+ * falling back to a direct Multica call.
+ * @param {object} backlog
+ * @returns {string|null} an error message, or null when real ids are available
+ */
+function projectListingUnavailable(backlog) {
+  if (typeof backlog.listAllProjects === 'function') return null;
+  const ids = backlog.listAllProjectIds();
+  if (ids.length === 1 && ids[0] === PANTHEON_BOARD_SENTINEL) {
+    return 'error: board project listing is not available through Pantheon core-api yet ' +
+      '(no project-list endpoint); edit projects.json directly for now\n';
+  }
+  return null;
 }
 
 /**
@@ -208,7 +245,9 @@ function formatListOutput(data) {
   }
   const lines = ['auriga project list'];
   for (const p of projects) {
-    const lane = Array.isArray(p.lane) && p.lane.length ? p.lane.join(',') : '(default)';
+    const lane = p.route && p.route.kind === 'child'
+      ? `child:${p.route.childId}`
+      : (Array.isArray(p.lane) && p.lane.length ? p.lane.join(',') : '(default)');
     lines.push(`  ${p.id}  ${p.name || p.id}  lane=${lane}  notes="${p.notes || ''}"`);
   }
   return lines.join('\n') + '\n';
@@ -217,33 +256,53 @@ function formatListOutput(data) {
 /**
  * `auriga project scan` — READ-ONLY, never mutates the registry.
  * @param {{ backlog?: object, readRegistry?: () => object }} [deps]
- * @returns {string}
+ * @returns {{ ok: boolean, message: string }}
  */
 export function runProjectScan(deps = {}) {
   const backlog = deps.backlog || resolveProjectBacklog();
+  const unavailable = projectListingUnavailable(backlog);
+  if (unavailable) return { ok: false, message: unavailable };
   const readRegistry = deps.readRegistry || readRealRegistryFile;
   const data = readRegistry();
-  return formatScanOutput(scanUnregisteredProjects(backlog, data));
+  return { ok: true, message: formatScanOutput(scanUnregisteredProjects(backlog, data)) };
 }
 
 /**
- * `auriga project add <id> [--name] [--notes] [--lane]` — idempotent:
- * registers a new id, or updates name/notes/lane on an already-registered
- * one. Validates a NEW id against a fresh scan (never validates an update —
- * an already-registered project doesn't need re-proving it's real).
+ * `auriga project add <id> [--name] [--notes] [--lane] [--child|--no-child]`
+ * — idempotent: registers a new id, or updates name/notes/lane/route on an
+ * already-registered one. Validates a NEW id against a fresh scan (never
+ * validates an update — an already-registered project doesn't need
+ * re-proving it's real). `--child` (t016 — orchestrator hand-down) routes
+ * the project's todos to that child board; the child must already be
+ * registered via `auriga orchestrator add-child`, or nothing is written.
  * @param {string|undefined} id
- * @param {{ name?: string, notes?: string, lane?: string[] }} flags
- * @param {{ backlog?: object, readRegistry?: () => object, writeRegistry?: (data: object) => void }} [deps]
+ * @param {{ name?: string, notes?: string, lane?: string[], child?: string|null }} flags
+ * @param {{ backlog?: object, readRegistry?: () => object, writeRegistry?: (data: object) => void, readTopology?: () => object }} [deps]
  * @returns {{ ok: boolean, message: string }}
  */
 export function runProjectAdd(id, flags, deps = {}) {
   if (!id) return { ok: false, message: 'error: auriga project add requires <id>\n' };
+  if (flags.child === '') return { ok: false, message: 'error: --child requires a <childId>\n' };
+  if (flags.child) {
+    const readTopology = deps.readTopology || loadRealTopology;
+    const children = (readTopology().children || []).map((c) => c && c.id);
+    if (!children.includes(flags.child)) {
+      return {
+        ok: false,
+        message: `error: '${flags.child}' is not a registered child in orchestrator-topology.json — add it first with \`auriga orchestrator add-child ${flags.child}\`\n`,
+      };
+    }
+  }
   const backlog = deps.backlog || resolveProjectBacklog();
   const readRegistry = deps.readRegistry || readRealRegistryFile;
   const writeRegistry = deps.writeRegistry || writeRealRegistryFile;
 
   const data = readRegistry();
   const alreadyRegistered = ((data && data.projects) || []).some((p) => p && p.id === id);
+  if (!alreadyRegistered) {
+    const unavailable = projectListingUnavailable(backlog);
+    if (unavailable) return { ok: false, message: unavailable };
+  }
   if (!alreadyRegistered && !isKnownBoardProject(backlog, id)) {
     return {
       ok: false,
@@ -251,7 +310,7 @@ export function runProjectAdd(id, flags, deps = {}) {
     };
   }
 
-  const updated = upsertProject(data, { id, name: flags.name, notes: flags.notes, lane: flags.lane });
+  const updated = upsertProject(data, { id, name: flags.name, notes: flags.notes, lane: flags.lane, child: flags.child });
   writeRegistry(updated);
   return { ok: true, message: `${alreadyRegistered ? 'updated' : 'registered'} project ${id}\n` };
 }
@@ -286,22 +345,24 @@ export function runProjectList(deps = {}) {
 }
 
 // ---- memory subcommand family ----------------------------------------------
-// All real logic (recall/remember over Mnemosyne) lives in
-// lib/adapters/mnemosyne/memory.mjs — see this file's header comment. The
-// functions below own argv extraction and result formatting only, mirroring
-// the project subcommand family's own deps-injection shape so tests never
-// need a real Mnemosyne service/CLI.
+// All real logic (recall/remember through core-api's /api/memory/* facade)
+// lives in lib/adapters/pantheon-v2-l2/memory.mjs — see this file's header
+// comment. The functions below own argv extraction and result formatting
+// only, mirroring the project subcommand family's own deps-injection shape so
+// tests never need a real core-api or Mnemosyne.
 
 /**
- * Default recall/remember scope when `--scope` is absent: this instance's
- * own tenant/instance identity (see auriga-router.mjs's own
- * AURIGA_TENANT_ID/AURIGA_INSTANCE_ID precedent), falling back to a plain
- * 'default' scope for an unscoped standalone instance.
+ * Default recall/remember scope when `--scope` is absent. The scope is
+ * core-api's memory CLIENT (a tenant id, or "pantheon"), so this is
+ * AURIGA_MEMORY_CLIENT, else this instance's tenant (AURIGA_TENANT_ID), else
+ * "pantheon": Auriga is a Pantheon god, and the multi-tenant pilot runs with
+ * no tenant id of its own. AURIGA_INSTANCE_ID is not a client and is no
+ * longer used here (PANT-2104).
  * @param {NodeJS.ProcessEnv} [env]
  * @returns {string}
  */
 function defaultMemoryScope(env = process.env) {
-  return env.AURIGA_TENANT_ID || env.AURIGA_INSTANCE_ID || 'default';
+  return env.AURIGA_MEMORY_CLIENT || env.AURIGA_TENANT_ID || 'pantheon';
 }
 
 /**
@@ -314,7 +375,10 @@ function defaultMemoryScope(env = process.env) {
  * a JSON string matching createStubMemoryAdapter's seedData shape) lets
  * test/memory-cli.test.mjs exercise these commands against a real spawned
  * `auriga` process with zero real network/CLI access. Unset in normal
- * operation, so production behavior is the real Mnemosyne adapter.
+ * operation, so production behavior is core-api's memory facade
+ * (PANT-2104). AURIGA_MEMORY_ADAPTER=mnemosyne is an explicit opt-in for a
+ * standalone Auriga with no Pantheon: it talks to Mnemosyne directly
+ * (lib/adapters/mnemosyne/memory.mjs) and is never a fallback.
  * @param {NodeJS.ProcessEnv} [env]
  * @returns {import('../lib/adapters/memory-adapter.mjs').MemoryAdapter}
  */
@@ -323,13 +387,14 @@ function resolveMemoryAdapter(env = process.env) {
     const seed = env.AURIGA_STUB_MEMORY_SEED ? JSON.parse(env.AURIGA_STUB_MEMORY_SEED) : {};
     return createStubMemoryAdapter(seed);
   }
-  return createMnemosyneMemoryAdapter();
+  if (env.AURIGA_MEMORY_ADAPTER === 'mnemosyne') return createMnemosyneMemoryAdapter();
+  return createPantheonMemoryAdapter();
 }
 
 /**
- * `auriga memory recall <query> [--scope] [--hits]`.
+ * `auriga memory recall <query> [--scope] [--repo] [--hits]`.
  * @param {string|undefined} query
- * @param {{ scope?: string, hits?: number }} flags
+ * @param {{ scope?: string, repo?: string, hits?: number }} flags
  * @param {{ memory?: import('../lib/adapters/memory-adapter.mjs').MemoryAdapter }} [deps]
  * @returns {Promise<{ ok: boolean, message: string }>}
  */
@@ -337,10 +402,11 @@ export async function runMemoryRecall(query, flags, deps = {}) {
   if (!query) return { ok: false, message: 'error: auriga memory recall requires <query>\n' };
   const memory = deps.memory || resolveMemoryAdapter();
   const scope = flags.scope || defaultMemoryScope();
-  const result = await memory.recall(query, scope, { hits: flags.hits });
+  const result = await memory.recall(query, scope, { hits: flags.hits, ...(flags.repo ? { repo: flags.repo } : {}) });
 
   if (!result.total_hits) {
-    return { ok: true, message: `auriga memory recall "${query}" (scope=${scope})\n  no results (via=${result.via})\n` };
+    const why = result.service_error ? `, ${result.service_error}` : '';
+    return { ok: true, message: `auriga memory recall "${query}" (scope=${scope})\n  no results (via=${result.via}${why})\n` };
   }
   const lines = [`auriga memory recall "${query}" (scope=${scope})`, `  ${result.total_hits} hit(s) (via=${result.via}):`];
   for (const s of result.scopes || []) {
@@ -353,9 +419,9 @@ export async function runMemoryRecall(query, flags, deps = {}) {
 }
 
 /**
- * `auriga memory remember <text> [--scope] [--tag]`.
+ * `auriga memory remember <text> [--scope] [--repo] [--tag]`.
  * @param {string|undefined} text
- * @param {{ scope?: string, tag?: string }} flags
+ * @param {{ scope?: string, repo?: string, tag?: string }} flags
  * @param {{ memory?: import('../lib/adapters/memory-adapter.mjs').MemoryAdapter }} [deps]
  * @returns {Promise<{ ok: boolean, message: string }>}
  */
@@ -363,7 +429,7 @@ export async function runMemoryRemember(text, flags, deps = {}) {
   if (!text) return { ok: false, message: 'error: auriga memory remember requires <text>\n' };
   const memory = deps.memory || resolveMemoryAdapter();
   const scope = flags.scope || defaultMemoryScope();
-  const result = await memory.remember(text, scope, { tag: flags.tag });
+  const result = await memory.remember(text, scope, { tag: flags.tag, ...(flags.repo ? { repo: flags.repo } : {}) });
 
   if (!result.remembered) {
     return { ok: false, message: `error: memory write failed (via=${result.via}${result.service_error ? `, ${result.service_error}` : ''})\n` };
@@ -488,7 +554,9 @@ async function main() {
   }
 
   if (cmd === 'project' && sub === 'scan') {
-    process.stdout.write(runProjectScan());
+    const result = runProjectScan();
+    (result.ok ? process.stdout : process.stderr).write(result.message);
+    if (!result.ok) process.exitCode = 1;
     return;
   }
 
@@ -498,6 +566,7 @@ async function main() {
       name: parseFlagValue(argv, '--name'),
       notes: parseFlagValue(argv, '--notes'),
       lane: parseLaneFlag(argv),
+      child: parseChildFlag(argv),
     };
     const result = runProjectAdd(id, flags);
     (result.ok ? process.stdout : process.stderr).write(result.message);
@@ -521,7 +590,7 @@ async function main() {
   if (cmd === 'memory' && sub === 'recall') {
     const query = argv[2];
     const hitsFlag = parseFlagValue(argv, '--hits');
-    const flags = { scope: parseFlagValue(argv, '--scope'), hits: hitsFlag ? Number(hitsFlag) : undefined };
+    const flags = { scope: parseFlagValue(argv, '--scope'), repo: parseFlagValue(argv, '--repo'), hits: hitsFlag ? Number(hitsFlag) : undefined };
     const result = await runMemoryRecall(query, flags);
     (result.ok ? process.stdout : process.stderr).write(result.message);
     if (!result.ok) process.exitCode = 1;
@@ -530,7 +599,7 @@ async function main() {
 
   if (cmd === 'memory' && sub === 'remember') {
     const text = argv[2];
-    const flags = { scope: parseFlagValue(argv, '--scope'), tag: parseFlagValue(argv, '--tag') };
+    const flags = { scope: parseFlagValue(argv, '--scope'), repo: parseFlagValue(argv, '--repo'), tag: parseFlagValue(argv, '--tag') };
     const result = await runMemoryRemember(text, flags);
     (result.ok ? process.stdout : process.stderr).write(result.message);
     if (!result.ok) process.exitCode = 1;

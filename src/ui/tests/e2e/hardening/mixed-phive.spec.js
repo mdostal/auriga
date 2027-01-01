@@ -38,7 +38,7 @@ test('an epic with zero stories shows an explicit empty state for the stories li
   await expect(row).toBeVisible()
   await row.click()
 
-  await expect(page.getByText('No stories found for this epic.')).toBeVisible()
+  await expect(page.getByText('No stories yet')).toBeVisible()
   await expect(page.getByRole('table')).toHaveCount(0)
   await expect(page.locator('body')).not.toContainText('undefined')
 })

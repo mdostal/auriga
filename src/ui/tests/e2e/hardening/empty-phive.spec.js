@@ -14,8 +14,8 @@ test('freshly-initialized .pHive/ (zero epics) shows an explicit empty state, no
 
   await page.goto('/')
 
-  await expect(page.getByText('Live epic list from this repo')).toBeVisible() // CardDescription — proves the card itself rendered
-  await expect(page.getByText('No epics found.')).toBeVisible()
+  await expect(page.getByText('Auriga hands each story to the right AI agent')).toBeVisible() // CardDescription — proves the card itself rendered
+  await expect(page.getByText('No epics yet')).toBeVisible()
 
   // No table at all (nothing to render), and definitely no broken output.
   await expect(page.getByRole('table')).toHaveCount(0)

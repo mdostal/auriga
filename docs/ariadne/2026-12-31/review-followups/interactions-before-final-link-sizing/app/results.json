@@ -1,0 +1,734 @@
+{
+  "kind": "supplementary-interaction-probes",
+  "notAnAriadneScore": true,
+  "rows": [
+    {
+      "width": 390,
+      "colorScheme": "light",
+      "reducedMotion": "no-preference",
+      "action": "Open Activity",
+      "samples": [
+        {
+          "afterWaitMs": 0,
+          "animations": [
+            {
+              "name": "border-bottom-color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "border-left-color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "border-right-color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "border-top-color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "border-bottom-color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "border-left-color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "border-right-color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "border-top-color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "rise-in",
+              "state": "running",
+              "duration": 220
+            }
+          ]
+        },
+        {
+          "afterWaitMs": 80,
+          "animations": [
+            {
+              "name": "border-bottom-color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "border-left-color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "border-right-color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "border-top-color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "border-bottom-color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "border-left-color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "border-right-color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "border-top-color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "rise-in",
+              "state": "running",
+              "duration": 220
+            }
+          ]
+        },
+        {
+          "afterWaitMs": 350,
+          "animations": [
+            {
+              "name": "rise-in",
+              "state": "finished",
+              "duration": 220
+            }
+          ]
+        }
+      ],
+      "state": {
+        "url": "http://127.0.0.1:43911/activity",
+        "title": "Activity · Auriga",
+        "scrollWidth": 390,
+        "viewport": 390,
+        "headings": [
+          "Activity"
+        ],
+        "dialogs": [],
+        "focus": "<h1 id=\"page-title\" tabindex=\"-1\" class=\"font-display text-2xl font-semibold tracking-tight text-ink-1 focus:outline-none sm:text-[28px]\">Activity</h1>"
+      },
+      "errors": []
+    },
+    {
+      "width": 390,
+      "colorScheme": "light",
+      "reducedMotion": "reduce",
+      "action": "Open Activity",
+      "samples": [
+        {
+          "afterWaitMs": 0,
+          "animations": []
+        },
+        {
+          "afterWaitMs": 80,
+          "animations": []
+        },
+        {
+          "afterWaitMs": 350,
+          "animations": []
+        }
+      ],
+      "state": {
+        "url": "http://127.0.0.1:43911/activity",
+        "title": "Activity · Auriga",
+        "scrollWidth": 390,
+        "viewport": 390,
+        "headings": [
+          "Activity"
+        ],
+        "dialogs": [],
+        "focus": "<h1 id=\"page-title\" tabindex=\"-1\" class=\"font-display text-2xl font-semibold tracking-tight text-ink-1 focus:outline-none sm:text-[28px]\">Activity</h1>"
+      },
+      "errors": []
+    },
+    {
+      "width": 390,
+      "colorScheme": "dark",
+      "reducedMotion": "no-preference",
+      "action": "Open Activity",
+      "samples": [
+        {
+          "afterWaitMs": 0,
+          "animations": [
+            {
+              "name": "border-bottom-color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "border-left-color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "border-right-color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "border-top-color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "border-bottom-color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "border-left-color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "border-right-color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "border-top-color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "rise-in",
+              "state": "running",
+              "duration": 220
+            }
+          ]
+        },
+        {
+          "afterWaitMs": 80,
+          "animations": [
+            {
+              "name": "border-bottom-color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "border-left-color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "border-right-color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "border-top-color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "border-bottom-color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "border-left-color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "border-right-color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "border-top-color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "rise-in",
+              "state": "running",
+              "duration": 220
+            }
+          ]
+        },
+        {
+          "afterWaitMs": 350,
+          "animations": [
+            {
+              "name": "rise-in",
+              "state": "finished",
+              "duration": 220
+            }
+          ]
+        }
+      ],
+      "state": {
+        "url": "http://127.0.0.1:43911/activity",
+        "title": "Activity · Auriga",
+        "scrollWidth": 390,
+        "viewport": 390,
+        "headings": [
+          "Activity"
+        ],
+        "dialogs": [],
+        "focus": "<h1 id=\"page-title\" tabindex=\"-1\" class=\"font-display text-2xl font-semibold tracking-tight text-ink-1 focus:outline-none sm:text-[28px]\">Activity</h1>"
+      },
+      "errors": []
+    },
+    {
+      "width": 390,
+      "colorScheme": "dark",
+      "reducedMotion": "reduce",
+      "action": "Open Activity",
+      "samples": [
+        {
+          "afterWaitMs": 0,
+          "animations": []
+        },
+        {
+          "afterWaitMs": 80,
+          "animations": []
+        },
+        {
+          "afterWaitMs": 350,
+          "animations": []
+        }
+      ],
+      "state": {
+        "url": "http://127.0.0.1:43911/activity",
+        "title": "Activity · Auriga",
+        "scrollWidth": 390,
+        "viewport": 390,
+        "headings": [
+          "Activity"
+        ],
+        "dialogs": [],
+        "focus": "<h1 id=\"page-title\" tabindex=\"-1\" class=\"font-display text-2xl font-semibold tracking-tight text-ink-1 focus:outline-none sm:text-[28px]\">Activity</h1>"
+      },
+      "errors": []
+    },
+    {
+      "width": 1280,
+      "colorScheme": "light",
+      "reducedMotion": "no-preference",
+      "action": "Open Activity",
+      "samples": [
+        {
+          "afterWaitMs": 0,
+          "animations": [
+            {
+              "name": "border-bottom-color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "border-left-color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "border-right-color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "border-top-color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "border-bottom-color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "border-left-color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "border-right-color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "border-top-color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "rise-in",
+              "state": "running",
+              "duration": 220
+            }
+          ]
+        },
+        {
+          "afterWaitMs": 80,
+          "animations": [
+            {
+              "name": "border-bottom-color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "border-left-color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "border-right-color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "border-top-color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "border-bottom-color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "border-left-color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "border-right-color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "border-top-color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "rise-in",
+              "state": "running",
+              "duration": 220
+            }
+          ]
+        },
+        {
+          "afterWaitMs": 350,
+          "animations": [
+            {
+              "name": "rise-in",
+              "state": "finished",
+              "duration": 220
+            }
+          ]
+        }
+      ],
+      "state": {
+        "url": "http://127.0.0.1:43911/activity",
+        "title": "Activity · Auriga",
+        "scrollWidth": 1280,
+        "viewport": 1280,
+        "headings": [
+          "Activity"
+        ],
+        "dialogs": [],
+        "focus": "<h1 id=\"page-title\" tabindex=\"-1\" class=\"font-display text-2xl font-semibold tracking-tight text-ink-1 focus:outline-none sm:text-[28px]\">Activity</h1>"
+      },
+      "errors": []
+    },
+    {
+      "width": 1280,
+      "colorScheme": "light",
+      "reducedMotion": "reduce",
+      "action": "Open Activity",
+      "samples": [
+        {
+          "afterWaitMs": 0,
+          "animations": []
+        },
+        {
+          "afterWaitMs": 80,
+          "animations": []
+        },
+        {
+          "afterWaitMs": 350,
+          "animations": []
+        }
+      ],
+      "state": {
+        "url": "http://127.0.0.1:43911/activity",
+        "title": "Activity · Auriga",
+        "scrollWidth": 1280,
+        "viewport": 1280,
+        "headings": [
+          "Activity"
+        ],
+        "dialogs": [],
+        "focus": "<h1 id=\"page-title\" tabindex=\"-1\" class=\"font-display text-2xl font-semibold tracking-tight text-ink-1 focus:outline-none sm:text-[28px]\">Activity</h1>"
+      },
+      "errors": []
+    },
+    {
+      "width": 1280,
+      "colorScheme": "dark",
+      "reducedMotion": "no-preference",
+      "action": "Open Activity",
+      "samples": [
+        {
+          "afterWaitMs": 0,
+          "animations": [
+            {
+              "name": "border-bottom-color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "border-left-color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "border-right-color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "border-top-color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "border-bottom-color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "border-left-color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "border-right-color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "border-top-color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "rise-in",
+              "state": "running",
+              "duration": 220
+            }
+          ]
+        },
+        {
+          "afterWaitMs": 80,
+          "animations": [
+            {
+              "name": "border-bottom-color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "border-left-color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "border-right-color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "border-top-color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "border-bottom-color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "border-left-color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "border-right-color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "border-top-color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "color",
+              "state": "running",
+              "duration": 120
+            },
+            {
+              "name": "rise-in",
+              "state": "running",
+              "duration": 220
+            }
+          ]
+        },
+        {
+          "afterWaitMs": 350,
+          "animations": [
+            {
+              "name": "rise-in",
+              "state": "finished",
+              "duration": 220
+            }
+          ]
+        }
+      ],
+      "state": {
+        "url": "http://127.0.0.1:43911/activity",
+        "title": "Activity · Auriga",
+        "scrollWidth": 1280,
+        "viewport": 1280,
+        "headings": [
+          "Activity"
+        ],
+        "dialogs": [],
+        "focus": "<h1 id=\"page-title\" tabindex=\"-1\" class=\"font-display text-2xl font-semibold tracking-tight text-ink-1 focus:outline-none sm:text-[28px]\">Activity</h1>"
+      },
+      "errors": []
+    },
+    {
+      "width": 1280,
+      "colorScheme": "dark",
+      "reducedMotion": "reduce",
+      "action": "Open Activity",
+      "samples": [
+        {
+          "afterWaitMs": 0,
+          "animations": []
+        },
+        {
+          "afterWaitMs": 80,
+          "animations": []
+        },
+        {
+          "afterWaitMs": 350,
+          "animations": []
+        }
+      ],
+      "state": {
+        "url": "http://127.0.0.1:43911/activity",
+        "title": "Activity · Auriga",
+        "scrollWidth": 1280,
+        "viewport": 1280,
+        "headings": [
+          "Activity"
+        ],
+        "dialogs": [],
+        "focus": "<h1 id=\"page-title\" tabindex=\"-1\" class=\"font-display text-2xl font-semibold tracking-tight text-ink-1 focus:outline-none sm:text-[28px]\">Activity</h1>"
+      },
+      "errors": []
+    }
+  ]
+}

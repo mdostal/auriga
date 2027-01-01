@@ -9,16 +9,13 @@ export default {
   			md: 'calc(var(--radius) - 2px)',
   			sm: 'calc(var(--radius) - 4px)'
   		},
-  		// Three-way type pairing from the Star Atlas design reference: serif
-  		// display face for headings, geometric-sans for UI copy, monospace
-  		// for ids/hashes/timestamps. `sans` is left as Tailwind's default so
-  		// nothing that relies on it elsewhere regresses; index.css sets the
-  		// UI face directly on `body`, and `font-display` is used explicitly
-  		// on headings/eyebrows that want the serif treatment.
+  		// Three-way type pairing: serif display for headings, geometric sans
+  		// for UI copy, monospace for ids/hashes/timestamps. The stacks come
+  		// from .pHive/brand/tokens.json via the generated src/tokens.css.
   		fontFamily: {
-  			display: ['Iowan Old Style', 'Palatino Linotype', 'Palatino', 'URW Palladio L', 'Georgia', 'serif'],
-  			ui: ['Optima', 'Futura', 'Century Gothic', 'URW Gothic', 'Avenir Next', '-apple-system', 'Segoe UI', 'sans-serif'],
-  			mono: ['SF Mono', 'JetBrains Mono', 'Menlo', 'Consolas', 'Liberation Mono', 'monospace']
+  			display: ['var(--font-display)'],
+  			ui: ['var(--font-ui)'],
+  			mono: ['var(--font-mono)']
   		},
   		colors: {
   			background: 'var(--background)',
@@ -51,6 +48,7 @@ export default {
   				DEFAULT: 'var(--destructive)',
   				foreground: 'var(--destructive-foreground)'
   			},
+  			'on-capella': 'var(--on-capella)',
   			border: 'var(--border)',
   			input: 'var(--input)',
   			ring: 'var(--ring)',

@@ -1,0 +1,2661 @@
+{
+  "snapshot": {
+    "id": "auriga-page-isolated-local-1280x900-20261231T030542Z",
+    "schemaVersion": 2,
+    "target": "auriga-page",
+    "startUrl": "http://127.0.0.1:43901/",
+    "appVersion": null,
+    "role": "isolated-local",
+    "usedStorageState": false,
+    "viewport": {
+      "name": "1280x900",
+      "width": 1280,
+      "height": 900,
+      "class": "custom"
+    },
+    "crawlSet": "auriga-page-isolated-local-set-20261231T030538Z",
+    "mode": "bounded",
+    "theme": "default",
+    "configHash": "f20cb95765404bd1894a2ce57f03a3bde72c03bfcbd1ea9a6a862ed1cb3ac6c3",
+    "measureConfigHash": null,
+    "exemplar": null,
+    "robots": {
+      "fetched": true,
+      "status": 404,
+      "optOut": false,
+      "optOutReason": null,
+      "crawlDelaySec": null,
+      "disallowedHits": 0
+    },
+    "startedAt": "2026-12-31T03:05:42.516Z",
+    "finishedAt": "2026-12-31T03:05:45.813Z",
+    "status": "complete",
+    "stopReason": null,
+    "ariadneVersion": "0.3.1",
+    "budget": {
+      "maxStates": 1,
+      "maxDepth": 0,
+      "timeLimitSec": 60,
+      "perRouteCap": 8,
+      "maxActionsPerState": 60,
+      "maxSelectOptions": 3,
+      "replayChainLimit": 10,
+      "hardMaxStates": 5000
+    },
+    "stats": {
+      "actionsPerformed": 0,
+      "actionsFailed": 0,
+      "replays": 0,
+      "unreachableStates": 0,
+      "blockedRequests": 0,
+      "nearDuplicateMerges": 0,
+      "budgetSkips": 0,
+      "elapsedSec": 3,
+      "screenshotSec": 0.325571,
+      "auditSec": 0.176587,
+      "styleSec": 0.005,
+      "checkpointSec": 0.003195
+    }
+  },
+  "states": [
+    {
+      "id": "4da166e25a7b5388",
+      "url": "http://127.0.0.1:43901/",
+      "route": "/",
+      "title": "Auriga — the router god of Pantheon",
+      "headings": [
+        "Every ticket, to the right lane.",
+        "A board you can read at a glance",
+        "Routing you can reason about",
+        "One cycle, start to finish",
+        "Running in about a minute"
+      ],
+      "dialogs": [],
+      "selectedTabs": [
+        "Board",
+        "CLI + MCP"
+      ],
+      "depth": 0,
+      "entryUrl": "http://127.0.0.1:43901/",
+      "parent": null,
+      "via": null,
+      "textLength": 5570,
+      "wordCount": 935,
+      "sectionCount": 15,
+      "pageHeight": 5192,
+      "controls": [
+        {
+          "key": "link|Skip to content|0",
+          "role": "link",
+          "name": "Skip to content",
+          "tag": "a",
+          "selector": {
+            "role": "link",
+            "name": "Skip to content",
+            "nth": 0,
+            "testId": null,
+            "css": "html > body > a"
+          },
+          "box": {
+            "x": 12,
+            "y": -60,
+            "width": 134,
+            "height": 42
+          },
+          "visibility": "visible",
+          "disabled": false,
+          "inDialog": false,
+          "href": "http://127.0.0.1:43901/#main",
+          "risk": null,
+          "riskReason": null,
+          "required": null,
+          "groupId": null,
+          "landmark": null,
+          "navLandmark": null
+        },
+        {
+          "key": "link|Auriga, back to top|0",
+          "role": "link",
+          "name": "Auriga, back to top",
+          "tag": "a",
+          "selector": {
+            "role": "link",
+            "name": "Auriga, back to top",
+            "nth": 0,
+            "testId": null,
+            "css": "html > body > header > div > a:nth-of-type(1)"
+          },
+          "box": {
+            "x": 100,
+            "y": 15,
+            "width": 110,
+            "height": 30
+          },
+          "visibility": "visible",
+          "disabled": false,
+          "inDialog": false,
+          "href": "http://127.0.0.1:43901/#top",
+          "risk": null,
+          "riskReason": null,
+          "required": null,
+          "groupId": null,
+          "landmark": 0,
+          "navLandmark": null
+        },
+        {
+          "key": "link|Preview|0",
+          "role": "link",
+          "name": "Preview",
+          "tag": "a",
+          "selector": {
+            "role": "link",
+            "name": "Preview",
+            "nth": 0,
+            "testId": null,
+            "css": "html > body > header > div > nav > a:nth-of-type(1)"
+          },
+          "box": {
+            "x": 556,
+            "y": 11,
+            "width": 72,
+            "height": 38
+          },
+          "visibility": "visible",
+          "disabled": false,
+          "inDialog": false,
+          "href": "http://127.0.0.1:43901/#preview",
+          "risk": null,
+          "riskReason": null,
+          "required": null,
+          "groupId": null,
+          "landmark": 1,
+          "navLandmark": 1
+        },
+        {
+          "key": "link|Capabilities|0",
+          "role": "link",
+          "name": "Capabilities",
+          "tag": "a",
+          "selector": {
+            "role": "link",
+            "name": "Capabilities",
+            "nth": 0,
+            "testId": null,
+            "css": "html > body > header > div > nav > a:nth-of-type(2)"
+          },
+          "box": {
+            "x": 630,
+            "y": 11,
+            "width": 95,
+            "height": 38
+          },
+          "visibility": "visible",
+          "disabled": false,
+          "inDialog": false,
+          "href": "http://127.0.0.1:43901/#capabilities",
+          "risk": null,
+          "riskReason": null,
+          "required": null,
+          "groupId": null,
+          "landmark": 1,
+          "navLandmark": 1
+        },
+        {
+          "key": "link|How it works|0",
+          "role": "link",
+          "name": "How it works",
+          "tag": "a",
+          "selector": {
+            "role": "link",
+            "name": "How it works",
+            "nth": 0,
+            "testId": null,
+            "css": "html > body > header > div > nav > a:nth-of-type(3)"
+          },
+          "box": {
+            "x": 727,
+            "y": 11,
+            "width": 105,
+            "height": 38
+          },
+          "visibility": "visible",
+          "disabled": false,
+          "inDialog": false,
+          "href": "http://127.0.0.1:43901/#how",
+          "risk": null,
+          "riskReason": null,
+          "required": null,
+          "groupId": null,
+          "landmark": 1,
+          "navLandmark": 1
+        },
+        {
+          "key": "link|Quickstart|0",
+          "role": "link",
+          "name": "Quickstart",
+          "tag": "a",
+          "selector": {
+            "role": "link",
+            "name": "Quickstart",
+            "nth": 0,
+            "testId": null,
+            "css": "html > body > header > div > nav > a:nth-of-type(4)"
+          },
+          "box": {
+            "x": 834,
+            "y": 11,
+            "width": 86,
+            "height": 38
+          },
+          "visibility": "visible",
+          "disabled": false,
+          "inDialog": false,
+          "href": "http://127.0.0.1:43901/#quickstart",
+          "risk": null,
+          "riskReason": null,
+          "required": null,
+          "groupId": null,
+          "landmark": 1,
+          "navLandmark": 1
+        },
+        {
+          "key": "link|Docs|0",
+          "role": "link",
+          "name": "Docs",
+          "tag": "a",
+          "selector": {
+            "role": "link",
+            "name": "Docs",
+            "nth": 0,
+            "testId": null,
+            "css": "html > body > header > div > nav > a:nth-of-type(5)"
+          },
+          "box": {
+            "x": 922,
+            "y": 11,
+            "width": 55,
+            "height": 38
+          },
+          "visibility": "visible",
+          "disabled": false,
+          "inDialog": false,
+          "href": "http://127.0.0.1:43901/docs/",
+          "risk": null,
+          "riskReason": null,
+          "required": null,
+          "groupId": null,
+          "landmark": 1,
+          "navLandmark": 1
+        },
+        {
+          "key": "button|Day chart|0",
+          "role": "button",
+          "name": "Day chart",
+          "tag": "button",
+          "selector": {
+            "role": "button",
+            "name": "Day chart",
+            "nth": 0,
+            "testId": null,
+            "css": "html > body > header > div > button"
+          },
+          "box": {
+            "x": 993,
+            "y": 15,
+            "width": 103,
+            "height": 31
+          },
+          "visibility": "visible",
+          "disabled": false,
+          "inDialog": false,
+          "href": null,
+          "risk": null,
+          "riskReason": null,
+          "required": null,
+          "groupId": null,
+          "landmark": 0,
+          "navLandmark": null
+        },
+        {
+          "key": "link|GitHub|0",
+          "role": "link",
+          "name": "GitHub",
+          "tag": "a",
+          "selector": {
+            "role": "link",
+            "name": "GitHub",
+            "nth": 0,
+            "testId": null,
+            "css": "html > body > header > div > a:nth-of-type(2)"
+          },
+          "box": {
+            "x": 1112,
+            "y": 15,
+            "width": 68,
+            "height": 31
+          },
+          "visibility": "visible",
+          "disabled": false,
+          "inDialog": false,
+          "href": "https://github.com/mdostal/auriga",
+          "risk": "outbound",
+          "riskReason": "link leaves the app (https://github.com)",
+          "required": null,
+          "groupId": null,
+          "landmark": 0,
+          "navLandmark": null
+        },
+        {
+          "key": "link|Get started|0",
+          "role": "link",
+          "name": "Get started",
+          "tag": "a",
+          "selector": {
+            "role": "link",
+            "name": "Get started",
+            "nth": 0,
+            "testId": null,
+            "css": "#top > div > div:nth-of-type(1) > a:nth-of-type(1)"
+          },
+          "box": {
+            "x": 435,
+            "y": 702,
+            "width": 111,
+            "height": 42
+          },
+          "visibility": "visible",
+          "disabled": false,
+          "inDialog": false,
+          "href": "http://127.0.0.1:43901/#quickstart",
+          "risk": null,
+          "riskReason": null,
+          "required": null,
+          "groupId": null,
+          "landmark": 2,
+          "navLandmark": null
+        },
+        {
+          "key": "link|View on GitHub|0",
+          "role": "link",
+          "name": "View on GitHub",
+          "tag": "a",
+          "selector": {
+            "role": "link",
+            "name": "View on GitHub",
+            "nth": 0,
+            "testId": null,
+            "css": "#top > div > div:nth-of-type(1) > a:nth-of-type(2)"
+          },
+          "box": {
+            "x": 558,
+            "y": 702,
+            "width": 145,
+            "height": 42
+          },
+          "visibility": "visible",
+          "disabled": false,
+          "inDialog": false,
+          "href": "https://github.com/mdostal/auriga",
+          "risk": "outbound",
+          "riskReason": "link leaves the app (https://github.com)",
+          "required": null,
+          "groupId": null,
+          "landmark": 2,
+          "navLandmark": null
+        },
+        {
+          "key": "link|Read the docs|0",
+          "role": "link",
+          "name": "Read the docs",
+          "tag": "a",
+          "selector": {
+            "role": "link",
+            "name": "Read the docs",
+            "nth": 0,
+            "testId": null,
+            "css": "#top > div > div:nth-of-type(1) > a:nth-of-type(3)"
+          },
+          "box": {
+            "x": 715,
+            "y": 702,
+            "width": 130,
+            "height": 42
+          },
+          "visibility": "visible",
+          "disabled": false,
+          "inDialog": false,
+          "href": "http://127.0.0.1:43901/docs/",
+          "risk": null,
+          "riskReason": null,
+          "required": null,
+          "groupId": null,
+          "landmark": 2,
+          "navLandmark": null
+        },
+        {
+          "key": "button|Copy|0",
+          "role": "button",
+          "name": "Copy",
+          "tag": "button",
+          "selector": {
+            "role": "button",
+            "name": "Copy",
+            "nth": 0,
+            "testId": null,
+            "css": "#top > div > div:nth-of-type(2) > button"
+          },
+          "box": {
+            "x": 897,
+            "y": 773,
+            "width": 62,
+            "height": 46
+          },
+          "visibility": "visible",
+          "disabled": false,
+          "inDialog": false,
+          "href": null,
+          "risk": null,
+          "riskReason": null,
+          "required": null,
+          "groupId": null,
+          "landmark": 2,
+          "navLandmark": null
+        },
+        {
+          "key": "link|Read install.sh first|0",
+          "role": "link",
+          "name": "Read install.sh first",
+          "tag": "a",
+          "selector": {
+            "role": "link",
+            "name": "Read install.sh first",
+            "nth": 0,
+            "testId": null,
+            "css": "#top > div > p:nth-of-type(4) > a"
+          },
+          "box": {
+            "x": 576,
+            "y": 881,
+            "width": 109,
+            "height": 16
+          },
+          "visibility": "visible",
+          "disabled": false,
+          "inDialog": false,
+          "href": "http://127.0.0.1:43901/install.sh",
+          "risk": null,
+          "riskReason": null,
+          "required": null,
+          "groupId": null,
+          "landmark": 2,
+          "navLandmark": null
+        },
+        {
+          "key": "tab|Board|0",
+          "role": "tab",
+          "name": "Board",
+          "tag": "button",
+          "selector": {
+            "role": "tab",
+            "name": "Board",
+            "nth": 0,
+            "testId": null,
+            "css": "#t-board"
+          },
+          "box": {
+            "x": 115,
+            "y": 1504,
+            "width": 65,
+            "height": 43
+          },
+          "visibility": "folded",
+          "disabled": false,
+          "inDialog": false,
+          "href": null,
+          "risk": null,
+          "riskReason": null,
+          "required": null,
+          "groupId": null,
+          "landmark": 3,
+          "navLandmark": null
+        },
+        {
+          "key": "tab|Story|0",
+          "role": "tab",
+          "name": "Story",
+          "tag": "button",
+          "selector": {
+            "role": "tab",
+            "name": "Story",
+            "nth": 0,
+            "testId": null,
+            "css": "#t-story"
+          },
+          "box": {
+            "x": 182,
+            "y": 1504,
+            "width": 58,
+            "height": 43
+          },
+          "visibility": "folded",
+          "disabled": false,
+          "inDialog": false,
+          "href": null,
+          "risk": null,
+          "riskReason": null,
+          "required": null,
+          "groupId": null,
+          "landmark": 3,
+          "navLandmark": null
+        },
+        {
+          "key": "tab|Routing decision|0",
+          "role": "tab",
+          "name": "Routing decision",
+          "tag": "button",
+          "selector": {
+            "role": "tab",
+            "name": "Routing decision",
+            "nth": 0,
+            "testId": null,
+            "css": "#t-route"
+          },
+          "box": {
+            "x": 242,
+            "y": 1504,
+            "width": 129,
+            "height": 43
+          },
+          "visibility": "folded",
+          "disabled": false,
+          "inDialog": false,
+          "href": null,
+          "risk": null,
+          "riskReason": null,
+          "required": null,
+          "groupId": null,
+          "landmark": 3,
+          "navLandmark": null
+        },
+        {
+          "key": "tab|Activity|0",
+          "role": "tab",
+          "name": "Activity",
+          "tag": "button",
+          "selector": {
+            "role": "tab",
+            "name": "Activity",
+            "nth": 0,
+            "testId": null,
+            "css": "#t-feed"
+          },
+          "box": {
+            "x": 373,
+            "y": 1504,
+            "width": 74,
+            "height": 43
+          },
+          "visibility": "folded",
+          "disabled": false,
+          "inDialog": false,
+          "href": null,
+          "risk": null,
+          "riskReason": null,
+          "required": null,
+          "groupId": null,
+          "landmark": 3,
+          "navLandmark": null
+        },
+        {
+          "key": "button|Three more things it does|0",
+          "role": "button",
+          "name": "Three more things it does",
+          "tag": "summary",
+          "selector": {
+            "role": "button",
+            "name": "Three more things it does",
+            "nth": 0,
+            "testId": null,
+            "css": "#capabilities > div > details > summary"
+          },
+          "box": {
+            "x": 100,
+            "y": 2876,
+            "width": 1080,
+            "height": 48
+          },
+          "visibility": "folded",
+          "disabled": false,
+          "inDialog": false,
+          "href": null,
+          "risk": null,
+          "riskReason": null,
+          "required": null,
+          "groupId": null,
+          "landmark": 4,
+          "navLandmark": null
+        },
+        {
+          "key": "tab|CLI + MCP|0",
+          "role": "tab",
+          "name": "CLI + MCP",
+          "tag": "button",
+          "selector": {
+            "role": "tab",
+            "name": "CLI + MCP",
+            "nth": 0,
+            "testId": null,
+            "css": "#q-cli"
+          },
+          "box": {
+            "x": 115,
+            "y": 4242,
+            "width": 95,
+            "height": 43
+          },
+          "visibility": "folded",
+          "disabled": false,
+          "inDialog": false,
+          "href": null,
+          "risk": null,
+          "riskReason": null,
+          "required": null,
+          "groupId": null,
+          "landmark": 6,
+          "navLandmark": null
+        },
+        {
+          "key": "tab|Dashboard from source|0",
+          "role": "tab",
+          "name": "Dashboard from source",
+          "tag": "button",
+          "selector": {
+            "role": "tab",
+            "name": "Dashboard from source",
+            "nth": 0,
+            "testId": null,
+            "css": "#q-dash"
+          },
+          "box": {
+            "x": 212,
+            "y": 4242,
+            "width": 169,
+            "height": 43
+          },
+          "visibility": "folded",
+          "disabled": false,
+          "inDialog": false,
+          "href": null,
+          "risk": null,
+          "riskReason": null,
+          "required": null,
+          "groupId": null,
+          "landmark": 6,
+          "navLandmark": null
+        },
+        {
+          "key": "tab|MCP tools|0",
+          "role": "tab",
+          "name": "MCP tools",
+          "tag": "button",
+          "selector": {
+            "role": "tab",
+            "name": "MCP tools",
+            "nth": 0,
+            "testId": null,
+            "css": "#q-tools"
+          },
+          "box": {
+            "x": 383,
+            "y": 4242,
+            "width": 90,
+            "height": 43
+          },
+          "visibility": "folded",
+          "disabled": false,
+          "inDialog": false,
+          "href": null,
+          "risk": null,
+          "riskReason": null,
+          "required": null,
+          "groupId": null,
+          "landmark": 6,
+          "navLandmark": null
+        },
+        {
+          "key": "button|Copy|1",
+          "role": "button",
+          "name": "Copy",
+          "tag": "button",
+          "selector": {
+            "role": "button",
+            "name": "Copy",
+            "nth": 1,
+            "testId": null,
+            "css": "#qp-cli > div:nth-of-type(1) > div > div > button"
+          },
+          "box": {
+            "x": 1098,
+            "y": 4372,
+            "width": 49,
+            "height": 24
+          },
+          "visibility": "folded",
+          "disabled": false,
+          "inDialog": false,
+          "href": null,
+          "risk": null,
+          "riskReason": null,
+          "required": null,
+          "groupId": null,
+          "landmark": 6,
+          "navLandmark": null
+        },
+        {
+          "key": "button|Copy|2",
+          "role": "button",
+          "name": "Copy",
+          "tag": "button",
+          "selector": {
+            "role": "button",
+            "name": "Copy",
+            "nth": 2,
+            "testId": null,
+            "css": "#qp-cli > div:nth-of-type(2) > div > div > button"
+          },
+          "box": {
+            "x": 1098,
+            "y": 4492,
+            "width": 49,
+            "height": 24
+          },
+          "visibility": "folded",
+          "disabled": false,
+          "inDialog": false,
+          "href": null,
+          "risk": null,
+          "riskReason": null,
+          "required": null,
+          "groupId": null,
+          "landmark": 6,
+          "navLandmark": null
+        },
+        {
+          "key": "button|Copy|3",
+          "role": "button",
+          "name": "Copy",
+          "tag": "button",
+          "selector": {
+            "role": "button",
+            "name": "Copy",
+            "nth": 3,
+            "testId": null,
+            "css": "#qp-cli > div:nth-of-type(3) > div > div > button"
+          },
+          "box": {
+            "x": 1098,
+            "y": 4613,
+            "width": 49,
+            "height": 24
+          },
+          "visibility": "folded",
+          "disabled": false,
+          "inDialog": false,
+          "href": null,
+          "risk": null,
+          "riskReason": null,
+          "required": null,
+          "groupId": null,
+          "landmark": 6,
+          "navLandmark": null
+        },
+        {
+          "key": "button|Copy|4",
+          "role": "button",
+          "name": "Copy",
+          "tag": "button",
+          "selector": {
+            "role": "button",
+            "name": "Copy",
+            "nth": 4,
+            "testId": null,
+            "css": "#qp-dash > div:nth-of-type(1) > div > div > button"
+          },
+          "box": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0
+          },
+          "visibility": "hidden",
+          "disabled": false,
+          "inDialog": false,
+          "href": null,
+          "risk": null,
+          "riskReason": null,
+          "required": null,
+          "groupId": null,
+          "landmark": 6,
+          "navLandmark": null
+        },
+        {
+          "key": "button|Copy|5",
+          "role": "button",
+          "name": "Copy",
+          "tag": "button",
+          "selector": {
+            "role": "button",
+            "name": "Copy",
+            "nth": 5,
+            "testId": null,
+            "css": "#qp-dash > div:nth-of-type(2) > div > div > button"
+          },
+          "box": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0
+          },
+          "visibility": "hidden",
+          "disabled": false,
+          "inDialog": false,
+          "href": null,
+          "risk": null,
+          "riskReason": null,
+          "required": null,
+          "groupId": null,
+          "landmark": 6,
+          "navLandmark": null
+        },
+        {
+          "key": "button|Copy|6",
+          "role": "button",
+          "name": "Copy",
+          "tag": "button",
+          "selector": {
+            "role": "button",
+            "name": "Copy",
+            "nth": 6,
+            "testId": null,
+            "css": "#qp-dash > div:nth-of-type(3) > div > div > button"
+          },
+          "box": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0
+          },
+          "visibility": "hidden",
+          "disabled": false,
+          "inDialog": false,
+          "href": null,
+          "risk": null,
+          "riskReason": null,
+          "required": null,
+          "groupId": null,
+          "landmark": 6,
+          "navLandmark": null
+        },
+        {
+          "key": "link|Auriga|0",
+          "role": "link",
+          "name": "Auriga",
+          "tag": "a",
+          "selector": {
+            "role": "link",
+            "name": "Auriga",
+            "nth": 0,
+            "testId": null,
+            "css": "html > body > footer > div > div:nth-of-type(1) > a"
+          },
+          "box": {
+            "x": 100,
+            "y": 4874,
+            "width": 317,
+            "height": 30
+          },
+          "visibility": "folded",
+          "disabled": false,
+          "inDialog": false,
+          "href": "http://127.0.0.1:43901/#top",
+          "risk": null,
+          "riskReason": null,
+          "required": null,
+          "groupId": null,
+          "landmark": 7,
+          "navLandmark": null
+        },
+        {
+          "key": "link|GitHub|1",
+          "role": "link",
+          "name": "GitHub",
+          "tag": "a",
+          "selector": {
+            "role": "link",
+            "name": "GitHub",
+            "nth": 1,
+            "testId": null,
+            "css": "html > body > footer > div > div:nth-of-type(2) > ul > li:nth-of-type(1) > a"
+          },
+          "box": {
+            "x": 445,
+            "y": 4898,
+            "width": 45,
+            "height": 42
+          },
+          "visibility": "folded",
+          "disabled": false,
+          "inDialog": false,
+          "href": "https://github.com/mdostal/auriga",
+          "risk": "outbound",
+          "riskReason": "link leaves the app (https://github.com)",
+          "required": null,
+          "groupId": "list:5",
+          "landmark": 7,
+          "navLandmark": null
+        },
+        {
+          "key": "link|Changelog|0",
+          "role": "link",
+          "name": "Changelog",
+          "tag": "a",
+          "selector": {
+            "role": "link",
+            "name": "Changelog",
+            "nth": 0,
+            "testId": null,
+            "css": "html > body > footer > div > div:nth-of-type(2) > ul > li:nth-of-type(2) > a"
+          },
+          "box": {
+            "x": 445,
+            "y": 4941,
+            "width": 65,
+            "height": 42
+          },
+          "visibility": "folded",
+          "disabled": false,
+          "inDialog": false,
+          "href": "https://github.com/mdostal/auriga/blob/main/CHANGELOG.md",
+          "risk": "outbound",
+          "riskReason": "link leaves the app (https://github.com)",
+          "required": null,
+          "groupId": "list:5",
+          "landmark": 7,
+          "navLandmark": null
+        },
+        {
+          "key": "link|Contributing|0",
+          "role": "link",
+          "name": "Contributing",
+          "tag": "a",
+          "selector": {
+            "role": "link",
+            "name": "Contributing",
+            "nth": 0,
+            "testId": null,
+            "css": "html > body > footer > div > div:nth-of-type(2) > ul > li:nth-of-type(3) > a"
+          },
+          "box": {
+            "x": 445,
+            "y": 4983,
+            "width": 76,
+            "height": 42
+          },
+          "visibility": "folded",
+          "disabled": false,
+          "inDialog": false,
+          "href": "https://github.com/mdostal/auriga/blob/main/CONTRIBUTING.md",
+          "risk": "outbound",
+          "riskReason": "link leaves the app (https://github.com)",
+          "required": null,
+          "groupId": "list:5",
+          "landmark": 7,
+          "navLandmark": null
+        },
+        {
+          "key": "link|MIT license|0",
+          "role": "link",
+          "name": "MIT license",
+          "tag": "a",
+          "selector": {
+            "role": "link",
+            "name": "MIT license",
+            "nth": 0,
+            "testId": null,
+            "css": "html > body > footer > div > div:nth-of-type(2) > ul > li:nth-of-type(4) > a"
+          },
+          "box": {
+            "x": 445,
+            "y": 5026,
+            "width": 70,
+            "height": 42
+          },
+          "visibility": "folded",
+          "disabled": false,
+          "inDialog": false,
+          "href": "https://github.com/mdostal/auriga/blob/main/LICENSE",
+          "risk": "outbound",
+          "riskReason": "link leaves the app (https://github.com)",
+          "required": null,
+          "groupId": "list:5",
+          "landmark": 7,
+          "navLandmark": null
+        },
+        {
+          "key": "link|Documentation|0",
+          "role": "link",
+          "name": "Documentation",
+          "tag": "a",
+          "selector": {
+            "role": "link",
+            "name": "Documentation",
+            "nth": 0,
+            "testId": null,
+            "css": "html > body > footer > div > div:nth-of-type(3) > ul > li:nth-of-type(1) > a"
+          },
+          "box": {
+            "x": 699,
+            "y": 4898,
+            "width": 94,
+            "height": 42
+          },
+          "visibility": "folded",
+          "disabled": false,
+          "inDialog": false,
+          "href": "http://127.0.0.1:43901/docs/",
+          "risk": null,
+          "riskReason": null,
+          "required": null,
+          "groupId": "list:6",
+          "landmark": 7,
+          "navLandmark": null
+        },
+        {
+          "key": "link|Architecture|0",
+          "role": "link",
+          "name": "Architecture",
+          "tag": "a",
+          "selector": {
+            "role": "link",
+            "name": "Architecture",
+            "nth": 0,
+            "testId": null,
+            "css": "html > body > footer > div > div:nth-of-type(3) > ul > li:nth-of-type(2) > a"
+          },
+          "box": {
+            "x": 699,
+            "y": 4941,
+            "width": 74,
+            "height": 42
+          },
+          "visibility": "folded",
+          "disabled": false,
+          "inDialog": false,
+          "href": "http://127.0.0.1:43901/docs/architecture.html",
+          "risk": null,
+          "riskReason": null,
+          "required": null,
+          "groupId": "list:6",
+          "landmark": 7,
+          "navLandmark": null
+        },
+        {
+          "key": "link|API and MCP|0",
+          "role": "link",
+          "name": "API and MCP",
+          "tag": "a",
+          "selector": {
+            "role": "link",
+            "name": "API and MCP",
+            "nth": 0,
+            "testId": null,
+            "css": "html > body > footer > div > div:nth-of-type(3) > ul > li:nth-of-type(3) > a"
+          },
+          "box": {
+            "x": 699,
+            "y": 4983,
+            "width": 81,
+            "height": 42
+          },
+          "visibility": "folded",
+          "disabled": false,
+          "inDialog": false,
+          "href": "http://127.0.0.1:43901/docs/api.html",
+          "risk": null,
+          "riskReason": null,
+          "required": null,
+          "groupId": "list:6",
+          "landmark": 7,
+          "navLandmark": null
+        },
+        {
+          "key": "link|Configuration|0",
+          "role": "link",
+          "name": "Configuration",
+          "tag": "a",
+          "selector": {
+            "role": "link",
+            "name": "Configuration",
+            "nth": 0,
+            "testId": null,
+            "css": "html > body > footer > div > div:nth-of-type(3) > ul > li:nth-of-type(4) > a"
+          },
+          "box": {
+            "x": 699,
+            "y": 5026,
+            "width": 82,
+            "height": 42
+          },
+          "visibility": "folded",
+          "disabled": false,
+          "inDialog": false,
+          "href": "http://127.0.0.1:43901/docs/configuration.html",
+          "risk": null,
+          "riskReason": null,
+          "required": null,
+          "groupId": "list:6",
+          "landmark": 7,
+          "navLandmark": null
+        },
+        {
+          "key": "link|install.sh|0",
+          "role": "link",
+          "name": "install.sh",
+          "tag": "a",
+          "selector": {
+            "role": "link",
+            "name": "install.sh",
+            "nth": 0,
+            "testId": null,
+            "css": "html > body > footer > div > div:nth-of-type(4) > ul > li:nth-of-type(1) > a"
+          },
+          "box": {
+            "x": 954,
+            "y": 4898,
+            "width": 53,
+            "height": 42
+          },
+          "visibility": "folded",
+          "disabled": false,
+          "inDialog": false,
+          "href": "http://127.0.0.1:43901/install.sh",
+          "risk": null,
+          "riskReason": null,
+          "required": null,
+          "groupId": "list:7",
+          "landmark": 7,
+          "navLandmark": null
+        },
+        {
+          "key": "link|More tools|0",
+          "role": "link",
+          "name": "More tools",
+          "tag": "a",
+          "selector": {
+            "role": "link",
+            "name": "More tools",
+            "nth": 0,
+            "testId": null,
+            "css": "html > body > footer > div > div:nth-of-type(4) > ul > li:nth-of-type(2) > a"
+          },
+          "box": {
+            "x": 954,
+            "y": 4941,
+            "width": 65,
+            "height": 42
+          },
+          "visibility": "folded",
+          "disabled": false,
+          "inDialog": false,
+          "href": "https://tools.mdostal.com/",
+          "risk": "outbound",
+          "riskReason": "link leaves the app (https://tools.mdostal.com)",
+          "required": null,
+          "groupId": "list:7",
+          "landmark": 7,
+          "navLandmark": null
+        }
+      ],
+      "discoveredAt": "2026-12-31T03:05:44.338Z",
+      "explored": true,
+      "actionsCapped": 0,
+      "depthCapped": true,
+      "screenshot": {
+        "path": "screens/4da166e25a7b5388.webp",
+        "kind": "full-page",
+        "format": "webp",
+        "width": 1280,
+        "height": 5192,
+        "scrollX": 0,
+        "scrollY": 0
+      },
+      "landmarks": [
+        {
+          "role": "banner",
+          "name": null,
+          "box": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 61
+          }
+        },
+        {
+          "role": "navigation",
+          "name": "Page sections",
+          "box": {
+            "x": 556,
+            "y": 11,
+            "width": 421,
+            "height": 38
+          }
+        },
+        {
+          "role": "main",
+          "name": null,
+          "box": {
+            "x": 0,
+            "y": 61,
+            "width": 1280,
+            "height": 4732
+          }
+        },
+        {
+          "role": "region",
+          "name": "A board you can read at a glance",
+          "box": {
+            "x": 0,
+            "y": 1101,
+            "width": 1280,
+            "height": 917
+          }
+        },
+        {
+          "role": "region",
+          "name": "Routing you can reason about",
+          "box": {
+            "x": 0,
+            "y": 2018,
+            "width": 1280,
+            "height": 978
+          }
+        },
+        {
+          "role": "region",
+          "name": "One cycle, start to finish",
+          "box": {
+            "x": 0,
+            "y": 2996,
+            "width": 1280,
+            "height": 949
+          }
+        },
+        {
+          "role": "region",
+          "name": "Running in about a minute",
+          "box": {
+            "x": 0,
+            "y": 3945,
+            "width": 1280,
+            "height": 848
+          }
+        },
+        {
+          "role": "contentinfo",
+          "name": null,
+          "box": {
+            "x": 0,
+            "y": 4833,
+            "width": 1280,
+            "height": 358
+          }
+        }
+      ],
+      "stepMarkers": {
+        "ariaCurrentStep": false,
+        "text": null,
+        "current": null,
+        "total": null,
+        "progressbar": false,
+        "stepList": false
+      },
+      "styles": {
+        "sampled": 419,
+        "fontSizes": {
+          "16px": 4,
+          "22px": 2,
+          "14px": 42,
+          "13px": 23,
+          "12px": 43,
+          "64px": 1,
+          "20px": 1,
+          "15.5px": 1,
+          "15px": 8,
+          "13.5px": 6,
+          "14.5px": 21,
+          "12.5px": 1,
+          "17px": 9,
+          "38px": 4,
+          "24px": 40,
+          "19px": 9
+        },
+        "fontFamilies": {
+          "Optima, Futura, \"Century Gothic\", \"URW Gothic\", \"Avenir Next\", -apple-system, \"Segoe UI\", sans-serif": 128,
+          "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, \"URW Palladio L\", Georgia, serif": 56,
+          "\"SF Mono\", \"JetBrains Mono\", Menlo, Consolas, \"Liberation Mono\", monospace": 31
+        },
+        "textColors": {
+          "rgb(255, 255, 255)": 2,
+          "rgb(18, 22, 43)": 111,
+          "rgb(54, 61, 99)": 63,
+          "rgb(82, 90, 130)": 18,
+          "rgb(125, 82, 0)": 17,
+          "rgb(154, 67, 0)": 1,
+          "rgb(79, 88, 127)": 1,
+          "rgb(29, 90, 163)": 1,
+          "rgb(95, 67, 159)": 1
+        },
+        "spacing": {
+          "8px": 49,
+          "14px": 60,
+          "100px": 14,
+          "16px": 27,
+          "330.156px": 1,
+          "10px": 96,
+          "2px": 17,
+          "12px": 103,
+          "7px": 4,
+          "88px": 1,
+          "56px": 2,
+          "22px": 39,
+          "216.734px": 2,
+          "18px": 10,
+          "206.406px": 2,
+          "28px": 5,
+          "-12px": 1,
+          "298.703px": 2,
+          "11px": 6,
+          "220px": 2,
+          "299.812px": 2,
+          "26px": 1,
+          "130px": 2,
+          "72px": 8,
+          "36px": 4,
+          "6px": 13,
+          "4px": 11,
+          "-1px": 7,
+          "24px": 7,
+          "20px": 5,
+          "-1.92px": 8,
+          "1.92px": 8,
+          "76px": 3,
+          "40px": 2
+        }
+      },
+      "contrastSamples": [
+        {
+          "fg": "rgb(18, 22, 43)",
+          "bg": "",
+          "fontSizePx": 22,
+          "fontWeight": 600,
+          "box": {
+            "x": 100,
+            "y": 15,
+            "width": 110,
+            "height": 30
+          },
+          "controlKey": "link|Auriga, back to top|0"
+        },
+        {
+          "fg": "rgb(54, 61, 99)",
+          "bg": "",
+          "fontSizePx": 14,
+          "fontWeight": 400,
+          "box": {
+            "x": 556,
+            "y": 11,
+            "width": 72,
+            "height": 38
+          },
+          "controlKey": "link|Preview|0"
+        },
+        {
+          "fg": "rgb(54, 61, 99)",
+          "bg": "",
+          "fontSizePx": 14,
+          "fontWeight": 400,
+          "box": {
+            "x": 630,
+            "y": 11,
+            "width": 95,
+            "height": 38
+          },
+          "controlKey": "link|Capabilities|0"
+        },
+        {
+          "fg": "rgb(54, 61, 99)",
+          "bg": "",
+          "fontSizePx": 14,
+          "fontWeight": 400,
+          "box": {
+            "x": 727,
+            "y": 11,
+            "width": 105,
+            "height": 38
+          },
+          "controlKey": "link|How it works|0"
+        },
+        {
+          "fg": "rgb(54, 61, 99)",
+          "bg": "",
+          "fontSizePx": 14,
+          "fontWeight": 400,
+          "box": {
+            "x": 834,
+            "y": 11,
+            "width": 86,
+            "height": 38
+          },
+          "controlKey": "link|Quickstart|0"
+        },
+        {
+          "fg": "rgb(54, 61, 99)",
+          "bg": "",
+          "fontSizePx": 14,
+          "fontWeight": 400,
+          "box": {
+            "x": 922,
+            "y": 11,
+            "width": 55,
+            "height": 38
+          },
+          "controlKey": "link|Docs|0"
+        },
+        {
+          "fg": "rgb(18, 22, 43)",
+          "bg": "",
+          "fontSizePx": 13,
+          "fontWeight": 500,
+          "box": {
+            "x": 1029,
+            "y": 23,
+            "width": 54,
+            "height": 15
+          },
+          "controlKey": "button|Day chart|0"
+        },
+        {
+          "fg": "rgb(18, 22, 43)",
+          "bg": "",
+          "fontSizePx": 13,
+          "fontWeight": 500,
+          "box": {
+            "x": 1112,
+            "y": 15,
+            "width": 68,
+            "height": 31
+          },
+          "controlKey": "link|GitHub|0"
+        },
+        {
+          "fg": "rgb(82, 90, 130)",
+          "bg": "",
+          "fontSizePx": 12,
+          "fontWeight": 600,
+          "box": {
+            "x": 100,
+            "y": 303,
+            "width": 1080,
+            "height": 19
+          },
+          "controlKey": null
+        },
+        {
+          "fg": "rgb(18, 22, 43)",
+          "bg": "",
+          "fontSizePx": 64,
+          "fontWeight": 600,
+          "box": {
+            "x": 317,
+            "y": 334,
+            "width": 647,
+            "height": 136
+          },
+          "controlKey": null
+        },
+        {
+          "fg": "rgb(54, 61, 99)",
+          "bg": "",
+          "fontSizePx": 20,
+          "fontWeight": 400,
+          "box": {
+            "x": 306,
+            "y": 488,
+            "width": 667,
+            "height": 96
+          },
+          "controlKey": null
+        },
+        {
+          "fg": "rgb(18, 22, 43)",
+          "bg": "",
+          "fontSizePx": 15.5,
+          "fontWeight": 400,
+          "box": {
+            "x": 399,
+            "y": 600,
+            "width": 483,
+            "height": 74
+          },
+          "controlKey": null
+        },
+        {
+          "fg": "rgb(255, 255, 255)",
+          "bg": "",
+          "fontSizePx": 15,
+          "fontWeight": 600,
+          "box": {
+            "x": 435,
+            "y": 702,
+            "width": 111,
+            "height": 42
+          },
+          "controlKey": "link|Get started|0"
+        },
+        {
+          "fg": "rgb(18, 22, 43)",
+          "bg": "",
+          "fontSizePx": 15,
+          "fontWeight": 600,
+          "box": {
+            "x": 558,
+            "y": 702,
+            "width": 145,
+            "height": 42
+          },
+          "controlKey": "link|View on GitHub|0"
+        },
+        {
+          "fg": "rgb(18, 22, 43)",
+          "bg": "",
+          "fontSizePx": 15,
+          "fontWeight": 600,
+          "box": {
+            "x": 715,
+            "y": 702,
+            "width": 130,
+            "height": 42
+          },
+          "controlKey": "link|Read the docs|0"
+        },
+        {
+          "fg": "rgb(18, 22, 43)",
+          "bg": "",
+          "fontSizePx": 13.5,
+          "fontWeight": 400,
+          "box": {
+            "x": 321,
+            "y": 773,
+            "width": 576,
+            "height": 46
+          },
+          "controlKey": null
+        },
+        {
+          "fg": "rgb(18, 22, 43)",
+          "bg": "",
+          "fontSizePx": 13,
+          "fontWeight": 500,
+          "box": {
+            "x": 897,
+            "y": 773,
+            "width": 62,
+            "height": 46
+          },
+          "controlKey": "button|Copy|0"
+        },
+        {
+          "fg": "rgb(54, 61, 99)",
+          "bg": "",
+          "fontSizePx": 13.5,
+          "fontWeight": 400,
+          "box": {
+            "x": 400,
+            "y": 834,
+            "width": 480,
+            "height": 67
+          },
+          "controlKey": null
+        },
+        {
+          "fg": "rgb(54, 61, 99)",
+          "bg": "",
+          "fontSizePx": 13.5,
+          "fontWeight": 400,
+          "box": {
+            "x": 755,
+            "y": 836,
+            "width": 73,
+            "height": 16
+          },
+          "controlKey": null
+        },
+        {
+          "fg": "rgb(54, 61, 99)",
+          "bg": "",
+          "fontSizePx": 13.5,
+          "fontWeight": 400,
+          "box": {
+            "x": 498,
+            "y": 858,
+            "width": 49,
+            "height": 16
+          },
+          "controlKey": null
+        },
+        {
+          "fg": "rgb(125, 82, 0)",
+          "bg": "",
+          "fontSizePx": 13.5,
+          "fontWeight": 400,
+          "box": {
+            "x": 576,
+            "y": 881,
+            "width": 109,
+            "height": 16
+          },
+          "controlKey": "link|Read install.sh first|0"
+        },
+        {
+          "fg": "rgb(54, 61, 99)",
+          "bg": "",
+          "fontSizePx": 14,
+          "fontWeight": 400,
+          "box": {
+            "x": 230,
+            "y": 927,
+            "width": 265,
+            "height": 118
+          },
+          "controlKey": null
+        },
+        {
+          "fg": "rgb(18, 22, 43)",
+          "bg": "",
+          "fontSizePx": 14.5,
+          "fontWeight": 700,
+          "box": {
+            "x": 245,
+            "y": 940,
+            "width": 235,
+            "height": 23
+          },
+          "controlKey": null
+        },
+        {
+          "fg": "rgb(54, 61, 99)",
+          "bg": "",
+          "fontSizePx": 14,
+          "fontWeight": 400,
+          "box": {
+            "x": 507,
+            "y": 927,
+            "width": 265,
+            "height": 118
+          },
+          "controlKey": null
+        },
+        {
+          "fg": "rgb(18, 22, 43)",
+          "bg": "",
+          "fontSizePx": 14.5,
+          "fontWeight": 700,
+          "box": {
+            "x": 522,
+            "y": 940,
+            "width": 235,
+            "height": 23
+          },
+          "controlKey": null
+        },
+        {
+          "fg": "rgb(54, 61, 99)",
+          "bg": "",
+          "fontSizePx": 14,
+          "fontWeight": 400,
+          "box": {
+            "x": 785,
+            "y": 927,
+            "width": 265,
+            "height": 118
+          },
+          "controlKey": null
+        },
+        {
+          "fg": "rgb(18, 22, 43)",
+          "bg": "",
+          "fontSizePx": 14.5,
+          "fontWeight": 700,
+          "box": {
+            "x": 800,
+            "y": 940,
+            "width": 235,
+            "height": 23
+          },
+          "controlKey": null
+        },
+        {
+          "fg": "rgb(54, 61, 99)",
+          "bg": "",
+          "fontSizePx": 12.5,
+          "fontWeight": 400,
+          "box": {
+            "x": 896,
+            "y": 990,
+            "width": 68,
+            "height": 15
+          },
+          "controlKey": null
+        },
+        {
+          "fg": "rgb(54, 61, 99)",
+          "bg": "",
+          "fontSizePx": 17,
+          "fontWeight": 600,
+          "box": {
+            "x": 100,
+            "y": 1189,
+            "width": 552,
+            "height": 27
+          },
+          "controlKey": null
+        },
+        {
+          "fg": "rgb(18, 22, 43)",
+          "bg": "",
+          "fontSizePx": 38,
+          "fontWeight": 600,
+          "box": {
+            "x": 100,
+            "y": 1224,
+            "width": 552,
+            "height": 87
+          },
+          "controlKey": null
+        },
+        {
+          "fg": "rgb(54, 61, 99)",
+          "bg": "",
+          "fontSizePx": 17,
+          "fontWeight": 400,
+          "box": {
+            "x": 100,
+            "y": 1324,
+            "width": 552,
+            "height": 109
+          },
+          "controlKey": null
+        },
+        {
+          "fg": "rgb(54, 61, 99)",
+          "bg": "",
+          "fontSizePx": 17,
+          "fontWeight": 400,
+          "box": {
+            "x": 149,
+            "y": 1354,
+            "width": 72,
+            "height": 20
+          },
+          "controlKey": null
+        },
+        {
+          "fg": "rgb(82, 90, 130)",
+          "bg": "",
+          "fontSizePx": 12,
+          "fontWeight": 700,
+          "box": {
+            "x": 125,
+            "y": 1667,
+            "width": 131,
+            "height": 36
+          },
+          "controlKey": null
+        },
+        {
+          "fg": "rgb(54, 61, 99)",
+          "bg": "",
+          "fontSizePx": 12,
+          "fontWeight": 400,
+          "box": {
+            "x": 135,
+            "y": 1720,
+            "width": 36,
+            "height": 14
+          },
+          "controlKey": null
+        },
+        {
+          "fg": "rgb(54, 61, 99)",
+          "bg": "",
+          "fontSizePx": 17,
+          "fontWeight": 600,
+          "box": {
+            "x": 100,
+            "y": 2106,
+            "width": 552,
+            "height": 27
+          },
+          "controlKey": null
+        },
+        {
+          "fg": "rgb(18, 22, 43)",
+          "bg": "",
+          "fontSizePx": 38,
+          "fontWeight": 600,
+          "box": {
+            "x": 100,
+            "y": 2141,
+            "width": 552,
+            "height": 44
+          },
+          "controlKey": null
+        },
+        {
+          "fg": "rgb(54, 61, 99)",
+          "bg": "",
+          "fontSizePx": 17,
+          "fontWeight": 400,
+          "box": {
+            "x": 100,
+            "y": 2196,
+            "width": 552,
+            "height": 82
+          },
+          "controlKey": null
+        },
+        {
+          "fg": "rgb(54, 61, 99)",
+          "bg": "",
+          "fontSizePx": 14.5,
+          "fontWeight": 400,
+          "box": {
+            "x": 100,
+            "y": 2292,
+            "width": 552,
+            "height": 70
+          },
+          "controlKey": null
+        },
+        {
+          "fg": "rgb(18, 22, 43)",
+          "bg": "",
+          "fontSizePx": 14.5,
+          "fontWeight": 700,
+          "box": {
+            "x": 100,
+            "y": 2295,
+            "width": 116,
+            "height": 17
+          },
+          "controlKey": null
+        },
+        {
+          "fg": "rgb(18, 22, 43)",
+          "bg": "",
+          "fontSizePx": 14.5,
+          "fontWeight": 600,
+          "box": {
+            "x": 233,
+            "y": 2295,
+            "width": 27,
+            "height": 17
+          },
+          "controlKey": null
+        },
+        {
+          "fg": "rgb(18, 22, 43)",
+          "bg": "",
+          "fontSizePx": 14.5,
+          "fontWeight": 600,
+          "box": {
+            "x": 148,
+            "y": 2318,
+            "width": 58,
+            "height": 17
+          },
+          "controlKey": null
+        },
+        {
+          "fg": "rgb(125, 82, 0)",
+          "bg": "",
+          "fontSizePx": 15,
+          "fontWeight": 600,
+          "box": {
+            "x": 100,
+            "y": 2876,
+            "width": 1080,
+            "height": 48
+          },
+          "controlKey": "button|Three more things it does|0"
+        },
+        {
+          "fg": "rgb(54, 61, 99)",
+          "bg": "",
+          "fontSizePx": 17,
+          "fontWeight": 600,
+          "box": {
+            "x": 100,
+            "y": 3084,
+            "width": 552,
+            "height": 27
+          },
+          "controlKey": null
+        },
+        {
+          "fg": "rgb(18, 22, 43)",
+          "bg": "",
+          "fontSizePx": 38,
+          "fontWeight": 600,
+          "box": {
+            "x": 100,
+            "y": 3119,
+            "width": 552,
+            "height": 44
+          },
+          "controlKey": null
+        },
+        {
+          "fg": "rgb(54, 61, 99)",
+          "bg": "",
+          "fontSizePx": 17,
+          "fontWeight": 400,
+          "box": {
+            "x": 100,
+            "y": 3175,
+            "width": 552,
+            "height": 82
+          },
+          "controlKey": null
+        },
+        {
+          "fg": "rgb(18, 22, 43)",
+          "bg": "",
+          "fontSizePx": 12,
+          "fontWeight": 600,
+          "box": {
+            "x": 153,
+            "y": 3333,
+            "width": 237,
+            "height": 15
+          },
+          "controlKey": null
+        },
+        {
+          "fg": "rgb(18, 22, 43)",
+          "bg": "",
+          "fontSizePx": 13,
+          "fontWeight": 600,
+          "box": {
+            "x": 170,
+            "y": 3374,
+            "width": 106,
+            "height": 17
+          },
+          "controlKey": null
+        },
+        {
+          "fg": "rgb(18, 22, 43)",
+          "bg": "",
+          "fontSizePx": 12,
+          "fontWeight": 400,
+          "box": {
+            "x": 170,
+            "y": 3393,
+            "width": 95,
+            "height": 15
+          },
+          "controlKey": null
+        },
+        {
+          "fg": "rgb(18, 22, 43)",
+          "bg": "",
+          "fontSizePx": 13,
+          "fontWeight": 600,
+          "box": {
+            "x": 170,
+            "y": 3453,
+            "width": 67,
+            "height": 17
+          },
+          "controlKey": null
+        },
+        {
+          "fg": "rgb(18, 22, 43)",
+          "bg": "",
+          "fontSizePx": 12,
+          "fontWeight": 400,
+          "box": {
+            "x": 170,
+            "y": 3472,
+            "width": 76,
+            "height": 15
+          },
+          "controlKey": null
+        },
+        {
+          "fg": "rgb(18, 22, 43)",
+          "bg": "",
+          "fontSizePx": 13,
+          "fontWeight": 600,
+          "box": {
+            "x": 170,
+            "y": 3531,
+            "width": 57,
+            "height": 17
+          },
+          "controlKey": null
+        },
+        {
+          "fg": "rgb(18, 22, 43)",
+          "bg": "",
+          "fontSizePx": 12,
+          "fontWeight": 400,
+          "box": {
+            "x": 170,
+            "y": 3550,
+            "width": 107,
+            "height": 15
+          },
+          "controlKey": null
+        },
+        {
+          "fg": "rgb(18, 22, 43)",
+          "bg": "",
+          "fontSizePx": 12,
+          "fontWeight": 600,
+          "box": {
+            "x": 407,
+            "y": 3333,
+            "width": 121,
+            "height": 15
+          },
+          "controlKey": null
+        },
+        {
+          "fg": "rgb(18, 22, 43)",
+          "bg": "",
+          "fontSizePx": 13,
+          "fontWeight": 600,
+          "box": {
+            "x": 441,
+            "y": 3395,
+            "width": 96,
+            "height": 17
+          },
+          "controlKey": null
+        },
+        {
+          "fg": "rgb(18, 22, 43)",
+          "bg": "",
+          "fontSizePx": 13,
+          "fontWeight": 600,
+          "box": {
+            "x": 441,
+            "y": 3448,
+            "width": 115,
+            "height": 17
+          },
+          "controlKey": null
+        },
+        {
+          "fg": "rgb(18, 22, 43)",
+          "bg": "",
+          "fontSizePx": 13,
+          "fontWeight": 600,
+          "box": {
+            "x": 441,
+            "y": 3500,
+            "width": 114,
+            "height": 17
+          },
+          "controlKey": null
+        },
+        {
+          "fg": "rgb(18, 22, 43)",
+          "bg": "",
+          "fontSizePx": 13,
+          "fontWeight": 600,
+          "box": {
+            "x": 665,
+            "y": 3395,
+            "width": 123,
+            "height": 17
+          },
+          "controlKey": null
+        },
+        {
+          "fg": "rgb(18, 22, 43)",
+          "bg": "",
+          "fontSizePx": 13,
+          "fontWeight": 600,
+          "box": {
+            "x": 665,
+            "y": 3448,
+            "width": 113,
+            "height": 17
+          },
+          "controlKey": null
+        },
+        {
+          "fg": "rgb(18, 22, 43)",
+          "bg": "",
+          "fontSizePx": 13,
+          "fontWeight": 600,
+          "box": {
+            "x": 665,
+            "y": 3500,
+            "width": 109,
+            "height": 17
+          },
+          "controlKey": null
+        },
+        {
+          "fg": "rgb(18, 22, 43)",
+          "bg": "",
+          "fontSizePx": 12,
+          "fontWeight": 400,
+          "box": {
+            "x": 426,
+            "y": 3543,
+            "width": 233,
+            "height": 15
+          },
+          "controlKey": null
+        },
+        {
+          "fg": "rgb(18, 22, 43)",
+          "bg": "",
+          "fontSizePx": 12,
+          "fontWeight": 600,
+          "box": {
+            "x": 937,
+            "y": 3333,
+            "width": 45,
+            "height": 15
+          },
+          "controlKey": null
+        },
+        {
+          "fg": "rgb(18, 22, 43)",
+          "bg": "",
+          "fontSizePx": 13,
+          "fontWeight": 600,
+          "box": {
+            "x": 954,
+            "y": 3377,
+            "width": 57,
+            "height": 17
+          },
+          "controlKey": null
+        },
+        {
+          "fg": "rgb(18, 22, 43)",
+          "bg": "",
+          "fontSizePx": 12,
+          "fontWeight": 400,
+          "box": {
+            "x": 954,
+            "y": 3397,
+            "width": 115,
+            "height": 15
+          },
+          "controlKey": null
+        },
+        {
+          "fg": "rgb(18, 22, 43)",
+          "bg": "",
+          "fontSizePx": 12,
+          "fontWeight": 400,
+          "box": {
+            "x": 954,
+            "y": 3413,
+            "width": 119,
+            "height": 15
+          },
+          "controlKey": null
+        },
+        {
+          "fg": "rgb(18, 22, 43)",
+          "bg": "",
+          "fontSizePx": 13,
+          "fontWeight": 600,
+          "box": {
+            "x": 954,
+            "y": 3468,
+            "width": 70,
+            "height": 17
+          },
+          "controlKey": null
+        },
+        {
+          "fg": "rgb(18, 22, 43)",
+          "bg": "",
+          "fontSizePx": 12,
+          "fontWeight": 400,
+          "box": {
+            "x": 954,
+            "y": 3488,
+            "width": 100,
+            "height": 15
+          },
+          "controlKey": null
+        },
+        {
+          "fg": "rgb(18, 22, 43)",
+          "bg": "",
+          "fontSizePx": 12,
+          "fontWeight": 400,
+          "box": {
+            "x": 954,
+            "y": 3504,
+            "width": 86,
+            "height": 15
+          },
+          "controlKey": null
+        },
+        {
+          "fg": "rgb(18, 22, 43)",
+          "bg": "",
+          "fontSizePx": 12,
+          "fontWeight": 400,
+          "box": {
+            "x": 566,
+            "y": 3585,
+            "width": 386,
+            "height": 15
+          },
+          "controlKey": null
+        },
+        {
+          "fg": "rgb(18, 22, 43)",
+          "bg": "",
+          "fontSizePx": 12,
+          "fontWeight": 400,
+          "box": {
+            "x": 153,
+            "y": 3632,
+            "width": 343,
+            "height": 15
+          },
+          "controlKey": null
+        },
+        {
+          "fg": "rgb(54, 61, 99)",
+          "bg": "",
+          "fontSizePx": 17,
+          "fontWeight": 600,
+          "box": {
+            "x": 100,
+            "y": 4033,
+            "width": 552,
+            "height": 27
+          },
+          "controlKey": null
+        },
+        {
+          "fg": "rgb(18, 22, 43)",
+          "bg": "",
+          "fontSizePx": 38,
+          "fontWeight": 600,
+          "box": {
+            "x": 100,
+            "y": 4068,
+            "width": 552,
+            "height": 44
+          },
+          "controlKey": null
+        },
+        {
+          "fg": "rgb(54, 61, 99)",
+          "bg": "",
+          "fontSizePx": 17,
+          "fontWeight": 400,
+          "box": {
+            "x": 100,
+            "y": 4124,
+            "width": 552,
+            "height": 82
+          },
+          "controlKey": null
+        },
+        {
+          "fg": "rgb(18, 22, 43)",
+          "bg": "",
+          "fontSizePx": 22,
+          "fontWeight": 600,
+          "box": {
+            "x": 100,
+            "y": 4874,
+            "width": 317,
+            "height": 30
+          },
+          "controlKey": "link|Auriga|0"
+        },
+        {
+          "fg": "rgb(54, 61, 99)",
+          "bg": "",
+          "fontSizePx": 14,
+          "fontWeight": 400,
+          "box": {
+            "x": 100,
+            "y": 4914,
+            "width": 265,
+            "height": 45
+          },
+          "controlKey": null
+        },
+        {
+          "fg": "rgb(82, 90, 130)",
+          "bg": "",
+          "fontSizePx": 12,
+          "fontWeight": 600,
+          "box": {
+            "x": 445,
+            "y": 4874,
+            "width": 226,
+            "height": 14
+          },
+          "controlKey": null
+        },
+        {
+          "fg": "rgb(125, 82, 0)",
+          "bg": "",
+          "fontSizePx": 14,
+          "fontWeight": 400,
+          "box": {
+            "x": 445,
+            "y": 4898,
+            "width": 45,
+            "height": 42
+          },
+          "controlKey": "link|GitHub|1"
+        },
+        {
+          "fg": "rgb(125, 82, 0)",
+          "bg": "",
+          "fontSizePx": 14,
+          "fontWeight": 400,
+          "box": {
+            "x": 445,
+            "y": 4941,
+            "width": 65,
+            "height": 42
+          },
+          "controlKey": "link|Changelog|0"
+        },
+        {
+          "fg": "rgb(125, 82, 0)",
+          "bg": "",
+          "fontSizePx": 14,
+          "fontWeight": 400,
+          "box": {
+            "x": 445,
+            "y": 4983,
+            "width": 76,
+            "height": 42
+          },
+          "controlKey": "link|Contributing|0"
+        },
+        {
+          "fg": "rgb(125, 82, 0)",
+          "bg": "",
+          "fontSizePx": 14,
+          "fontWeight": 400,
+          "box": {
+            "x": 445,
+            "y": 5026,
+            "width": 70,
+            "height": 42
+          },
+          "controlKey": "link|MIT license|0"
+        },
+        {
+          "fg": "rgb(82, 90, 130)",
+          "bg": "",
+          "fontSizePx": 12,
+          "fontWeight": 600,
+          "box": {
+            "x": 699,
+            "y": 4874,
+            "width": 226,
+            "height": 14
+          },
+          "controlKey": null
+        },
+        {
+          "fg": "rgb(125, 82, 0)",
+          "bg": "",
+          "fontSizePx": 14,
+          "fontWeight": 400,
+          "box": {
+            "x": 699,
+            "y": 4898,
+            "width": 94,
+            "height": 42
+          },
+          "controlKey": "link|Documentation|0"
+        },
+        {
+          "fg": "rgb(125, 82, 0)",
+          "bg": "",
+          "fontSizePx": 14,
+          "fontWeight": 400,
+          "box": {
+            "x": 699,
+            "y": 4941,
+            "width": 74,
+            "height": 42
+          },
+          "controlKey": "link|Architecture|0"
+        },
+        {
+          "fg": "rgb(125, 82, 0)",
+          "bg": "",
+          "fontSizePx": 14,
+          "fontWeight": 400,
+          "box": {
+            "x": 699,
+            "y": 4983,
+            "width": 81,
+            "height": 42
+          },
+          "controlKey": "link|API and MCP|0"
+        },
+        {
+          "fg": "rgb(125, 82, 0)",
+          "bg": "",
+          "fontSizePx": 14,
+          "fontWeight": 400,
+          "box": {
+            "x": 699,
+            "y": 5026,
+            "width": 82,
+            "height": 42
+          },
+          "controlKey": "link|Configuration|0"
+        },
+        {
+          "fg": "rgb(82, 90, 130)",
+          "bg": "",
+          "fontSizePx": 12,
+          "fontWeight": 600,
+          "box": {
+            "x": 954,
+            "y": 4874,
+            "width": 226,
+            "height": 14
+          },
+          "controlKey": null
+        },
+        {
+          "fg": "rgb(125, 82, 0)",
+          "bg": "",
+          "fontSizePx": 14,
+          "fontWeight": 400,
+          "box": {
+            "x": 954,
+            "y": 4898,
+            "width": 53,
+            "height": 42
+          },
+          "controlKey": "link|install.sh|0"
+        },
+        {
+          "fg": "rgb(125, 82, 0)",
+          "bg": "",
+          "fontSizePx": 14,
+          "fontWeight": 400,
+          "box": {
+            "x": 954,
+            "y": 4941,
+            "width": 65,
+            "height": 42
+          },
+          "controlKey": "link|More tools|0"
+        },
+        {
+          "fg": "rgb(82, 90, 130)",
+          "bg": "",
+          "fontSizePx": 13,
+          "fontWeight": 400,
+          "box": {
+            "x": 100,
+            "y": 5096,
+            "width": 1080,
+            "height": 40
+          },
+          "controlKey": null
+        }
+      ],
+      "audits": {
+        "engines": {
+          "axe": {
+            "engine": "axe",
+            "version": "4.14.1",
+            "sec": 0.176587,
+            "violations": [],
+            "rawPath": null,
+            "error": null
+          },
+          "ibm": null
+        },
+        "contrast": {
+          "wcag2Failures": 0,
+          "apcaFailures": 0,
+          "failing": []
+        }
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "4da166e25a7b5388",
+      "to": null,
+      "action": {
+        "type": "click",
+        "controlKey": "link|GitHub|0",
+        "value": "https://github.com/mdostal/auriga"
+      },
+      "label": "click link \"GitHub\"",
+      "activated": false,
+      "risk": "outbound",
+      "targetUrl": "https://github.com/mdostal/auriga",
+      "note": "link leaves the app (https://github.com)"
+    },
+    {
+      "from": "4da166e25a7b5388",
+      "to": null,
+      "action": {
+        "type": "click",
+        "controlKey": "link|View on GitHub|0",
+        "value": "https://github.com/mdostal/auriga"
+      },
+      "label": "click link \"View on GitHub\"",
+      "activated": false,
+      "risk": "outbound",
+      "targetUrl": "https://github.com/mdostal/auriga",
+      "note": "link leaves the app (https://github.com)"
+    },
+    {
+      "from": "4da166e25a7b5388",
+      "to": null,
+      "action": {
+        "type": "click",
+        "controlKey": "link|GitHub|1",
+        "value": "https://github.com/mdostal/auriga"
+      },
+      "label": "click link \"GitHub\"",
+      "activated": false,
+      "risk": "outbound",
+      "targetUrl": "https://github.com/mdostal/auriga",
+      "note": "link leaves the app (https://github.com)"
+    },
+    {
+      "from": "4da166e25a7b5388",
+      "to": null,
+      "action": {
+        "type": "click",
+        "controlKey": "link|Changelog|0",
+        "value": "https://github.com/mdostal/auriga/blob/main/CHANGELOG.md"
+      },
+      "label": "click link \"Changelog\"",
+      "activated": false,
+      "risk": "outbound",
+      "targetUrl": "https://github.com/mdostal/auriga/blob/main/CHANGELOG.md",
+      "note": "link leaves the app (https://github.com)"
+    },
+    {
+      "from": "4da166e25a7b5388",
+      "to": null,
+      "action": {
+        "type": "click",
+        "controlKey": "link|Contributing|0",
+        "value": "https://github.com/mdostal/auriga/blob/main/CONTRIBUTING.md"
+      },
+      "label": "click link \"Contributing\"",
+      "activated": false,
+      "risk": "outbound",
+      "targetUrl": "https://github.com/mdostal/auriga/blob/main/CONTRIBUTING.md",
+      "note": "link leaves the app (https://github.com)"
+    },
+    {
+      "from": "4da166e25a7b5388",
+      "to": null,
+      "action": {
+        "type": "click",
+        "controlKey": "link|MIT license|0",
+        "value": "https://github.com/mdostal/auriga/blob/main/LICENSE"
+      },
+      "label": "click link \"MIT license\"",
+      "activated": false,
+      "risk": "outbound",
+      "targetUrl": "https://github.com/mdostal/auriga/blob/main/LICENSE",
+      "note": "link leaves the app (https://github.com)"
+    },
+    {
+      "from": "4da166e25a7b5388",
+      "to": null,
+      "action": {
+        "type": "click",
+        "controlKey": "link|More tools|0",
+        "value": "https://tools.mdostal.com/"
+      },
+      "label": "click link \"More tools\"",
+      "activated": false,
+      "risk": "outbound",
+      "targetUrl": "https://tools.mdostal.com/",
+      "note": "link leaves the app (https://tools.mdostal.com)"
+    }
+  ]
+}

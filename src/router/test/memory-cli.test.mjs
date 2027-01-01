@@ -83,3 +83,42 @@ test('CLI: `auriga memory remember` against the stub adapter succeeds and report
   assert.match(result.stdout, /remembered/);
   assert.match(result.stdout, /scope=acme/);
 });
+
+test('CLI: `auriga memory recall` defaults scope to the pantheon client when no tenant is set (PANT-2104)', () => {
+  const seed = JSON.stringify({ byScope: { pantheon: [{ text: 'auriga god note' }] } });
+  const env = { AURIGA_MEMORY_ADAPTER: 'stub', AURIGA_STUB_MEMORY_SEED: seed, AURIGA_TENANT_ID: '', AURIGA_MEMORY_CLIENT: '', AURIGA_INSTANCE_ID: 'consolidated-pilot' };
+  const result = runCli(['memory', 'recall', 'god note'], env);
+  assert.equal(result.code, 0, result.stderr);
+  assert.match(result.stdout, /scope=pantheon/);
+  assert.match(result.stdout, /1 hit/);
+});
+
+test('CLI: AURIGA_MEMORY_CLIENT wins over AURIGA_TENANT_ID for the default scope', () => {
+  const result = runCli(['memory', 'remember', 'x'], { AURIGA_MEMORY_ADAPTER: 'stub', AURIGA_MEMORY_CLIENT: 'acme', AURIGA_TENANT_ID: 'other' });
+  assert.equal(result.code, 0, result.stderr);
+  assert.match(result.stdout, /scope=acme/);
+});
+
+test('CLI: default adapter is core-api; a down core-api is a reported miss, not a crash', () => {
+  // Port 9 on loopback refuses at once; no token lookup (source=none), no live service touched.
+  const result = runCli(['memory', 'recall', 'anything', '--scope', 'acme', '--repo', 'web'], {
+    AURIGA_MEMORY_ADAPTER: '',
+    PANTHEON_API_URL: 'http://127.0.0.1:9',
+    AURIGA_OPERATOR_TOKEN_SOURCE: 'none',
+    PANTHEON_OPERATOR_TOKEN: '',
+  });
+  assert.equal(result.code, 0, result.stderr);
+  assert.match(result.stdout, /no results \(via=none, /);
+  assert.doesNotMatch(result.stdout, /via=service|via=cli/);
+});
+
+test('CLI: `auriga memory remember` through core-api with core-api down exits non-zero with the reason', () => {
+  const result = runCli(['memory', 'remember', 'note', '--scope', 'acme'], {
+    AURIGA_MEMORY_ADAPTER: '',
+    PANTHEON_API_URL: 'http://127.0.0.1:9',
+    AURIGA_OPERATOR_TOKEN_SOURCE: 'none',
+    PANTHEON_OPERATOR_TOKEN: '',
+  });
+  assert.notEqual(result.code, 0);
+  assert.match(result.stderr, /memory write failed \(via=none, /);
+});

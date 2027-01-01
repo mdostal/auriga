@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "kind": "ariadne-quality-findings",
+  "rules_version": "1.1.0",
+  "run": "auriga-app-isolated-local-1280x900-20261231T030516Z",
+  "target": "auriga-app",
+  "member": {
+    "name": "1280x900",
+    "width": 1280,
+    "height": 900
+  },
+  "signed_in": false,
+  "facts": "stored+live",
+  "findings": [
+    {
+      "id": "q-f82a4914df34",
+      "state": "964ed265c63169d8",
+      "path": "/",
+      "check": "target-size",
+      "class": "decisive",
+      "severity": "major",
+      "boxes": [
+        {
+          "x": 474,
+          "y": 844,
+          "width": 27,
+          "height": 16
+        }
+      ],
+      "tiles": [
+        0
+      ],
+      "controls": [
+        "link|Docs|1"
+      ],
+      "evidence": "link \"Docs\" 27x16 px, under 24 px"
+    },
+    {
+      "id": "q-ffbe87456536",
+      "state": "964ed265c63169d8",
+      "path": "/",
+      "check": "target-size",
+      "class": "decisive",
+      "severity": "major",
+      "boxes": [
+        {
+          "x": 520,
+          "y": 844,
+          "width": 39,
+          "height": 16
+        }
+      ],
+      "tiles": [
+        0
+      ],
+      "controls": [
+        "link|GitHub|1"
+      ],
+      "evidence": "link \"GitHub\" 39x16 px, under 24 px"
+    }
+  ],
+  "undecided": {
+    "dead-end": {
+      "coverage": 1
+    }
+  },
+  "excluded": []
+}

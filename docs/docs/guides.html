@@ -7,6 +7,11 @@
 <meta name="description" content="Auriga guides: quickstart, Pantheon integration, production setup with launchd, adding a new agent, and the human queue workflow." />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48bGluZSB4MT0iMzgiIHkxPSIzMCIgeDI9IjYyIiB5Mj0iMzIiIHN0cm9rZT0iI2YzYzY2NyIgc3Ryb2tlLXdpZHRoPSI0Ii8+PGxpbmUgeDE9IjYyIiB5MT0iMzIiIHgyPSI2NiIgeTI9IjU4IiBzdHJva2U9IiNmM2M2NjciIHN0cm9rZS13aWR0aD0iNCIvPjxsaW5lIHgxPSI2NiIgeTE9IjU4IiB4Mj0iNTAiIHkyPSI4MiIgc3Ryb2tlPSIjZjNjNjY3IiBzdHJva2Utd2lkdGg9IjQiLz48bGluZSB4MT0iNTAiIHkxPSI4MiIgeDI9IjIyIiB5Mj0iNjIiIHN0cm9rZT0iI2YzYzY2NyIgc3Ryb2tlLXdpZHRoPSI0Ii8+PGxpbmUgeDE9IjIyIiB5MT0iNjIiIHgyPSIzOCIgeTI9IjMwIiBzdHJva2U9IiNmM2M2NjciIHN0cm9rZS13aWR0aD0iNCIvPjxjaXJjbGUgY3g9IjM4IiBjeT0iMzAiIHI9IjgiIGZpbGw9IiNmM2M2NjciLz48Y2lyY2xlIGN4PSI2MiIgY3k9IjMyIiByPSI1LjUiIGZpbGw9IiNlZWYxZmIiLz48Y2lyY2xlIGN4PSI2NiIgY3k9IjU4IiByPSI1IiBmaWxsPSIjZWVmMWZiIi8+PGNpcmNsZSBjeD0iNTAiIGN5PSI4MiIgcj0iNS41IiBmaWxsPSIjZWVmMWZiIi8+PGNpcmNsZSBjeD0iMjIiIGN5PSI2MiIgcj0iNSIgZmlsbD0iI2VlZjFmYiIvPjwvc3ZnPg==" />
 <link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="assets/motion-kit.css" />
+<link rel="canonical" href="https://mdostal.github.io/auriga/docs/guides.html" />
+<script>try{var t=localStorage.getItem('auriga.theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<script src="assets/theme.js" defer></script>
+<script type="module" src="assets/motion.js"></script>
 </head>
 <body>
 
@@ -35,6 +40,7 @@
       <a href="api.html">API Reference</a>
       <a href="guides.html" class="active">Guides</a>
     </div>
+    <button class="theme-btn" type="button" data-theme-btn aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"></svg><span>Day chart</span></button>
     <a class="topnav-gh" href="https://github.com/mdostal/auriga" target="_blank" rel="noopener">GitHub ↗</a>
   </div>
 </nav>
@@ -83,7 +89,7 @@
 git clone https://github.com/mdostal/auriga.git
 cd auriga/src/router
 
-npm test  <span class="c"># runs all unit tests — expect 26+ passing</span></pre>
+npm test  <span class="c"># runs all unit tests — expect a thousand-plus passing</span></pre>
 
       <h3>Step 2: Configure your board</h3>
       <p class="prose">Edit <code>src/router/lib/config-substrate.mjs</code> to add your Multica project IDs and agent IDs. Or use the external override mechanism:</p>
@@ -114,7 +120,7 @@ npm run dry
 npm run once
 
 <span class="c"># Supervised: keep exactly ONE detached router alive, restart on death</span>
-nohup ./supervisor.sh &gt;&gt; /tmp/auriga-supervisor.log 2&gt;&amp;1 &amp;</pre>
+./supervisor.sh    <span class="c"># POSIX sh; node from PATH; JSONL to stdout</span></pre>
 
       <div class="callout callout-tip">
         <p class="callout-title">One-command install with MCP</p>
@@ -195,11 +201,12 @@ scripts/launchd/uninstall.sh</pre>
       <table class="param-table">
         <thead><tr><th>File</th><th>Contents</th></tr></thead>
         <tbody>
-          <tr><td class="name">/tmp/auriga-router.log</td><td>Human-readable router log</td></tr>
-          <tr><td class="name">/tmp/auriga-router.jsonl</td><td>Structured JSONL log (one JSON object per line)</td></tr>
+          <tr><td class="name">/tmp/auriga-router.log</td><td>Router stdout/stderr (<code>ROUTER_LOG</code>, set by the launchd template)</td></tr>
+          <tr><td class="name">/tmp/auriga-router.jsonl</td><td>Structured JSONL log (<code>AURIGA_LOG</code>, set by the launchd template; stdout when unset)</td></tr>
           <tr><td class="name">/tmp/auriga-router.pid</td><td>Router pidfile (single-instance lock)</td></tr>
-          <tr><td class="name">/tmp/auriga-supervisor.log</td><td>Supervisor stdout/stderr</td></tr>
-          <tr><td class="name">/tmp/auriga-supervisor.pid</td><td>Supervisor pidfile</td></tr>
+          <tr><td class="name">/tmp/auriga-router.heartbeat</td><td>Last <code>cycle_summary</code>, read by <code>bin/healthcheck.mjs</code></td></tr>
+          <tr><td class="name">/tmp/auriga-supervisor.log</td><td>Supervisor messages (<code>SUP_LOG</code>, set by the launchd template)</td></tr>
+          <tr><td class="name">/tmp/auriga-supervisor.lock</td><td>Supervisor flock lock</td></tr>
           <tr><td class="name">/tmp/auriga-supervisor-launchd.log</td><td>launchd's own stdout/stderr capture for the supervisor</td></tr>
         </tbody>
       </table>
@@ -323,6 +330,10 @@ assert.equal(spawn.calls[0].issueId, 'PANT-1');</pre>
     <a href="../">Project page</a>
     &nbsp;·&nbsp;
     <a href="https://github.com/mdostal/auriga" target="_blank" rel="noopener">GitHub</a>
+    &nbsp;·&nbsp;
+    <a href="https://github.com/mdostal/auriga/blob/main/LICENSE" target="_blank" rel="noopener">MIT license</a>
+    &nbsp;·&nbsp;
+    <a href="https://tools.mdostal.com">More tools</a>
   </span>
 </footer>
 

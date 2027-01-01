@@ -1,0 +1,8 @@
+theme light: 1 states
+robots http://127.0.0.1:43911: robots.txt answered 200 (no group applies)
+  light 964ed265c63169d8 /: ok 0 failing, 0 to review
+theme dark: 1 states
+robots http://127.0.0.1:43911: robots.txt answered 200 (no group applies)
+  dark 964ed265c63169d8 /: ok 0 failing, 0 to review
+contrast: /Users/dostal/multica_workspaces_dragon/pantheon-5b09125b12b4/pant-4655-e61b980de446/workdir/auriga/docs/ariadne/2026-12-31/pass-3/app/runs/auriga-app-isolated-local-1280x900-20261231T031119Z/contrast.json (complete; states skipped: none; requests blocked: 4)
+contrast: light: 0 failing elements on 1 of 1 states; dark: 0 failing elements on 1 of 1 states

@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { createServer, UI_DIST_DIR } from '../index.mjs';
+import { createServer, serializePreload, UI_DIST_DIR } from '../index.mjs';
 
 async function withServer(fn) {
   const server = createServer();
@@ -210,3 +210,49 @@ for (const method of ['POST', 'PUT', 'PATCH', 'DELETE']) {
     });
   });
 }
+
+// Client routes: the dashboard has real URLs (/epics/:id/stories/:storyId), and a
+// story id may contain a dot, so a hard refresh must get the app, not a 404.
+test('client routes fall back to index.html, even when an id contains a dot; a missing asset is still a 404', async (t) => {
+  if (!fs.existsSync(path.join(UI_DIST_DIR, 'index.html'))) {
+    t.skip('src/ui/dist is not built');
+    return;
+  }
+  await withServer(async (base) => {
+    for (const route of ['/epics', '/epics/some-epic', '/epics/some-epic/stories/story-v1.2', '/activity']) {
+      const res = await fetch(`${base}${route}`);
+      assert.equal(res.status, 200, route);
+      assert.match(res.headers.get('content-type') || '', /text\/html/, route);
+    }
+    assert.equal((await fetch(`${base}/assets/missing.js`)).status, 404);
+    assert.equal((await fetch(`${base}/missing.css`)).status, 404);
+  });
+});
+
+// First paint: the server inlines the data a client route needs, so the app renders
+// its content without a loading flash or an extra request.
+test('client routes inline their data as window.__AURIGA_PRELOAD__, escaped for a <script>', async (t) => {
+  if (!fs.existsSync(path.join(UI_DIST_DIR, 'index.html'))) {
+    t.skip('src/ui/dist is not built');
+    return;
+  }
+  await withServer(async (base) => {
+    const board = await (await fetch(`${base}/epics`)).text();
+    assert.match(board, /window\.__AURIGA_PRELOAD__=\{"\/api\/epics":\{"status":200,"data":\[/);
+    assert.ok(board.includes('p2-adapter-interface'));
+
+    const missing = await (await fetch(`${base}/epics/no-such-epic/stories/nope`)).text();
+    assert.match(missing, /"\/api\/epics\/no-such-epic\/stories\/nope":\{"status":404\}/);
+
+    const asset = await fetch(`${base}/favicon.svg`);
+    assert.doesNotMatch(await asset.text(), /__AURIGA_PRELOAD__/);
+  });
+});
+
+test('serializePreload never lets data end the script element', () => {
+  const out = serializePreload({ '/api/x': { status: 200, data: { title: '</script><script>alert(1)</script> ' } } });
+  assert.ok(!out.includes('</script>'));
+  assert.ok(!out.includes('<'));
+  assert.ok(!out.includes(' '));
+  assert.equal(JSON.parse(out)['/api/x'].data.title, '</script><script>alert(1)</script> ');
+});
